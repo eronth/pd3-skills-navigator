@@ -1,4 +1,5 @@
 import type { CSSProperties, HTMLAttributes, Ref } from 'react'
+import { SHOULD_BE, shouldBeTag } from '../../data/skills'
 import { WEAPON_SLOT_NAMES, type Result } from '../../lib/filter'
 import './SkillCard.css'
 
@@ -36,8 +37,10 @@ function weaponFit(matched: string[]) {
 export function SkillCard(props: Props) {
   const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, drag, overlay } = props
   const fit = weaponFit(matched)
+  // "Should be" tags explain themselves on hover
+  const tip = (t: string) => (s.shouldBeCategories.some((c) => shouldBeTag(c) === t) ? SHOULD_BE[s.id]?.why : undefined)
   const tag = (t: string, derived: boolean) => (
-    <span key={t} className={'tag' + (derived ? ' derived' : '') + (highlight.includes(t) ? ' picked' : '')}>
+    <span key={t} title={tip(t)} className={'tag' + (derived ? ' derived' : '') + (highlight.includes(t) ? ' picked' : '')}>
       {t}
     </span>
   )

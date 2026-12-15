@@ -43,6 +43,13 @@ describe('filterSkills', () => {
     expect(withUntagged.length).toBeGreaterThan(run({ tags: ['SMG'] }).length)
   })
 
+  it('"no tags" ignores derived and "Should be" tags, which the game does not have', () => {
+    const shown = names({ tags: ['SMG'], includeUntagged: true })
+    expect(shown).toContain('High Marks') // only a "Should be" tag
+    expect(shown).toContain('Dodge This') // only derived tags
+    expect(shown).not.toContain('Armor Breaker') // has the game's Ammo Bag tag
+  })
+
   it('filters by category, cost and unlock type', () => {
     expect(run({ categories: ['Cunning'] }).every((r) => r.skill.category === 'Cunning')).toBe(true)
     expect(run({ costs: [5, 6] }).every((r) => r.skill.cost >= 5)).toBe(true)
@@ -115,5 +122,26 @@ describe('weapon slots', () => {
   it('an empty slot matches nothing and adds no tag', () => {
     expect(run({})).toHaveLength(SKILLS.length)
     expect(run({ weapons: [{ type: '', trait: 'Lethal' }, { type: '', trait: '' }] }).every((r) => r.skill.tags.includes('Lethal'))).toBe(true)
+  })
+})
+
+describe('"Should be" category corrections', () => {
+  it('every correction points at a real skill and a real category', async () => {
+    const { SHOULD_BE, CATEGORIES } = await import('../data/skills')
+    for (const [id, { category }] of Object.entries(SHOULD_BE)) {
+      expect(SKILLS.some((s) => s.id === id), id).toBe(true)
+      expect(CATEGORIES).toContain(category)
+    }
+  })
+
+  it('High Marks shows under Survival with a "Should be" tag, and stays under Cunning', () => {
+    const survival = run({ categories: ['Survival'] }).find((r) => r.skill.name === 'High Marks')
+    expect(survival?.skill.derivedTags).toContain('Should be: Survival')
+    expect(names({ categories: ['Cunning'] })).toContain('High Marks')
+    expect(names({ categories: ['Firepower'] })).not.toContain('High Marks')
+  })
+
+  it('the tag itself is filterable', () => {
+    expect(names({ tags: ['Should be: Survival'] })).toEqual(['High Marks'])
   })
 })

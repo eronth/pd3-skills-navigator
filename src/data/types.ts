@@ -18,6 +18,8 @@ export interface Skill extends RawSkill {
   derivedTags: string[]
   /** Official and derived tags together. */
   allTags: string[]
+  /** Categories it works as despite the game listing it elsewhere (see SHOULD_BE in skills.ts). */
+  shouldBeCategories: string[]
 }
 
 export interface TagGroup {

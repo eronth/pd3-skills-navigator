@@ -19,13 +19,30 @@ export const DERIVED_TAGS: [name: string, test: RegExp][] = [
   ['Your Armor', /\barmor plates?\b|\barmor regeneration\b|\brestores armor\b|\bresistant armor\b/i],
 ];
 
+/**
+ * Skills the game files under the wrong category. Keyed by skill id; each gets a
+ * "Should be: <category>" tag and also shows up when filtering on that category.
+ * Hand-maintained: the game data itself is wrong here, so no rule can find these.
+ */
+export const SHOULD_BE: Record<string, { category: string; why: string }> = {
+  pd3_skill_perk_high_marks: {
+    category: 'Survival',
+    why: 'Listed as Cunning, but its effect is damage reduction for you and your crew.',
+  },
+};
+
+export const shouldBeTag = (category: string) => `Should be: ${category}`;
+
 export function enrich(s: RawSkill): Skill {
   const text = s.description
     .map((p) => (typeof p === 'string' ? p : p.v))
     .join('');
-  const derivedTags = DERIVED_TAGS
-    .filter(([, re]) => re.test(text)).map(([n]) => n);
-  return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags] }
+  const shouldBeCategories = SHOULD_BE[s.id] ? [SHOULD_BE[s.id].category] : [];
+  const derivedTags = [
+    ...DERIVED_TAGS.filter(([, re]) => re.test(text)).map(([n]) => n),
+    ...shouldBeCategories.map(shouldBeTag),
+  ];
+  return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags], shouldBeCategories }
 };
 
 export const SKILLS: Skill[] = (raw as RawSkill[]).map(enrich)
@@ -52,6 +69,8 @@ export function buildTagGroups(skills: Skill[]): TagGroup[] {
     groups.push({ label: 'Other gadget', tags: other });
   }
   groups.push({ label: 'Hidden, from descriptions', tags: DERIVED_TAGS.map(([n]) => n), derived: true });
+  const shouldBe = [...new Set(skills.flatMap((s) => s.shouldBeCategories))].sort().map(shouldBeTag);
+  groups.push({ label: 'Should be', tags: shouldBe, derived: true });
   return groups.filter((g) => g.tags.length);
 };
 

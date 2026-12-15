@@ -1,3 +1,4 @@
+import { shouldBeTag } from '../data/skills'
 import type { Skill } from '../data/types'
 
 export type MatchMode = 'any' | 'all'
@@ -61,8 +62,12 @@ export const pickedTags = (f: Filters): string[] => [
   ...WEAPON_SLOT_NAMES.filter((_, i) => isSlotSet(f.weapons[i])),
 ]
 
-/** Tags to highlight on cards: picked tags plus your guns' types and traits. */
-export const highlightedTags = (f: Filters): string[] => [...f.tags, ...f.weapons.flatMap((w) => [w.type, w.trait]).filter(Boolean)]
+/** Tags to highlight on cards: picked tags, your guns' types and traits, and "Should be" tags for picked categories. */
+export const highlightedTags = (f: Filters): string[] => [
+  ...f.tags,
+  ...f.weapons.flatMap((w) => [w.type, w.trait]).filter(Boolean),
+  ...f.categories.map(shouldBeTag),
+]
 
 /** How many choices in the Filters panel are in effect; a search counts as one. */
 export const activeFilterCount = (f: Filters) =>
@@ -107,9 +112,11 @@ export function filterSkills(skills: Skill[], f: Filters): Result[] {
     .filter(({ skill, matched }) => {
       if (k) {
         const ok = f.mode === 'all' ? matched.length === k : matched.length > 0
-        if (!ok && !(f.includeUntagged && !skill.allTags.length)) return false
+        // "No tags" means none from the game: our derived and "Should be" tags don't count
+        if (!ok && !(f.includeUntagged && !skill.tags.length)) return false
       }
-      if (!allows(f.categories, skill.category)) return false
+      // A miscategorized skill also counts under the category it should be
+      if (f.categories.length && ![skill.category, ...skill.shouldBeCategories].some((c) => f.categories.includes(c))) return false
       if (!allows(f.costs, skill.cost)) return false
       if (!allows(f.unlockTypes, skill.unlock.type)) return false
       if (words.length) {
