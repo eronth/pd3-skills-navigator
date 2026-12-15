@@ -39,10 +39,10 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <h1>PAYDAY 3 skill navigator</h1>
+        <h1>PAYDAY 3 Skill Navigator</h1>
         <p>
-          Pick any tags to see which of the {SKILLS.length} Skills and Roles skills use them. A weapon skill applies to
-          a gun that matches <b>either</b> of its tags, by weapon type or by trait.
+          Pick any tags to see which of the {SKILLS.length} Skills 
+          and {'<not yet implemented>'} Roles skills use them.
         </p>
       </header>
       <div className="layout">
