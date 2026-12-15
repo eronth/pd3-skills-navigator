@@ -9,18 +9,24 @@ import { useFilters } from './lib/useFilters'
 
 function headline({ tags, mode }: Filters) {
   const k = tags.length
-  if (!k) return 'All skills'
-  if (mode === 'all') return 'Skills with ' + tags.join(' and ')
-  return 'Skills with ' + (k > 2 ? tags.slice(0, -1).join(', ') + ' or ' + tags[k - 1] : tags.join(' or '))
+  if (!k) { return 'All skills' }
+  if (mode === 'all') { return 'Skills with ' + tags.join(' and ') }
+
+  const orList = (
+    k > 2
+    ? tags.slice(0, -1).join(', ') + ' or ' + tags[k - 1]
+    : tags.join(' or ')
+  );
+  return 'Skills with ' + orList;
 }
 
 function CopyLinkButton() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(location.href)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
+      await navigator.clipboard.writeText(location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
     } catch {
       /* clipboard blocked: the address bar still has the link */
     }
@@ -29,19 +35,19 @@ function CopyLinkButton() {
     <button type="button" className="text-button" onClick={copy}>
       {copied ? 'Link copied' : 'Copy link to this view'}
     </button>
-  )
+  );
 }
 
 export default function App() {
-  const [filters, setFilters] = useFilters()
-  const results = useMemo(() => filterSkills(SKILLS, filters), [filters])
+  const [filters, setFilters] = useFilters();
+  const results = useMemo(() => filterSkills(SKILLS, filters), [filters]);
 
   // New filters mean a new list: start it from the top. (On phones the page
   // scrolls instead of this column, so this does nothing there.)
   const resultsRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    resultsRef.current?.scrollTo({ top: 0 })
-  }, [filters])
+    resultsRef.current?.scrollTo({ top: 0 });
+  }, [filters]);
 
   return (
     <div className="app">
