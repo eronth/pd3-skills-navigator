@@ -13,9 +13,16 @@
   --color-text: light-dark(#111111, #f1f1ee);
   --color-text-muted: light-dark(#5b5d63, #9a9ca3);
   --color-chip: light-dark(#ececE8, #23262d);
-  --color-accent: #e1252c;
-  --color-accent-soft: light-dark(#fde3e4, #3a1416);
-  --color-on-accent: #ffffff;
+
+  /* PAYDAY 3 green. Use for fills (picked chips, bars); put --color-on-accent text on it. */
+  --color-accent: #689c80;
+  --color-on-accent: #0d0e11;
+  /* Accent as text or a thin border. Darker in light mode, where #689c80 is too faint to read. */
+  --color-accent-text: light-dark(#3f6f55, #689c80);
+  --color-accent-soft: light-dark(#e2eee7, #1c2a23);
+
+  /* Neon pop, used sparingly: only for "matches 2+ of your tags". Darker in light mode to stay visible. */
+  --color-pop: light-dark(#007a45, #00ff91);
 
   /* Type */
   --font-body: Barlow, system-ui, sans-serif;
@@ -64,7 +71,7 @@ input {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-accent-text);
   outline-offset: 2px;
 }
 
