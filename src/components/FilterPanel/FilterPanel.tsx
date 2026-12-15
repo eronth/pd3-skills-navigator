@@ -4,7 +4,7 @@ import { activeFilterCount, clearFilters, toggle, type Filters, type SortKey } f
 import { isNarrowScreen } from '../../lib/useSectionOpen'
 import { Chip, ChipSet } from '../Chip/Chip'
 import { Collapsible } from '../Collapsible/Collapsible'
-import { WeaponSlots } from '../WeaponSlots/WeaponSlots'
+import { Loadout } from '../Loadout/Loadout'
 import './FilterPanel.css'
 
 interface Props {
@@ -77,7 +77,7 @@ export function FilterPanel({ filters: f, onChange }: Props) {
         </p>
       </Collapsible>
 
-      <WeaponSlots weapons={f.weapons} onChange={(weapons) => set({ weapons })} defaultOpen={panelsOpen} />
+      <Loadout role={f.role} weapons={f.weapons} onChange={set} defaultOpen={panelsOpen} />
 
       {/* Which skills are shown */}
       <Collapsible

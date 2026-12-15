@@ -106,6 +106,33 @@
       font-size: 13px;
       font-weight: 600;
     }
+
+    /* Your role makes it free: price struck through, in orange-brown */
+    &.free {
+      color: var(--color-free);
+
+      small {
+        color: inherit;
+      }
+
+      /* One drawn line across number and "pts" together; a text strikethrough
+         sits at different heights in the two font sizes and reads as an underline */
+      s {
+        position: relative;
+        text-decoration: none;
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset-inline: -3px;
+          top: 55%;
+          height: 2px;
+          border-radius: 1px;
+          background: currentColor;
+          rotate: 12deg;
+        }
+      }
+    }
   }
 
   /* Category, tags, and the "2 of 3" match badge */

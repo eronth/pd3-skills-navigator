@@ -1,0 +1,51 @@
+[
+  {
+    "id": "novice", "name": "Novice",
+    "perk": null, "freeSkills": []
+  },
+  {
+    "id": "professional", "name": "Professional",
+    "perk": { "name": "Swift", "description": "Increase masked sprint speed by 10%." },
+    "freeSkills": ["pd3_skill_perk_locksmith", "pd3_skill_perk_beast_of_burden"]
+  },
+  {
+    "id": "assault", "name": "Assault",
+    "perk": { "name": "Shock & Awe", "description": "Killing an enemy within 8 meters has a 20% chance to stagger all non-Special enemies within 5 meters." },
+    "freeSkills": ["pd3_skill_perk_overcooked", "pd3_skill_perk_consumerism"]
+  },
+  {
+    "id": "enforcer", "name": "Enforcer",
+    "perk": { "name": "Tank", "description": "Increase the regeneration speed of your armor plates by 15%." },
+    "freeSkills": ["pd3_skill_perk_fortitude", "pd3_skill_perk_extra_protection"]
+  },
+  {
+    "id": "grifter", "name": "Grifter",
+    "perk": { "name": "Stockholm Syndrome", "description": "While carrying a human shield you suffer no movement speed penalty. While downed, shout at a tied or cowering hostage in range to have them attempt to revive you." },
+    "freeSkills": ["pd3_skill_perk_hall_pass", "pd3_skill_perk_blend_in", "pd3_skill_perk_concealed_carry"]
+  },
+  {
+    "id": "hacker", "name": "Hacker",
+    "perk": { "name": "Speed Hack", "description": "Hacking, phone searches, and QR interactions are 50% faster. Radios from guards you kill are answered instantly. Gain 1 Runtime to spend on Black Hat operations." },
+    "freeSkills": ["pd3_skill_perk_security_expert", "pd3_skill_perk_playback"]
+  },
+  {
+    "id": "sharpshooter", "name": "Sharpshooter",
+    "perk": { "name": "Return Policy", "description": "When you land a headshot with a Marksman Rifle, one bullet will return to your magazine. This skill has a 2 second cooldown." },
+    "freeSkills": ["pd3_skill_perk_ricochet"]
+  },
+  {
+    "id": "technician", "name": "Technician",
+    "perk": { "name": "Technical Precision", "description": "Pocket Drill and Thermal Lance interactions are 50% faster; Turrets mark specials in their line of sight." },
+    "freeSkills": ["pd3_skill_perk_sentry_operator", "pd3_skill_perk_full_recall"]
+  },
+  {
+    "id": "mad-dog", "name": "Mad Dog",
+    "perk": { "name": "Loose Cannon", "description": "For every 30 bullets you fire from a single magazine, gain 20 adrenaline if you are at full health. While you have adrenaline, take 20% less damage." },
+    "freeSkills": ["pd3_skill_perk_seeing_red", "pd3_skill_perk_adrenaline_junkie", "pd3_skill_perk_the_good_stuff"]
+  },
+  {
+    "id": "operator", "name": "Operator",
+    "perk": { "name": "Drone Domination", "description": "Drones you hack with Drone Hijack will fight by your side indefinitely. When they die their runtime will be refunded." },
+    "freeSkills": ["pd3_skill_perk_drone_hijack", "pd3_skill_perk_extra_pockets", "pd3_skill_perk_relay_node"]
+  }
+]

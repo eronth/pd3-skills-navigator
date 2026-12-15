@@ -1,8 +1,16 @@
-/* "Your Weapons": a primary and a secondary slot, each a type and a trait dropdown. */
+/* "Your Role and Weapons": a role dropdown, then a primary and secondary slot (type + trait each). */
 
-.weapon-slots {
+.loadout {
   display: grid;
   gap: 10px;
+
+  /* "Role", "Primary", "Secondary" */
+  .loadout-label {
+    display: block;
+    margin-bottom: -6px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
 
   fieldset {
     /* Slot name, then the two dropdowns side by side */
@@ -14,13 +22,11 @@
     border: 0;
   }
 
-  legend {
+  legend.loadout-label {
     /* A floated legend joins the grid like any other child; span both columns */
     float: left;
     grid-column: 1 / -1;
     margin-bottom: 4px;
-    color: var(--color-text-muted);
-    font-weight: 700;
   }
 
   select {

@@ -11,6 +11,7 @@ describe('urlState', () => {
   it('round-trips every field', () => {
     const f: Filters = {
       tags: ['Assault Rifle', 'Grants Dodge'],
+      role: 'professional',
       weapons: [
         { type: 'SMG', trait: 'Close Quarters' },
         { type: '', trait: 'Versatile' },

@@ -16,6 +16,8 @@ The skills come from the official simulator at https://www.paydaythegame.com/pay
 1. **Scrape.** Paste [scripts/scrape-pd3-skills.js](scripts/scrape-pd3-skills.js) into the DevTools console on that page. It downloads `pd3-skills.json`.
 2. **Normalize.** Run `npm run data -- path/to/pd3-skills.json` (by default it reads `artifacts/pd3-skills.json`). This writes [src/data/skills.json](src/data/skills.json), which the app imports.
 
+Roles are entered by hand in [src/data/roles.json](src/data/roles.json). `novice` is the no-role default; every other role has a `perk` and 1 to 3 `freeSkills`, listed by skill id (the `id` field in `skills.json`, e.g. `pd3_skill_perk_locksmith`). `npm test` checks every id.
+
 Hidden tags (for example "Grants Runtime") aren't in the scrape: they're inferred from descriptions by the rules in `DERIVED_TAGS` in [src/data/skills.ts](src/data/skills.ts). The same file maps tags to filter groups.
 
 `artifacts/` holds the files from the earlier exploratory sessions: the raw scrape, a CSV export, and the original single-file HTML finder this app grew from.

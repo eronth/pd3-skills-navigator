@@ -17,10 +17,12 @@ import {
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { useState, type ReactNode } from 'react'
+import { effectiveCost, isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
 import { highlightedTags, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
 import { moveSkill, saveSkill, unsaveSkill } from '../../lib/savedSkills'
 import { Collapsible } from '../Collapsible/Collapsible'
+import { RoleSummary } from '../RoleSummary/RoleSummary'
 import { SkillCard } from '../SkillCard/SkillCard'
 import './SkillBoard.css'
 
@@ -82,6 +84,7 @@ export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Pr
     saved: savedSet.has(r.skill.id),
     onToggleSave: () => onSavedChange(savedSet.has(r.skill.id) ? unsaveSkill(saved, r.skill.id) : saveSkill(saved, r.skill.id)),
     outsideFilters: savedSet.has(r.skill.id) && !shown.has(r.skill.id),
+    freeWith: isFree(r.skill, filters.role) ? roleOf(filters.role).name : undefined,
   })
 
   function onDragEnd({ active, over }: DragEndEvent) {
@@ -112,9 +115,12 @@ export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Pr
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}
     >
+      <RoleSummary roleId={filters.role} />
+
       <SavedZone
         count={saved.length}
-        points={savedResults.reduce((sum, r) => sum + r.skill.cost, 0)}
+        // What the saved skills cost you: free-with-role skills count as 0
+        points={savedResults.reduce((sum, r) => sum + effectiveCost(r.skill, filters.role), 0)}
         receiving={dragging === 'list'}
       >
         {saved.length ? (

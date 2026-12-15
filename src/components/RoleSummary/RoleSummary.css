@@ -1,0 +1,31 @@
+/* Compact strip above Saved skills: "Professional | Role Perk: Swift – … | Free: …" */
+
+.role-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: 14px;
+
+  .role-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* Same orange-brown as the struck-through prices of those skills */
+  .free-skills {
+    color: var(--color-free);
+    font-weight: 600;
+  }
+}

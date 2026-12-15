@@ -64,8 +64,8 @@ export default function App() {
       <header className="site-header">
         <h1>PAYDAY 3 Skill Navigator</h1>
         <p>
-          Pick any tags to see which of the {SKILLS.length} Skills 
-          and {'<not yet implemented>'} Roles skills use them.
+          Filter all {SKILLS.length} skills by weapon, gadget and hidden effects, see what your role makes free, and
+          save the ones you want.
         </p>
       </header>
       <div className="layout">

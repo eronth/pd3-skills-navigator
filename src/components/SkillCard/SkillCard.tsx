@@ -25,6 +25,8 @@ interface Props {
   drag?: DragBindings
   /** Rendered as the floating copy under the pointer while dragging. */
   overlay?: boolean
+  /** Name of the selected role, if it makes this skill free. */
+  freeWith?: string
 }
 
 /** "Primary", "Secondary", "Both weapons", or nothing. */
@@ -35,7 +37,7 @@ function weaponFit(matched: string[]) {
 }
 
 export function SkillCard(props: Props) {
-  const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, drag, overlay } = props
+  const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, drag, overlay, freeWith } = props
   const fit = weaponFit(matched)
   // "Should be" tags explain themselves on hover
   const tip = (t: string) => (s.shouldBeCategories.some((c) => shouldBeTag(c) === t) ? SHOULD_BE[s.id]?.why : undefined)
@@ -68,10 +70,21 @@ export function SkillCard(props: Props) {
           </button>
         )}
         <h3>{s.name}</h3>
-        <span className="cost">
-          {s.cost}
-          <small>pts</small>
-        </span>
+        {freeWith ? (
+          // Free with the role: the usual price, struck through
+          <span className="cost free" title={`Free with ${freeWith}`}>
+            <s>
+              {s.cost}
+              <small>pts</small>
+            </s>
+            <span className="visually-hidden">, free with {freeWith}</span>
+          </span>
+        ) : (
+          <span className="cost">
+            {s.cost}
+            <small>pts</small>
+          </span>
+        )}
         <button
           type="button"
           className="save-button"

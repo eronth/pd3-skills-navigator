@@ -1,3 +1,4 @@
+import { DEFAULT_ROLE, effectiveCost } from '../data/roles'
 import { shouldBeTag } from '../data/skills'
 import type { Skill } from '../data/types'
 
@@ -25,6 +26,8 @@ const slotFits = (w: WeaponSlot, skill: Skill) =>
 
 export interface Filters {
   tags: string[]
+  /** Role id; decides which skills are free. Doesn't hide any skills. */
+  role: string
   weapons: WeaponSlots
   mode: MatchMode
   includeUntagged: boolean
@@ -37,6 +40,7 @@ export interface Filters {
 
 export const DEFAULT_FILTERS: Filters = {
   tags: [],
+  role: DEFAULT_ROLE,
   weapons: [EMPTY_SLOT, EMPTY_SLOT],
   mode: 'any',
   includeUntagged: false,
@@ -50,6 +54,7 @@ export const DEFAULT_FILTERS: Filters = {
 /** Clears the Filters panel (tags, search, category...). Keeps your weapons and the match and sort settings. */
 export const clearFilters = (f: Filters): Filters => ({
   ...DEFAULT_FILTERS,
+  role: f.role,
   weapons: f.weapons,
   mode: f.mode,
   includeUntagged: f.includeUntagged,
@@ -81,12 +86,16 @@ export interface Result {
 
 const byName = (a: Result, b: Result) => a.skill.name.localeCompare(b.skill.name)
 
-const SORTS: Record<SortKey, (a: Result, b: Result) => number> = {
-  match: (a, b) => b.matched.length - a.matched.length || byName(a, b),
-  name: byName,
-  cost: (a, b) => a.skill.cost - b.skill.cost || byName(a, b),
-  costDesc: (a, b) => b.skill.cost - a.skill.cost || byName(a, b),
-  category: (a, b) => a.skill.category.localeCompare(b.skill.category) || byName(a, b),
+/** Cost sorts use what the skill costs you, so a role's free skills sort as 0. */
+const sorter = (f: Filters): ((a: Result, b: Result) => number) => {
+  const cost = (r: Result) => effectiveCost(r.skill, f.role)
+  return {
+    match: (a: Result, b: Result) => b.matched.length - a.matched.length || byName(a, b),
+    name: byName,
+    cost: (a: Result, b: Result) => cost(a) - cost(b) || byName(a, b),
+    costDesc: (a: Result, b: Result) => cost(b) - cost(a) || byName(a, b),
+    category: (a: Result, b: Result) => a.skill.category.localeCompare(b.skill.category) || byName(a, b),
+  }[f.sort]
 }
 
 /** An empty list means "no restriction". */
@@ -125,7 +134,7 @@ export function filterSkills(skills: Skill[], f: Filters): Result[] {
       }
       return true
     })
-    .sort(SORTS[f.sort])
+    .sort(sorter(f))
 }
 
 /** Per picked tag, how many shown skills carry it, plus how many carry 2+. */

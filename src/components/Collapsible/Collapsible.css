@@ -9,9 +9,12 @@
   }
 
   /* The whole title is the toggle button */
+  /* Chevron, title, then the summary beside it */
   .collapsible-header button[aria-expanded] {
-    display: flex;
+    display: grid;
+    grid-auto-flow: column;
     align-items: center;
+    justify-content: start;
     gap: 8px;
     width: 100%;
     min-height: 36px;
@@ -31,6 +34,18 @@
     border-block: 5px solid transparent;
     border-left: 7px solid currentColor;
     transition: rotate 0.15s;
+  }
+
+  /* summaryBelow: the summary drops to a second line, lined up with the title */
+  &.summary-below .collapsible-header button[aria-expanded] {
+    grid-auto-flow: row;
+    grid-template-columns: auto 1fr;
+    row-gap: 4px;
+
+    .summary {
+      grid-column: 2;
+      justify-self: start;
+    }
   }
 
   [aria-expanded='true'] .chevron {

@@ -24,6 +24,9 @@
   /* Neon pop, used sparingly: only for "matches 2+ of your tags". Darker in light mode to stay visible. */
   --color-pop: light-dark(#007a45, #00ff91);
 
+  /* Orange-brown for a skill your role makes free */
+  --color-free: light-dark(#9a5418, #c47a3a);
+
   /* Type */
   --font-body: Barlow, system-ui, sans-serif;
   --font-display: 'Barlow Condensed', Barlow, sans-serif;
@@ -73,6 +76,16 @@ input {
 :focus-visible {
   outline: 3px solid var(--color-accent-text);
   outline-offset: 2px;
+}
+
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
