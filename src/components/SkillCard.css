@@ -1,0 +1,103 @@
+/* One skill in the results grid. */
+
+.skill-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+
+  /* Matches two or more of the picked tags */
+  &.multi-match {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  /* Name on the left, cost on the right */
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  h3 {
+    font-size: 23px;
+    font-weight: 700;
+  }
+
+  .cost {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+
+    small {
+      margin-left: 2px;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+
+  /* Category, tags, and the "2 of 3" match badge */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .category {
+    margin-right: 2px;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .tag {
+    padding: 2px 8px;
+    border-radius: var(--radius-small);
+    background: var(--color-chip);
+    font-weight: 600;
+
+    &.picked {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    /* Derived tags: outlined instead of filled */
+    &.derived {
+      border: 1px dashed var(--color-text-muted);
+      background: none;
+
+      &.picked {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  .match-badge {
+    margin-left: auto;
+    padding: 2px 8px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-small);
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .description {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .unlock {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+}

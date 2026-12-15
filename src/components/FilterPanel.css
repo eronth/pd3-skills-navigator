@@ -1,0 +1,101 @@
+/* The left-hand column of filter panels. */
+
+.filter-panel {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+
+  /* On wide screens the filters stay in view and scroll on their own */
+  @media (min-width: 821px) {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    padding-right: 4px;
+  }
+
+  .panel {
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+
+  /* Panel title with an optional action button on the right */
+  h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* Label above each group of options */
+  h3 {
+    margin: 14px 0 6px;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .tag-group:first-of-type h3 {
+    margin-top: 0;
+  }
+
+  select,
+  input[type='search'] {
+    width: 100%;
+    min-height: var(--tap-target);
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-page);
+    font-size: 16px;
+  }
+
+  .hint {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+}
+
+/* Two side-by-side buttons where exactly one is chosen */
+.segmented-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+
+  button {
+    min-height: var(--tap-target);
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-page);
+    font-weight: 600;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+    }
+  }
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-target);
+  margin-top: 8px;
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-accent);
+  }
+}

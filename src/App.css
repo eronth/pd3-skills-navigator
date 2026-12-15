@@ -1,0 +1,83 @@
+/* Page header, two-column layout, and the results column. */
+
+.site-header {
+  padding: clamp(20px, 3vw, 36px) max(4vw, 16px) 18px;
+  border-bottom: 6px solid var(--color-accent);
+  /* Always dark, in both color schemes */
+  background: #0d0e11;
+  color: #f1f1ee;
+
+  h1 {
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 70ch;
+    margin: 6px 0 0;
+    color: #b9bbc1;
+  }
+}
+
+/* Filters on the left, results on the right; stacked on narrow screens. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px max(4vw, 16px) 48px;
+
+  @media (max-width: 820px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.results {
+  .results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+  }
+
+  .count {
+    margin: 4px 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 12px;
+  }
+
+  .empty {
+    padding: 40px 0;
+    color: var(--color-text-muted);
+  }
+}
+
+/* A button that looks like a link, for small secondary actions. */
+.text-button {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--color-text-muted);
+    cursor: default;
+  }
+}

@@ -1,0 +1,27 @@
+/** A run of description text, or a highlighted number like "25%". */
+export type DescriptionPart = string | { v: string }
+
+export interface RawSkill {
+  id: string
+  name: string
+  category: string
+  cost: number
+  tags: string[]
+  description: DescriptionPart[]
+  unlock: { type: string; text: string }
+}
+
+export interface Skill extends RawSkill {
+  /** Plain-text description, for search. */
+  text: string
+  /** Tags we infer from the description; the game doesn't show these. */
+  derivedTags: string[]
+  /** Official and derived tags together. */
+  allTags: string[]
+}
+
+export interface TagGroup {
+  label: string
+  tags: string[]
+  derived?: boolean
+}

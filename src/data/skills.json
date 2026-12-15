@@ -1,0 +1,2937 @@
+[
+ {
+  "id": "pd3_skill_perk_above_suspicion",
+  "name": "Above Suspicion",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Employees will not detect you performing illegal actions while you are unmasked."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 80"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_junkie",
+  "name": "Adrenaline Junkie",
+  "category": "Cunning",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "If you have no Adrenaline while at full health, walking unmasked within ",
+   {
+    "v": "1"
+   },
+   " meter of a civilian will give you ",
+   {
+    "v": "20"
+   },
+   " Adrenaline."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick up a total of 25 loose cash or valuables on completed heists."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_rush",
+  "name": "Adrenaline Rush",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "All Adrenaline you gain increases by ",
+   {
+    "v": "25%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 15 Medic Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_sprint",
+  "name": "Adrenaline Sprint",
+  "category": "Survival",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "If you are unmasked and have Adrenaline, you will move faster."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Complete 3 heists before the alarm is raised."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_annihilation",
+  "name": "Annihilation",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Shotgun",
+   "Tactical"
+  ],
+  "description": [
+   "Shotgun and Tactical weapons deal ",
+   {
+    "v": "1%"
+   },
+   " more damage for each pellet or bullet that hits an enemy, up to a maximum of ",
+   {
+    "v": "20%"
+   },
+   ". This bonus stacks until the enemy dies."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 15 special enemies with Tactical weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_armor_breaker",
+  "name": "Armor Breaker",
+  "category": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "description": [
+   "Once a heister interacts with your Ammo Bag, they gain ",
+   {
+    "v": "2"
+   },
+   " Armor Penetration on the next magazine of their primary and secondary weapons."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 15 Ammo Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_armor_shredder",
+  "name": "Armor Shredder",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "SMG",
+   "Versatile"
+  ],
+  "description": [
+   "SMG and Versatile weapons deal ",
+   {
+    "v": "15%"
+   },
+   " increased damage to enemy armor."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 195 enemies with SMGs."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_armor_station",
+  "name": "Armor Station",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [
+   "Armor Bag"
+  ],
+  "description": [
+   "Deploying an Armor Bag fully restores armor for any heister within ",
+   {
+    "v": "10"
+   },
+   " meters."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 10 Armor Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_armor_piercing",
+  "name": "Armor-Piercing",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Shotgun",
+   "Precision"
+  ],
+  "description": [
+   "If a headshot from Shotgun or Precision weapons breaks an enemy's armor layer, it removes ",
+   {
+    "v": "1"
+   },
+   " additional layer."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 190 enemies with headshots using Precision weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_artificial_ally",
+  "name": "Artificial Ally",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Heisters receive ",
+   {
+    "v": "10%"
+   },
+   " of an ammo pickup for every second they stand within ",
+   {
+    "v": "5"
+   },
+   " meters of your Sentry Turret. There is a ",
+   {
+    "v": "1%"
+   },
+   " chance that this pickup will restore a throwable."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick up 275 ammo boxes dropped by law enforcement."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_bastion",
+  "name": "Bastion",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Automatically deflect the Dozer's melee and Bull Rush attacks. You also face no movement penalty from the Nader's gas cloud."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 30"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_beast_of_burden",
+  "name": "Beast Of Burden",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "You no longer suffer a movement penalty while carrying ",
+   {
+    "v": "2"
+   },
+   " bags. This will not negate movement penalties from heavy bags."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 70"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_berserker",
+  "name": "Berserker",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [
+   "SMG",
+   "Close Quarters"
+  ],
+  "description": [
+   "While reloading SMG or Close Quarters weapons, and for ",
+   {
+    "v": "2"
+   },
+   " seconds afterward, you take ",
+   {
+    "v": "50%"
+   },
+   " less damage from enemies within ",
+   {
+    "v": "5"
+   },
+   " meters."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 3 enemies while sliding with Close Quarters weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_blend_in",
+  "name": "Blend In",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Employees detect you ",
+   {
+    "v": "35%"
+   },
+   " slower in Secure areas while unmasked."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 20"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_brain_fog",
+  "name": "Brain Fog",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "Enemies affected by your Smoke Grenade deal ",
+   {
+    "v": "40%"
+   },
+   " less damage while caught in its cloud. This effect will continue for ",
+   {
+    "v": "5"
+   },
+   " seconds after they escape the smoke."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 250 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_breaking_point",
+  "name": "Breaking Point",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Brutal"
+  ],
+  "description": [
+   "Assault Rifle and Brutal weapons gain ",
+   {
+    "v": "0.1"
+   },
+   " Armor Penetration for every bullet missing from their magazine."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 6 enemies using the last bullet in a Brutal weapon's magazine."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_bullet_frenzy",
+  "name": "Bullet Frenzy",
+  "category": "Ordnance",
+  "cost": 5,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "description": [
+   "Once a heister interacts with your Ammo Bag, they deal ",
+   {
+    "v": "25%"
+   },
+   " more damage with the next magazine of their primary and secondary weapons."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 35 Ammo Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_bullseye",
+  "name": "Bullseye",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Revolver",
+   "Tactical"
+  ],
+  "description": [
+   "Revolver and Tactical weapons gain ",
+   {
+    "v": "50%"
+   },
+   " increased accuracy."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 30 enemies with revolvers."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_calling_shotgun",
+  "name": "Calling Shotgun",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Shotgun",
+   "Close Quarters"
+  ],
+  "description": [
+   "Shotgun and Close Quarters weapons have ",
+   {
+    "v": "30%"
+   },
+   " less spread while aiming down sights."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 225 enemies with shotguns."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_cam_distortion",
+  "name": "Cam Distortion",
+  "category": "Cunning",
+  "cost": 4,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "description": [
+   "Cameras within ",
+   {
+    "v": "0.5"
+   },
+   " meters of ECM Jammers you own are disabled. This effect starts when the ECM Jammer is placed and lasts until the ECM Jammer is removed or used up. Disabled cameras can't be hacked and all active runtimes on them are refunded."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Place 20 ECM Jammers."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_catapult",
+  "name": "Catapult",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Throw bags ",
+   {
+    "v": "30%"
+   },
+   " farther."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 40"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_chain_reaction",
+  "name": "Chain Reaction",
+  "category": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "Enemies killed while affected by your Shock Grenade will emit an electric pulse."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 45 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_sucker_punch",
+  "name": "Cheap Trick",
+  "category": "Firepower",
+  "cost": 6,
+  "tags": [
+   "Pistol",
+   "Tactical"
+  ],
+  "description": [
+   "Shooting stunned enemies with Pistol or Tactical weapons deals ",
+   {
+    "v": "20%"
+   },
+   " more damage."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 500 enemies with Tactical weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_cluster_bomb",
+  "name": "Cluster Bomb",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade"
+  ],
+  "description": [
+   "After exploding, your Frag Grenade will break into ",
+   {
+    "v": "2"
+   },
+   " smaller Flashbang Grenades that are affected by other skills."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Get 4 kills with a single grenade 3 times."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_collateral_damage",
+  "name": "Collateral Damage",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "LMG",
+   "Lethal"
+  ],
+  "description": [
+   "While aiming down sights with LMG or Lethal weapons, your shots penetrate ",
+   {
+    "v": "1"
+   },
+   " additional target."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 550 enemies with LMGs."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_combat_reload",
+  "name": "Combat Reload",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Close Quarters"
+  ],
+  "description": [
+   "Quick melee attacks on enemies instantly reload Pistol and Close Quarters weapons. This skill has a ",
+   {
+    "v": "6"
+   },
+   " second cooldown."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 70 enemies with pistols."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_concealed_carry",
+  "name": "Concealed Carry",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "You can use throwables while unmasked. This is considered an illegal action."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Complete 4 heists before the alarm is raised."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_consumerism",
+  "name": "Consumerism",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Increase your consumable capacity by ",
+   {
+    "v": "3"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 80"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_cracked",
+  "name": "Cracked",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "SMG",
+   "Brutal"
+  ],
+  "description": [
+   "When you break an enemy's armor layer with SMG or Brutal weapons, that enemy suffers ",
+   {
+    "v": "10%"
+   },
+   " increased damage from all sources."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 400 enemies with SMGs."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_crackshot",
+  "name": "Crackshot",
+  "category": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "description": [
+   "Your weapons deal ",
+   {
+    "v": "20%"
+   },
+   " damage to enemies at ",
+   {
+    "v": "10"
+   },
+   " meters and beyond."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 90"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_crowd_control",
+  "name": "Crowd Control",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "Civilians caught by your Flashbang Grenades cannot flee or be set free for ",
+   {
+    "v": "120"
+   },
+   " seconds."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 30 enemies with Flashbang Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_multitasker",
+  "name": "Crumple Zone",
+  "category": "Firepower",
+  "cost": 6,
+  "tags": [
+   "LMG",
+   "Brutal"
+  ],
+  "description": [
+   "When you break an enemy's armor layer with LMG or Brutal weapons, that enemy becomes heavily staggered."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 500 enemies with Brutal weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deadly_precision",
+  "name": "Deadly Precision",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Marksman",
+   "Precision"
+  ],
+  "description": [
+   "Each headshot with Marksman or Precision weapons makes your next shot deal ",
+   {
+    "v": "5%"
+   },
+   " more damage, up to a maximum of ",
+   {
+    "v": "20%"
+   },
+   ". Missing a shot reduces the total bonus by ",
+   {
+    "v": "10%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 95 enemies with headshots using Precision weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_doctors_orders",
+  "name": "Doctor's Orders",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Revive crewmates ",
+   {
+    "v": "50%"
+   },
+   " faster."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 10"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_dodge_this",
+  "name": "Dodge This",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Gain a permanent ",
+   {
+    "v": "20%"
+   },
+   " chance to Dodge incoming damage. Your maximum Dodge chance decreases by ",
+   {
+    "v": "20%"
+   },
+   " for each active armor plate."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Slide a total of 300 meters."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_drone_hijack",
+  "name": "Drone Hijack",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Gain ",
+   {
+    "v": "1"
+   },
+   " Runtime to spend on Black Hat operations. Hack drones by spending ",
+   {
+    "v": "1"
+   },
+   " Runtime. Once a hack wears off, the Runtime you spent will be refunded. Stealth drones stop moving and go blind for ",
+   {
+    "v": "15"
+   },
+   " seconds. Combat drones fight on your side for ",
+   {
+    "v": "15"
+   },
+   " seconds, then self-destruct."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Hack 15 devices."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_electric_tenderizer",
+  "name": "Electric Tenderizer",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "For each time a Shock Grenade pulse hits the same enemy, that enemy will take ",
+   {
+    "v": "5%"
+   },
+   " increased damage from all sources."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 30 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_power_recycle",
+  "name": "Electrical Interference",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "description": [
+   "When you destroy a Zapper's battery, regain ",
+   {
+    "v": "1"
+   },
+   " ECM Jammer."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Destroy 3 Zapper batteries."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_escape_artist",
+  "name": "Escape Artist",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "If you become downed with any Smoke Grenades in your possession, deploy one instead to gain a fixed ",
+   {
+    "v": "100%"
+   },
+   " chance to Dodge for ",
+   {
+    "v": "6"
+   },
+   " seconds. This ability refreshes after ",
+   {
+    "v": "120"
+   },
+   " seconds, and costs ",
+   {
+    "v": "1"
+   },
+   " down. No other modifiers affect this Dodge chance. It does not apply to fall damage or Zapper stuns."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 475 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_extra_protection",
+  "name": "Extra Protection",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Gain ",
+   {
+    "v": "10%"
+   },
+   " damage reduction to armor plates."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 50"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_fan_throw",
+  "name": "Fan Throw",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "description": [
+   "Hurl ",
+   {
+    "v": "3"
+   },
+   " Throwing Knives at once in a deadly arc. This maneuver costs ",
+   {
+    "v": "2"
+   },
+   " Throwing Knives."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 10 enemies with Throwing Knives."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_fast_negotiator",
+  "name": "Fast Negotiator",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Tie and trade hostages ",
+   {
+    "v": "75%"
+   },
+   " faster."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Zip-tie 7 civilians."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_flash_mob",
+  "name": "Flash Mob",
+  "category": "Cunning",
+  "cost": 1,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "Flashbang Grenades are silent, making them undetectable to anyone outside the flash radius."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 15 enemies with Flashbang Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_flow_state",
+  "name": "Flow State",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Taking non-environmental damage increases your Dodge chance by ",
+   {
+    "v": "5%"
+   },
+   " until you perform a successful Dodge."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 3 enemies while sliding."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_focus_fire",
+  "name": "Focus Fire",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "LMG",
+   "Wild"
+  ],
+  "description": [
+   "Each hit with LMG or Wild weapons grants a ",
+   {
+    "v": "2%"
+   },
+   " stability buff until you reload or swap weapons."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 300 enemies with LMGs."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_fortitude",
+  "name": "Fortitude",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Increase maximum Downs by ",
+   {
+    "v": "1"
+   },
+   " and bleedout duration by ",
+   {
+    "v": "50%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 100"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_full_recall",
+  "name": "Full Recall",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Interact with your placed gadgets to return them to inventory. Consumable gadgets can only be recovered if unused."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 60"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_fully_stocked",
+  "name": "Fully Stocked",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "description": [
+   "Your Ammo Bags restore all your throwables."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 90"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_grapeshot",
+  "name": "Grapeshot",
+  "category": "Logistics",
+  "cost": 4,
+  "tags": [
+   "Bola Wrangler"
+  ],
+  "description": [
+   "Bola Wrangler incapacitates and ties all civilians within ",
+   {
+    "v": "2"
+   },
+   " meters of the target."
+  ],
+  "unlock": {
+   "type": "Crimebond",
+   "text": "Unlocked via the High-Tech Crimebond."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_guardian_angel",
+  "name": "Guardian Angel",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Immediately after you revive a crewmate, both of you are immune to damage for ",
+   {
+    "v": "4"
+   },
+   " seconds."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 80"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_hall_pass",
+  "name": "Hall Pass",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "While you are unmasked, cameras will not detect you performing illegal actions."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 70"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_finishing_touch",
+  "name": "Hanging On",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "If you have one armor plate or less, killing a marked enemy will heal you for ",
+   {
+    "v": "5"
+   },
+   " health, or ",
+   {
+    "v": "20"
+   },
+   " health if you are below ",
+   {
+    "v": "75%"
+   },
+   " of your maximum health. If you are already at maximum health, you will receive Adrenaline."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Mark 15 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_head_games",
+  "name": "Head Games",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Lethal"
+  ],
+  "description": [
+   "Your headshot multiplier with Pistol and Lethal weapons increases by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 275 enemies with Lethal weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_head_guard",
+  "name": "Head Guard",
+  "category": "Survival",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Headshot kills reduce Armor Regeneration time by ",
+   {
+    "v": "0.5"
+   },
+   " seconds."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 20"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_health_guru",
+  "name": "Health Guru",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [
+   "Medic Bag"
+  ],
+  "description": [
+   "Your Medic Bags heal ",
+   {
+    "v": "100%"
+   },
+   " of a heister's maximum health."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 90"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_heavy_caliber",
+  "name": "Heavy Caliber",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Your Sentry Turrets gain an additional ",
+   {
+    "v": "1"
+   },
+   " Armor Penetration."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 230 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_heavy_smoker",
+  "name": "Heavy Smoker",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "Increase the duration of your Smoke Grenades by ",
+   {
+    "v": "50%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 95 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_high_explosive",
+  "name": "High Explosive",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "The explosion range of your explosive Throwables increases by ",
+   {
+    "v": "30%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 70"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_high_marks",
+  "name": "High Marks",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "You and your crew take ",
+   {
+    "v": "4%"
+   },
+   " less damage for each marked enemy within ",
+   {
+    "v": "10"
+   },
+   " meters, up to a maximum of ",
+   {
+    "v": "40%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Mark 30 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_highly_conductive",
+  "name": "Highly Conductive",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "Each time a Shock Grenade blast hits an enemy, they lose ",
+   {
+    "v": "1"
+   },
+   " layer of armor for as long as they are stunned. The enemy regains these layers once the stun wears off."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 30 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_hold_your_ground",
+  "name": "Hold Your Ground",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Standing still for ",
+   {
+    "v": "2"
+   },
+   " seconds increases your Dodge chance by ",
+   {
+    "v": "20%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Complete 3 heists after surviving 3 assaults."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_hollow_point_rounds",
+  "name": "Hollow-Point Rounds",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Wild"
+  ],
+  "description": [
+   "Pistol and Wild weapons deal ",
+   {
+    "v": "20%"
+   },
+   " more health damage."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 140 enemies with pistols."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_smgenius",
+  "name": "Hot Streak",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Revolver",
+   "Wild"
+  ],
+  "description": [
+   "Reloading an empty magazine on Revolver or Wild weapons grants a stack that increases their damage by ",
+   {
+    "v": "2.5%"
+   },
+   ", up to ",
+   {
+    "v": "10"
+   },
+   " stacks. Stacks last until you swap weapons or are downed."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 275 enemies with Wild weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_human_resources",
+  "name": "Human Resources",
+  "category": "Cunning",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Your throwables do not affect any civilians."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Zip-tie 14 civilians."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_human_shield",
+  "name": "Human Shield",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "While you are holding a human shield, take ",
+   {
+    "v": "40%"
+   },
+   " less damage."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 3 enemies while holding a human shield."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_infiltrator",
+  "name": "Infiltrator",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "When a guard begins detecting you, gain a ",
+   {
+    "v": "10%"
+   },
+   " run speed increase."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 20 guards while they are detecting you."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_inside_job",
+  "name": "Inside Job",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Successfully picking a lock, killing with a Throwing Knife, or collecting loose cash grants or refreshes a ",
+   {
+    "v": "10%"
+   },
+   " run speed increase."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick 85 locks."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_insurance_plan",
+  "name": "Insurance Plan",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Your crew gains a ",
+   {
+    "v": "5%"
+   },
+   " damage reduction for every tied hostage within ",
+   {
+    "v": "15"
+   },
+   " meters, up to a maximum of ",
+   {
+    "v": "50%"
+   },
+   ". Multiple instances of this skill will not stack."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Zip-tie 38 civilians."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_judo_chop",
+  "name": "Judo Chop",
+  "category": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Perform a quick melee on an unalerted guard to kill them instantly. Any guard killed this way must be examined closely by guards or civilians before they realize your victim is dead."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 110 enemies with a silenced weapon."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_knife_expert",
+  "name": "Knife Expert",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "description": [
+   "Throwing Knives will penetrate ",
+   {
+    "v": "2"
+   },
+   " enemies."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 4 enemies with Throwing Knives."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_laceration",
+  "name": "Laceration",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "description": [
+   "Throwing Knives cause Bleeding on targets. Over a duration of ",
+   {
+    "v": "3"
+   },
+   " seconds, Bleeding enemies will suffer double damage from Throwing Knives directly hitting health."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 20 enemies with Throwing Knives."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_locksmith",
+  "name": "Locksmith",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "While lockpicking, successful inputs fill the progress bar ",
+   {
+    "v": "50%"
+   },
+   " higher."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 50"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_long_barrel",
+  "name": "Long Barrel",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Revolver",
+   "Close Quarters"
+  ],
+  "description": [
+   "Revolver and Close Quarters weapons receive a ",
+   {
+    "v": "25%"
+   },
+   " reduction to damage falloff."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 110 enemies with Close Quarters weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_machine_war",
+  "name": "Machine War",
+  "category": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "The Sentry Turret's damage bonus increases to ",
+   {
+    "v": "1%"
+   },
+   " and applies to all other turrets in your network. This group bonus no longer resets if you pick up a turret, and any case of overheating only reduces the bonus by ",
+   {
+    "v": "25%"
+   },
+   ". The bonus still caps at ",
+   {
+    "v": "100%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 275 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_mad_bomber",
+  "name": "Mad Bomber",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade"
+  ],
+  "description": [
+   "When your Frag Grenade explodes, it grants a ",
+   {
+    "v": "15%"
+   },
+   " chance to restore ",
+   {
+    "v": "1"
+   },
+   " Frag Grenade."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 25 enemies with Frag Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_magnetic_charm",
+  "name": "Magnetic Charm",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Every guard, employee or law enforcement you trade counts as ",
+   {
+    "v": "1"
+   },
+   " additional hostage."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Trade 15 hostages."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_marked_for_death",
+  "name": "Marked for Death",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "When an enemy Downs or disables you, mark that enemy and up to ",
+   {
+    "v": "5"
+   },
+   " enemies within ",
+   {
+    "v": "5"
+   },
+   " meters."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Mark 3 special enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_marked_for_execution",
+  "name": "Marked for Execution",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Precision"
+  ],
+  "description": [
+   "Assault Rifle and Precision weapons deal ",
+   {
+    "v": "15%"
+   },
+   " increased damage to marked targets."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 300 enemies with assault rifles."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_master_key",
+  "name": "Master Key",
+  "category": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Perform a quick melee to unlock doors and lockers. This ability only works on locks that can be picked. If you melee a breachable door, it will unlock instead of breaking."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Destroy 3 door locks."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_miracle_worker",
+  "name": "Miracle Worker",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [
+   "Medic Bag"
+  ],
+  "description": [
+   "Whenever you deploy a Medic Bag, you and all crewmates within ",
+   {
+    "v": "10"
+   },
+   " meters of the bag return to full health. This effect will revive any downed heisters within range."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 7 Medic Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_munitions_expert",
+  "name": "Munitions Expert",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "description": [
+   "Heisters that interact with your Ammo Bags restore ",
+   {
+    "v": "50%"
+   },
+   " additional ammo."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 60"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_omnidirectional",
+  "name": "Omnidirectional",
+  "category": "Ordnance",
+  "cost": 1,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Sentry Turrets can now rotate a full ",
+   {
+    "v": "360"
+   },
+   " degrees."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 30 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_on_the_run",
+  "name": "On The Run",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "While sprinting or sliding, and for ",
+   {
+    "v": "2"
+   },
+   " seconds afterward, your Dodge chance increases by ",
+   {
+    "v": "15%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Sprint through 4 doors."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_open_mic",
+  "name": "Open Mic",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Answer radios ",
+   {
+    "v": "50%"
+   },
+   " faster."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 40"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_overcharged",
+  "name": "Overcharged",
+  "category": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "Your Shock Grenades pulse ",
+   {
+    "v": "2"
+   },
+   " additional times before expiring."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 45 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_overcooked",
+  "name": "Overcooked",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Explosive throwables and weapons detonate immediately on impact instead of using a timer."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 10 enemies with Frag Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_pain_tolerance",
+  "name": "Pain Tolerance",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Any damage inflicted on your Adrenaline is reduced by ",
+   {
+    "v": "10%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Complete 4 heists without going into custody."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_pied_piper",
+  "name": "Pied Piper",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Command up to ",
+   {
+    "v": "5"
+   },
+   " hostages to follow you at once."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Zip-tie 26 civilians."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_plain_sight",
+  "name": "Plain Sight",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Cameras detect you ",
+   {
+    "v": "35%"
+   },
+   " slower in Private areas while unmasked."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 10"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_playback",
+  "name": "Playback",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Gain ",
+   {
+    "v": "1"
+   },
+   " Runtime to spend on Black Hat operations. Spend ",
+   {
+    "v": "1"
+   },
+   " Runtime to make a hacked security camera loop its footage, stopping it from detecting your crew. If a looped camera is destroyed, the Runtime you spent will be refunded."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Hack 4 cameras."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_point_blank",
+  "name": "Point Blank",
+  "category": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "description": [
+   "Deal ",
+   {
+    "v": "10%"
+   },
+   " more damage to enemies while within ",
+   {
+    "v": "3"
+   },
+   " meters."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 100"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_poisonous_gas",
+  "name": "Poisonous Gas",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "Enemies suffer ",
+   {
+    "v": "10"
+   },
+   " points of health damage per second while standing in your Smoke Grenade cloud. This does not affect Dozers or Naders."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 325 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_electrical_interference",
+  "name": "Power Recycle",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "description": [
+   "While your ECM Jammer is active, enemies become stunned for ",
+   {
+    "v": "5"
+   },
+   " seconds after anyone in your crew shoots them."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Place 10 ECM Jammers."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_premium_bag",
+  "name": "Premium Bag",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "description": [
+   "When you deploy an Ammo Bag, all heisters within ",
+   {
+    "v": "5"
+   },
+   " meters regain ",
+   {
+    "v": "2"
+   },
+   " throwables."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Deploy 7 Ammo Bags."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_prison_shiv",
+  "name": "Prison Shiv",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "description": [
+   "Every ",
+   {
+    "v": "3"
+   },
+   " ammo boxes you pick up will restore ",
+   {
+    "v": "1"
+   },
+   " Throwing Knife, but you can no longer get knives from Ammo Bags."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick up 550 ammo boxes dropped by law enforcement."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_pump_the_jam",
+  "name": "Pump The Jam",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "description": [
+   "Active ECM Jammers mark cameras, FBI vans, and all special-type enemies for your crew."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Place 4 ECM Jammers."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_rifleman",
+  "name": "Punch Through",
+  "category": "Firepower",
+  "cost": 5,
+  "tags": [
+   "Marksman",
+   "Brutal"
+  ],
+  "description": [
+   "Marksman and Brutal weapons gain an additional ",
+   {
+    "v": "1"
+   },
+   " Armor Penetration."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 575 enemies with marksman rifles."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_quick_chamber",
+  "name": "Quick Chamber",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Shotgun",
+   "Lethal"
+  ],
+  "description": [
+   "Shotgun and Lethal weapons reload ",
+   {
+    "v": "20%"
+   },
+   " faster."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 110 enemies with shotguns."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_quick_draw",
+  "name": "Quick Draw",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Increase your weapon swap speed."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 40"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_radio_star",
+  "name": "Radio Star",
+  "category": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Gain ",
+   {
+    "v": "1"
+   },
+   " Runtime to spend on Black Hat operations. Hack a guard's radio to cause a distraction. The distracted guard will pause any action for ",
+   {
+    "v": "10"
+   },
+   " seconds. When the disturbance passes, the guard will return to their previous business. If the guard was escorting a heister, they will go back on patrol. If the guard was about to detain a heister, they will go into Search mode instead. You must keep a line of sight on the guard to hack their radio. This skill has a ",
+   {
+    "v": "20"
+   },
+   " second cooldown."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Use 3 heist lures."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_rapid_reload",
+  "name": "Rapid Reload",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "LMG",
+   "Versatile"
+  ],
+  "description": [
+   "LMG and Versatile weapons reload ",
+   {
+    "v": "25%"
+   },
+   " faster. This bonus doubles when reloading an empty magazine."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 110 enemies with Versatile weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_rapid_response",
+  "name": "Rapid Response",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "While at full health, you gain ",
+   {
+    "v": "25"
+   },
+   " Adrenaline when you steal loose cash, perform a takedown, kill an enemy with a Throwing Knife, revive a crewmate, or when a crewmate uses your Medic Bag."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Revive crewmates 3 times."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_relay_node",
+  "name": "Relay Node",
+  "category": "Cunning",
+  "cost": 5,
+  "tags": [
+   "Snitch"
+  ],
+  "description": [
+   "Snitch marks and temporarily disables cameras within its radius for its duration."
+  ],
+  "unlock": {
+   "type": "Crimebond",
+   "text": "Unlocked via the High-Tech Crimebond."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_renewable_energy",
+  "name": "Renewable Energy",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "Destroying a Zapper's battery or landmine restores ",
+   {
+    "v": "1"
+   },
+   " Shock Grenade."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Destroy 2 Zapper batteries."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_repair_job",
+  "name": "Repair Job",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Perform a quick melee on your Sentry Turret to restore ",
+   {
+    "v": "25%"
+   },
+   " of its durability. Zap your turret with a Shock Grenade to repair it completely."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 85 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_ricochet",
+  "name": "Ricochet",
+  "category": "Firepower",
+  "cost": 5,
+  "tags": [
+   "Marksman",
+   "Lethal"
+  ],
+  "description": [
+   "Headshots with Marksman or Lethal weapons also deal the original shot's damage to all enemies within ",
+   {
+    "v": "2"
+   },
+   " meters of the target. This effect will not penetrate armor."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Get 4 double kills with Lethal weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_scar_tissue",
+  "name": "Scar Tissue",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Your maximum health increases by ",
+   {
+    "v": "40"
+   },
+   " for each Down you have suffered."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 40"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_scare_tactics",
+  "name": "Scare Tactics",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Shout at nearby guards, SWAT or Heavy SWAT and force them to surrender. Dealing damage or looking away from the target will cancel their surrender. Once taken hostage, the SWAT obeys all civilian rules. You cannot have more than ",
+   {
+    "v": "1"
+   },
+   " SWAT hostage at a time."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 3 enemies with headshots while holding a human shield."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_scavenger",
+  "name": "Scavenger",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Ammo pickups offer a ",
+   {
+    "v": "3%"
+   },
+   " chance to restore ",
+   {
+    "v": "1"
+   },
+   " throwable."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 20"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_security_expert",
+  "name": "Security Expert",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Spend ",
+   {
+    "v": "1"
+   },
+   " Runtime to make a hacked camera automatically mark all guards or law enforcement within range. Targets stay marked for ",
+   {
+    "v": "12"
+   },
+   " seconds after leaving the camera's field of view."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Mark 3 enemies through a camera."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_seeing_red",
+  "name": "Seeing Red",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "While you have Adrenaline, increase damage by ",
+   {
+    "v": "15%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Complete 5 heists after the assault has started."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_sentry_operator",
+  "name": "Sentry Operator",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Double your Sentry Turret's durability."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 130 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_shields_up",
+  "name": "Shields Up",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "description": [
+   "Sentry Turrets suffer ",
+   {
+    "v": "50%"
+   },
+   " less durability damage from enemy attacks and interference."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 185 enemies using Sentry Turrets."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_shine_on",
+  "name": "Shine On",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "The stun duration of Flashbang Grenades increases by ",
+   {
+    "v": "75%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 110 enemies with Flashbang Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_shock_factor",
+  "name": "Shock Factor",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "The electricity from Shock Grenades jumps to ",
+   {
+    "v": "2"
+   },
+   " additional targets."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 25 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_signal_catch",
+  "name": "Signal Catch",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Answer radios remotely when you have line of sight to the guard's body."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Mark 10 guards."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_skull_trauma",
+  "name": "Skull Trauma",
+  "category": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Revolver",
+   "Precision"
+  ],
+  "description": [
+   "Headshots with Revolver or Precision weapons deal ",
+   {
+    "v": "15%"
+   },
+   " more damage."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 95 enemies with revolvers."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_slippery",
+  "name": "Slippery",
+  "category": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "After a guard cuffs you, lockpick the cuffs to break free."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick 40 locks."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_smoke_assassin",
+  "name": "Smoke Assassin",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "Any headshot damage you inflict while standing in a Smoke Grenade cloud increases by ",
+   {
+    "v": "50%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 500 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_smokescreen",
+  "name": "Smokescreen",
+  "category": "Survival",
+  "cost": 5,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "description": [
+   "If you or your crew have any chance to Dodge, it doubles while you are standing in a Smoke Grenade cloud. If you or your crew have no chance to Dodge, instead gain ",
+   {
+    "v": "25%"
+   },
+   " Dodge."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 675 enemies with Smoke Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_burn_damage",
+  "name": "Softened Up",
+  "category": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade",
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "Enemies injured by your Frag or Flashbang Grenades suffer an additional ",
+   {
+    "v": "20%"
+   },
+   " damage from all sources."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 50 enemies with Frag Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_spatial_awareness",
+  "name": "Spatial Awareness",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [
+   "Assault Rifle",
+   "Tactical"
+  ],
+  "description": [
+   "Killing a marked enemy with Assault Rifle or Tactical weapons pings the nearest unmarked target within ",
+   {
+    "v": "10"
+   },
+   " meters."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 110 enemies with assault rifles."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_speedloader",
+  "name": "Speedloader",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "For each bullet or pellet that hits an enemy, your next reload is ",
+   {
+    "v": "1%"
+   },
+   " faster, up to a maximum of ",
+   {
+    "v": "70%"
+   },
+   ". Resets on reload."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 50"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_spoils_of_war",
+  "name": "Spoils of War",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Marksman",
+   "Versatile"
+  ],
+  "description": [
+   "Killing an enemy that still has armor with Marksman or Versatile weapons automatically collects their ammo drop."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 195 enemies with marksman rifles."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_spotlight",
+  "name": "Spotlight",
+  "category": "Cunning",
+  "cost": 2,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "Enemies caught by your Flashbang Grenades are marked for the entire crew."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 65 enemies with Flashbang Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_smg_adept",
+  "name": "Spray Control",
+  "category": "Firepower",
+  "cost": 2,
+  "tags": [
+   "SMG",
+   "Wild"
+  ],
+  "description": [
+   "SMG and Wild weapons have ",
+   {
+    "v": "40%"
+   },
+   " less spread."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 45 enemies firing from the hip with Wild weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_steady_hands",
+  "name": "Steady Hands",
+  "category": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Versatile"
+  ],
+  "description": [
+   "Kills with Assault Rifle or Versatile weapons within ",
+   {
+    "v": "6"
+   },
+   " meters increase that weapon's hip-fire accuracy by ",
+   {
+    "v": "35%"
+   },
+   ". Kills farther than ",
+   {
+    "v": "6"
+   },
+   " meters increase its aim down sights stability by ",
+   {
+    "v": "35%"
+   },
+   ". These buffs last for ",
+   {
+    "v": "4"
+   },
+   " seconds."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 300 enemies with Versatile weapons."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_1",
+  "name": "Stockpile: Bags",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Increase the number of charges in your deployable bags by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 10"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_2",
+  "name": "Stockpile: Bags+",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Increase the number of charges in your deployable bags by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 40"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_3",
+  "name": "Stockpile: Bags++",
+  "category": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Increase the number of charges in your deployable bags by ",
+   {
+    "v": "2"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 90"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deployable_count_1",
+  "name": "Stockpile: Deployables",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Increase the number of deployables you can carry by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 50"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_deployable_count_2",
+  "name": "Stockpile: Deployables+",
+  "category": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Increase the number of deployables you can carry by ",
+   {
+    "v": "2"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 100"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_utility_belt",
+  "name": "Stockpile: Throwables",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Increase the total number of throwables you can carry by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 30"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_extra_pockets",
+  "name": "Stockpile: Throwables+",
+  "category": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Increase the total number of throwables you can carry by ",
+   {
+    "v": "2"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 100"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_tool_count_1",
+  "name": "Stockpile: Tool",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Increase the number of tools you can carry by ",
+   {
+    "v": "1"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 30"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_tool_count_2",
+  "name": "Stockpile: Tool+",
+  "category": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Increase the number of tools you can carry by ",
+   {
+    "v": "2"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 60"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_weapon_ammo_1",
+  "name": "Stockpile: Weapons",
+  "category": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "description": [
+   "Increase your weapons' reserve ammo capacity by ",
+   {
+    "v": "25%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 30"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_weapon_ammo_2",
+  "name": "Stockpile: Weapons+",
+  "category": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "Increase your weapons' reserve ammo capacity by ",
+   {
+    "v": "50%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 80"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_strong_armed",
+  "name": "Strong-Armed",
+  "category": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "description": [
+   "Reduce the movement penalty from carrying heavy bags and items."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 20"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_stunned",
+  "name": "Stunned",
+  "category": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "description": [
+   "The stun duration from Shock Grenades increases by ",
+   {
+    "v": "50%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Stun 9 enemies."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_sunburn",
+  "name": "Sunburn",
+  "category": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "description": [
+   "Enemies affected by your Flashbang Grenades will lose half their armor layers. This effect can only happen once per enemy."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Affect 160 enemies with Flashbang Grenades."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_sweet_spot",
+  "name": "Sweet Spot",
+  "category": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "description": [
+   "Your weapons deal ",
+   {
+    "v": "10%"
+   },
+   " to enemies between ",
+   {
+    "v": "3"
+   },
+   " and ",
+   {
+    "v": "10"
+   },
+   " meters away."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 90"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_the_good_stuff",
+  "name": "The Good Stuff",
+  "category": "Logistics",
+  "cost": 5,
+  "tags": [
+   "Snowy"
+  ],
+  "description": [
+   "Increase all of Snowy's buff effects by ",
+   {
+    "v": "20%"
+   },
+   "."
+  ],
+  "unlock": {
+   "type": "Crimebond",
+   "text": "Unlocked via the High-Tech Crimebond."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_thrill_seeker",
+  "name": "Thrill Seeker",
+  "category": "Survival",
+  "cost": 4,
+  "tags": [],
+  "description": [
+   "While you are unmasked, your Adrenaline no longer decreases."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Pick up a total of 140 loose cash or valuables on completed heists."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_trade_broker",
+  "name": "Trade Broker",
+  "category": "Logistics",
+  "cost": 5,
+  "tags": [],
+  "description": [
+   "Each hostage you trade counts as ",
+   {
+    "v": "4"
+   },
+   " additional hostages."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Trade 40 hostages."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_trauma_response",
+  "name": "Trauma Response",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "For every point of damage on your current Resistant armor plate, gain ",
+   {
+    "v": "1%"
+   },
+   " damage reduction."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 60"
+  }
+ },
+ {
+  "id": "pd3_skill_perk_under_pressure",
+  "name": "Under Pressure",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Successfully dodging any damage restores ",
+   {
+    "v": "2"
+   },
+   " points of health. When health is at maximum, gain ",
+   {
+    "v": "2"
+   },
+   " Adrenaline."
+  ],
+  "unlock": {
+   "type": "Challenge",
+   "text": "Kill 2 enemies with headshots while sliding."
+  }
+ },
+ {
+  "id": "pd3_skill_perk_unshakable",
+  "name": "Unshakable",
+  "category": "Survival",
+  "cost": 3,
+  "tags": [],
+  "description": [
+   "Disengage from Zapper and Cloaker stun attacks. This ability has a ",
+   {
+    "v": "60"
+   },
+   " second cooldown."
+  ],
+  "unlock": {
+   "type": "Infamy",
+   "text": "Reach Infamy Level 70"
+  }
+ }
+]
