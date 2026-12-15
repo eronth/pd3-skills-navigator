@@ -1,0 +1,1513 @@
+[
+ {
+  "id": "pd3_skill_perk_above_suspicion",
+  "name": "Above Suspicion",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 80",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_junkie",
+  "name": "Adrenaline Junkie",
+  "group": "Cunning",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Challenge: Pick up a total of 25 loose cash or valuables on completed heists.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_rush",
+  "name": "Adrenaline Rush",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Deploy 15 Medic Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_adrenaline_sprint",
+  "name": "Adrenaline Sprint",
+  "group": "Survival",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Challenge: Complete 3 heists before the alarm is raised.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_annihilation",
+  "name": "Annihilation",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Shotgun",
+   "Tactical"
+  ],
+  "unlock": "Challenge: Kill 15 special enemies with Tactical weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_armor_breaker",
+  "name": "Armor Breaker",
+  "group": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "unlock": "Challenge: Deploy 15 Ammo Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_armor_shredder",
+  "name": "Armor Shredder",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "SMG",
+   "Versatile"
+  ],
+  "unlock": "Challenge: Kill 195 enemies with SMGs.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_armor_station",
+  "name": "Armor Station",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [
+   "Armor Bag"
+  ],
+  "unlock": "Challenge: Deploy 10 Armor Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_armor_piercing",
+  "name": "Armor-Piercing",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Shotgun",
+   "Precision"
+  ],
+  "unlock": "Challenge: Kill 190 enemies with headshots using Precision weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_artificial_ally",
+  "name": "Artificial Ally",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Pick up 275 ammo boxes dropped by law enforcement.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_bastion",
+  "name": "Bastion",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 30",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_beast_of_burden",
+  "name": "Beast Of Burden",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 70",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_berserker",
+  "name": "Berserker",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [
+   "SMG",
+   "Close Quarters"
+  ],
+  "unlock": "Challenge: Kill 3 enemies while sliding with Close Quarters weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_blend_in",
+  "name": "Blend In",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 20",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_brain_fog",
+  "name": "Brain Fog",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 250 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_breaking_point",
+  "name": "Breaking Point",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Brutal"
+  ],
+  "unlock": "Challenge: Kill 6 enemies using the last bullet in a Brutal weapon's magazine.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_bullet_frenzy",
+  "name": "Bullet Frenzy",
+  "group": "Ordnance",
+  "cost": 5,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "unlock": "Challenge: Deploy 35 Ammo Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_bullseye",
+  "name": "Bullseye",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Revolver",
+   "Tactical"
+  ],
+  "unlock": "Challenge: Kill 30 enemies with revolvers.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_calling_shotgun",
+  "name": "Calling Shotgun",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Shotgun",
+   "Close Quarters"
+  ],
+  "unlock": "Challenge: Kill 225 enemies with shotguns.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_cam_distortion",
+  "name": "Cam Distortion",
+  "group": "Cunning",
+  "cost": 4,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "unlock": "Challenge: Place 20 ECM Jammers.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_catapult",
+  "name": "Catapult",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 40",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_chain_reaction",
+  "name": "Chain Reaction",
+  "group": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 45 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_sucker_punch",
+  "name": "Cheap Trick",
+  "group": "Firepower",
+  "cost": 6,
+  "tags": [
+   "Pistol",
+   "Tactical"
+  ],
+  "unlock": "Challenge: Kill 500 enemies with Tactical weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_cluster_bomb",
+  "name": "Cluster Bomb",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade"
+  ],
+  "unlock": "Challenge: Get 4 kills with a single grenade 3 times.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_collateral_damage",
+  "name": "Collateral Damage",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "LMG",
+   "Lethal"
+  ],
+  "unlock": "Challenge: Kill 550 enemies with LMGs.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_combat_reload",
+  "name": "Combat Reload",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Close Quarters"
+  ],
+  "unlock": "Challenge: Kill 70 enemies with pistols.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_concealed_carry",
+  "name": "Concealed Carry",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Challenge: Complete 4 heists before the alarm is raised.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_consumerism",
+  "name": "Consumerism",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 80",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_cracked",
+  "name": "Cracked",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "SMG",
+   "Brutal"
+  ],
+  "unlock": "Challenge: Kill 400 enemies with SMGs.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_crackshot",
+  "name": "Crackshot",
+  "group": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 90",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_crowd_control",
+  "name": "Crowd Control",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Affect 30 enemies with Flashbang Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_multitasker",
+  "name": "Crumple Zone",
+  "group": "Firepower",
+  "cost": 6,
+  "tags": [
+   "LMG",
+   "Brutal"
+  ],
+  "unlock": "Challenge: Kill 500 enemies with Brutal weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deadly_precision",
+  "name": "Deadly Precision",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Marksman",
+   "Precision"
+  ],
+  "unlock": "Challenge: Kill 95 enemies with headshots using Precision weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_doctors_orders",
+  "name": "Doctor's Orders",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 10",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_dodge_this",
+  "name": "Dodge This",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Slide a total of 300 meters.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_drone_hijack",
+  "name": "Drone Hijack",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Hack 15 devices.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_electric_tenderizer",
+  "name": "Electric Tenderizer",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 30 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_power_recycle",
+  "name": "Electrical Interference",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "unlock": "Challenge: Destroy 3 Zapper batteries.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_escape_artist",
+  "name": "Escape Artist",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 475 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_extra_protection",
+  "name": "Extra Protection",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 50",
+  "free": true
+ },
+ {
+  "id": "pd3_skill_perk_fan_throw",
+  "name": "Fan Throw",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "unlock": "Challenge: Kill 10 enemies with Throwing Knives.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_fast_negotiator",
+  "name": "Fast Negotiator",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Challenge: Zip-tie 7 civilians.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_flash_mob",
+  "name": "Flash Mob",
+  "group": "Cunning",
+  "cost": 1,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Affect 15 enemies with Flashbang Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_flow_state",
+  "name": "Flow State",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 3 enemies while sliding.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_focus_fire",
+  "name": "Focus Fire",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "LMG",
+   "Wild"
+  ],
+  "unlock": "Challenge: Kill 300 enemies with LMGs.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_fortitude",
+  "name": "Fortitude",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 100",
+  "free": true
+ },
+ {
+  "id": "pd3_skill_perk_full_recall",
+  "name": "Full Recall",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 60",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_fully_stocked",
+  "name": "Fully Stocked",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "unlock": "Infamy: Reach Infamy Level 90",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_grapeshot",
+  "name": "Grapeshot",
+  "group": "Logistics",
+  "cost": 4,
+  "tags": [
+   "Bola Wrangler"
+  ],
+  "unlock": "Crimebond: Unlocked via the High-Tech Crimebond.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_guardian_angel",
+  "name": "Guardian Angel",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 80",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_hall_pass",
+  "name": "Hall Pass",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 70",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_finishing_touch",
+  "name": "Hanging On",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Mark 15 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_head_games",
+  "name": "Head Games",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Lethal"
+  ],
+  "unlock": "Challenge: Kill 275 enemies with Lethal weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_head_guard",
+  "name": "Head Guard",
+  "group": "Survival",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 20",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_health_guru",
+  "name": "Health Guru",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [
+   "Medic Bag"
+  ],
+  "unlock": "Infamy: Reach Infamy Level 90",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_heavy_caliber",
+  "name": "Heavy Caliber",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 230 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_heavy_smoker",
+  "name": "Heavy Smoker",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 95 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_high_explosive",
+  "name": "High Explosive",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 70",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_high_marks",
+  "name": "High Marks",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Mark 30 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_highly_conductive",
+  "name": "Highly Conductive",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 30 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_hold_your_ground",
+  "name": "Hold Your Ground",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Complete 3 heists after surviving 3 assaults.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_hollow_point_rounds",
+  "name": "Hollow-Point Rounds",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Pistol",
+   "Wild"
+  ],
+  "unlock": "Challenge: Kill 140 enemies with pistols.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_smgenius",
+  "name": "Hot Streak",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Revolver",
+   "Wild"
+  ],
+  "unlock": "Challenge: Kill 275 enemies with Wild weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_human_resources",
+  "name": "Human Resources",
+  "group": "Cunning",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Challenge: Zip-tie 14 civilians.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_human_shield",
+  "name": "Human Shield",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 3 enemies while holding a human shield.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_infiltrator",
+  "name": "Infiltrator",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 20 guards while they are detecting you.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_inside_job",
+  "name": "Inside Job",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Pick 85 locks.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_insurance_plan",
+  "name": "Insurance Plan",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Zip-tie 38 civilians.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_judo_chop",
+  "name": "Judo Chop",
+  "group": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Kill 110 enemies with a silenced weapon.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_knife_expert",
+  "name": "Knife Expert",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "unlock": "Challenge: Kill 4 enemies with Throwing Knives.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_laceration",
+  "name": "Laceration",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "unlock": "Challenge: Kill 20 enemies with Throwing Knives.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_locksmith",
+  "name": "Locksmith",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 50",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_long_barrel",
+  "name": "Long Barrel",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Revolver",
+   "Close Quarters"
+  ],
+  "unlock": "Challenge: Kill 110 enemies with Close Quarters weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_machine_war",
+  "name": "Machine War",
+  "group": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 275 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_mad_bomber",
+  "name": "Mad Bomber",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade"
+  ],
+  "unlock": "Challenge: Kill 25 enemies with Frag Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_magnetic_charm",
+  "name": "Magnetic Charm",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Trade 15 hostages.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_marked_for_death",
+  "name": "Marked for Death",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Mark 3 special enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_marked_for_execution",
+  "name": "Marked for Execution",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Precision"
+  ],
+  "unlock": "Challenge: Kill 300 enemies with assault rifles.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_master_key",
+  "name": "Master Key",
+  "group": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Destroy 3 door locks.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_miracle_worker",
+  "name": "Miracle Worker",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [
+   "Medic Bag"
+  ],
+  "unlock": "Challenge: Deploy 7 Medic Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_munitions_expert",
+  "name": "Munitions Expert",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "unlock": "Infamy: Reach Infamy Level 60",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_omnidirectional",
+  "name": "Omnidirectional",
+  "group": "Ordnance",
+  "cost": 1,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 30 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_on_the_run",
+  "name": "On The Run",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Sprint through 4 doors.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_open_mic",
+  "name": "Open Mic",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 40",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_overcharged",
+  "name": "Overcharged",
+  "group": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 45 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_overcooked",
+  "name": "Overcooked",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 10 enemies with Frag Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_pain_tolerance",
+  "name": "Pain Tolerance",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Complete 4 heists without going into custody.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_pied_piper",
+  "name": "Pied Piper",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Challenge: Zip-tie 26 civilians.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_plain_sight",
+  "name": "Plain Sight",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 10",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_playback",
+  "name": "Playback",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Hack 4 cameras.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_point_blank",
+  "name": "Point Blank",
+  "group": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 100",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_poisonous_gas",
+  "name": "Poisonous Gas",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 325 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_electrical_interference",
+  "name": "Power Recycle",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "unlock": "Challenge: Place 10 ECM Jammers.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_premium_bag",
+  "name": "Premium Bag",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [
+   "Ammo Bag"
+  ],
+  "unlock": "Challenge: Deploy 7 Ammo Bags.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_prison_shiv",
+  "name": "Prison Shiv",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [
+   "Throwing Knife"
+  ],
+  "unlock": "Challenge: Pick up 550 ammo boxes dropped by law enforcement.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_pump_the_jam",
+  "name": "Pump The Jam",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [
+   "ECM Jammer"
+  ],
+  "unlock": "Challenge: Place 4 ECM Jammers.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_rifleman",
+  "name": "Punch Through",
+  "group": "Firepower",
+  "cost": 5,
+  "tags": [
+   "Marksman",
+   "Brutal"
+  ],
+  "unlock": "Challenge: Kill 575 enemies with marksman rifles.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_quick_chamber",
+  "name": "Quick Chamber",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "Shotgun",
+   "Lethal"
+  ],
+  "unlock": "Challenge: Kill 110 enemies with shotguns.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_quick_draw",
+  "name": "Quick Draw",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 40",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_radio_star",
+  "name": "Radio Star",
+  "group": "Cunning",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Use 3 heist lures.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_rapid_reload",
+  "name": "Rapid Reload",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "LMG",
+   "Versatile"
+  ],
+  "unlock": "Challenge: Kill 110 enemies with Versatile weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_rapid_response",
+  "name": "Rapid Response",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Revive crewmates 3 times.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_relay_node",
+  "name": "Relay Node",
+  "group": "Cunning",
+  "cost": 5,
+  "tags": [
+   "Snitch"
+  ],
+  "unlock": "Crimebond: Unlocked via the High-Tech Crimebond.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_renewable_energy",
+  "name": "Renewable Energy",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Destroy 2 Zapper batteries.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_repair_job",
+  "name": "Repair Job",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 85 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_ricochet",
+  "name": "Ricochet",
+  "group": "Firepower",
+  "cost": 5,
+  "tags": [
+   "Marksman",
+   "Lethal"
+  ],
+  "unlock": "Challenge: Get 4 double kills with Lethal weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_scar_tissue",
+  "name": "Scar Tissue",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 40",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_scare_tactics",
+  "name": "Scare Tactics",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 3 enemies with headshots while holding a human shield.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_scavenger",
+  "name": "Scavenger",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 20",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_security_expert",
+  "name": "Security Expert",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Mark 3 enemies through a camera.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_seeing_red",
+  "name": "Seeing Red",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Complete 5 heists after the assault has started.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_sentry_operator",
+  "name": "Sentry Operator",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 130 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_shields_up",
+  "name": "Shields Up",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Sentry Turret"
+  ],
+  "unlock": "Challenge: Kill 185 enemies using Sentry Turrets.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_shine_on",
+  "name": "Shine On",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Affect 110 enemies with Flashbang Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_shock_factor",
+  "name": "Shock Factor",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 25 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_signal_catch",
+  "name": "Signal Catch",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Mark 10 guards.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_skull_trauma",
+  "name": "Skull Trauma",
+  "group": "Firepower",
+  "cost": 4,
+  "tags": [
+   "Revolver",
+   "Precision"
+  ],
+  "unlock": "Challenge: Kill 95 enemies with revolvers.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_slippery",
+  "name": "Slippery",
+  "group": "Cunning",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Pick 40 locks.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_smoke_assassin",
+  "name": "Smoke Assassin",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 500 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_smokescreen",
+  "name": "Smokescreen",
+  "group": "Survival",
+  "cost": 5,
+  "tags": [
+   "Smoke Grenade"
+  ],
+  "unlock": "Challenge: Affect 675 enemies with Smoke Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_burn_damage",
+  "name": "Softened Up",
+  "group": "Ordnance",
+  "cost": 3,
+  "tags": [
+   "Frag Grenade",
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Kill 50 enemies with Frag Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_spatial_awareness",
+  "name": "Spatial Awareness",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [
+   "Assault Rifle",
+   "Tactical"
+  ],
+  "unlock": "Challenge: Kill 110 enemies with assault rifles.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_speedloader",
+  "name": "Speedloader",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 50",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_spoils_of_war",
+  "name": "Spoils of War",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Marksman",
+   "Versatile"
+  ],
+  "unlock": "Challenge: Kill 195 enemies with marksman rifles.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_spotlight",
+  "name": "Spotlight",
+  "group": "Cunning",
+  "cost": 2,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Affect 65 enemies with Flashbang Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_smg_adept",
+  "name": "Spray Control",
+  "group": "Firepower",
+  "cost": 2,
+  "tags": [
+   "SMG",
+   "Wild"
+  ],
+  "unlock": "Challenge: Kill 45 enemies firing from the hip with Wild weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_steady_hands",
+  "name": "Steady Hands",
+  "group": "Firepower",
+  "cost": 3,
+  "tags": [
+   "Assault Rifle",
+   "Versatile"
+  ],
+  "unlock": "Challenge: Kill 300 enemies with Versatile weapons.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_1",
+  "name": "Stockpile: Bags",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 10",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_2",
+  "name": "Stockpile: Bags+",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 40",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deployable_bag_charge_3",
+  "name": "Stockpile: Bags++",
+  "group": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 90",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deployable_count_1",
+  "name": "Stockpile: Deployables",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 50",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_deployable_count_2",
+  "name": "Stockpile: Deployables+",
+  "group": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 100",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_utility_belt",
+  "name": "Stockpile: Throwables",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 30",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_extra_pockets",
+  "name": "Stockpile: Throwables+",
+  "group": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 100",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_tool_count_1",
+  "name": "Stockpile: Tool",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 30",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_tool_count_2",
+  "name": "Stockpile: Tool+",
+  "group": "Logistics",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 60",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_weapon_ammo_1",
+  "name": "Stockpile: Weapons",
+  "group": "Logistics",
+  "cost": 2,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 30",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_weapon_ammo_2",
+  "name": "Stockpile: Weapons+",
+  "group": "Logistics",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 80",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_strong_armed",
+  "name": "Strong-Armed",
+  "group": "Logistics",
+  "cost": 1,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 20",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_stunned",
+  "name": "Stunned",
+  "group": "Ordnance",
+  "cost": 2,
+  "tags": [
+   "Shock Grenade"
+  ],
+  "unlock": "Challenge: Stun 9 enemies.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_sunburn",
+  "name": "Sunburn",
+  "group": "Ordnance",
+  "cost": 4,
+  "tags": [
+   "Flashbang Grenade"
+  ],
+  "unlock": "Challenge: Affect 160 enemies with Flashbang Grenades.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_sweet_spot",
+  "name": "Sweet Spot",
+  "group": "Firepower",
+  "cost": 5,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 90",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_the_good_stuff",
+  "name": "The Good Stuff",
+  "group": "Logistics",
+  "cost": 5,
+  "tags": [
+   "Snowy"
+  ],
+  "unlock": "Crimebond: Unlocked via the High-Tech Crimebond.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_thrill_seeker",
+  "name": "Thrill Seeker",
+  "group": "Survival",
+  "cost": 4,
+  "tags": [],
+  "unlock": "Challenge: Pick up a total of 140 loose cash or valuables on completed heists.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_trade_broker",
+  "name": "Trade Broker",
+  "group": "Logistics",
+  "cost": 5,
+  "tags": [],
+  "unlock": "Challenge: Trade 40 hostages.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_trauma_response",
+  "name": "Trauma Response",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 60",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_under_pressure",
+  "name": "Under Pressure",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Challenge: Kill 2 enemies with headshots while sliding.",
+  "free": false
+ },
+ {
+  "id": "pd3_skill_perk_unshakable",
+  "name": "Unshakable",
+  "group": "Survival",
+  "cost": 3,
+  "tags": [],
+  "unlock": "Infamy: Reach Infamy Level 70",
+  "free": false
+ }
+]
