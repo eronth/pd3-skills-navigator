@@ -34,7 +34,8 @@
     color: var(--color-on-accent);
 
     .count {
-      color: #ffd6d8;
+      color: inherit;
+      opacity: 0.7;
     }
   }
 }

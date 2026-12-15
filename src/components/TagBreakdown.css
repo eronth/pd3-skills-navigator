@@ -28,8 +28,8 @@
     text-align: right;
   }
 
-  /* The "2 or more tags" row stands apart from the per-tag rows */
+  /* The "2 or more tags" row uses the pop color, like multi-match cards */
   .row.overlap .bar {
-    background: var(--color-text);
+    background: var(--color-pop);
   }
 }
