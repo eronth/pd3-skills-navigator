@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background: rounded here; square (full-bleed) in the generated home-screen icons -->
+  <rect width="64" height="64" rx="14" fill="#0d0e11"/>
+  <!-- The skill grid, dimmed so the needle reads first -->
+  <g fill="#689c80" opacity="0.6">
+    <rect x="10" y="10" width="12" height="12" rx="3"/>
+    <rect x="26" y="10" width="12" height="12" rx="3"/>
+    <rect x="42" y="10" width="12" height="12" rx="3"/>
+    <rect x="10" y="26" width="12" height="12" rx="3"/>
+    <rect x="26" y="26" width="12" height="12" rx="3"/>
+    <rect x="42" y="26" width="12" height="12" rx="3"/>
+    <rect x="10" y="42" width="12" height="12" rx="3"/>
+    <rect x="26" y="42" width="12" height="12" rx="3"/>
+    <rect x="42" y="42" width="12" height="12" rx="3"/>
+  </g>
+  <!-- Compass needle across the grid, pointing to the top-right cell, which is lit -->
+  <rect x="42" y="10" width="12" height="12" rx="3" fill="#00ff91"/>
+  <g stroke="#0d0e11" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+    <path d="M47 17L36 36L28 28z" fill="#00ff91"/>
+    <path d="M17 47L28 28L36 36z" fill="#f1f1ee"/>
+  </g>
+</svg>

@@ -28,6 +28,15 @@ All filter state lives in the query string ([src/lib/urlState.ts](src/lib/urlSta
 
 Pushing to `main` deploys to GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml). One-time setup: repo Settings > Pages > Source: "GitHub Actions".
 
+## Icons
+
+Each folder in `icons/` is a complete icon set built from its `favicon.svg`. Compare them all in `icons/preview.html`.
+
+```sh
+npm run icons              # rebuild every set's PNGs and .ico after editing an SVG
+npm run icon:use -- e      # make a set the site's icon (copies it into public/)
+```
+
 ## Layout
 
 - `src/data/`: skill data, types, tag groups, derived tags

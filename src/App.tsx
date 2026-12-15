@@ -95,6 +95,16 @@ export default function App() {
               </p>
             }
           />
+          <footer className="site-footer">
+            <p>
+              A fan-made tool, not affiliated with or endorsed by Starbreeze. PAYDAY 3 and its skill text belong to
+              Starbreeze. Skill data comes from the official{' '}
+              <a href="https://www.paydaythegame.com/payday3/skills/" target="_blank" rel="noreferrer">
+                skills simulator
+              </a>
+              .
+            </p>
+          </footer>
         </main>
       </div>
     </div>
