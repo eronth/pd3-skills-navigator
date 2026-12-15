@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import './App.css'
 import { FilterPanel } from './components/FilterPanel'
 import { SkillCard } from './components/SkillCard'
 import { TagBreakdown } from './components/TagBreakdown'
 import { SKILLS } from './data/skills'
 import { filterSkills, type Filters } from './lib/filter'
 import { useFilters } from './lib/useFilters'
+import './App.css'
 
 function headline({ tags, mode }: Filters) {
   const k = tags.length
