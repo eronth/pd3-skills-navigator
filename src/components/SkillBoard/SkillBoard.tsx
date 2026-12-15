@@ -112,7 +112,11 @@ export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Pr
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}
     >
-      <SavedZone count={saved.length} receiving={dragging === 'list'}>
+      <SavedZone
+        count={saved.length}
+        points={savedResults.reduce((sum, r) => sum + r.skill.cost, 0)}
+        receiving={dragging === 'list'}
+      >
         {saved.length ? (
           <SortableContext items={saved} strategy={rectSortingStrategy}>
             <div className="grid">
@@ -148,11 +152,12 @@ export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Pr
 }
 
 /** Collapsible saved section; the whole thing (header included) accepts drops. */
-function SavedZone({ count, receiving, children }: { count: number; receiving: boolean; children: ReactNode }) {
+function SavedZone(props: { count: number; points: number; receiving: boolean; children: ReactNode }) {
+  const { count, points, receiving, children } = props
   const { setNodeRef, isOver } = useDroppable({ id: SAVED_ZONE })
   return (
     <div ref={setNodeRef} className={'saved-zone' + (receiving ? ' receiving' : '') + (receiving && isOver ? ' over' : '')}>
-      <Collapsible id="panel:saved" title="Saved skills" variant="panel" summary={count > 0 && count}>
+      <Collapsible id="panel:saved" title="Saved skills" variant="panel" summary={count > 0 && `${count} ${count === 1 ? 'skill' : 'skills'} · ${points} pts`}>
         {children}
       </Collapsible>
     </div>
