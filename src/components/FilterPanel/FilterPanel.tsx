@@ -4,6 +4,7 @@ import { activeFilterCount, clearFilters, toggle, type Filters, type SortKey } f
 import { isNarrowScreen } from '../../lib/useSectionOpen'
 import { Chip, ChipSet } from '../Chip/Chip'
 import { Collapsible } from '../Collapsible/Collapsible'
+import { WeaponSlots } from '../WeaponSlots/WeaponSlots'
 import './FilterPanel.css'
 
 interface Props {
@@ -70,8 +71,13 @@ export function FilterPanel({ filters: f, onChange }: Props) {
             </option>
           ))}
         </select>
-        <p className="hint">Each weapon skill has one type and one trait, so "All" rarely finds two traits together.</p>
+        <p className="hint">
+          "All" means every picked tag and weapon. Each weapon skill has one type and one trait, so it rarely finds two
+          traits together.
+        </p>
       </Collapsible>
+
+      <WeaponSlots weapons={f.weapons} onChange={(weapons) => set({ weapons })} defaultOpen={panelsOpen} />
 
       {/* Which skills are shown */}
       <Collapsible

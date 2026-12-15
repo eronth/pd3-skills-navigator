@@ -30,9 +30,12 @@ export function enrich(s: RawSkill): Skill {
 
 export const SKILLS: Skill[] = (raw as RawSkill[]).map(enrich)
 
+export const WEAPON_TYPES = ['Assault Rifle', 'SMG', 'Shotgun', 'LMG', 'Marksman', 'Pistol', 'Revolver'];
+export const WEAPON_TRAITS = ['Versatile', 'Brutal', 'Wild', 'Precision', 'Tactical', 'Close Quarters', 'Lethal'];
+
 const KNOWN_GROUPS: TagGroup[] = [
-  { label: 'Weapon type', tags: ['Assault Rifle', 'SMG', 'Shotgun', 'LMG', 'Marksman', 'Pistol', 'Revolver'] },
-  { label: 'Weapon trait', tags: ['Versatile', 'Brutal', 'Wild', 'Precision', 'Tactical', 'Close Quarters', 'Lethal'] },
+  { label: 'Weapon type', tags: WEAPON_TYPES },
+  { label: 'Weapon trait', tags: WEAPON_TRAITS },
   { label: 'Throwable', tags: ['Frag Grenade', 'Flashbang Grenade', 'Shock Grenade', 'Smoke Grenade', 'Throwing Knife'] },
   { label: 'Deployable', tags: ['Ammo Bag', 'Medic Bag', 'Armor Bag', 'ECM Jammer', 'Sentry Turret'] },
 ];

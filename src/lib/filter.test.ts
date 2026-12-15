@@ -78,3 +78,42 @@ describe('derived tags', () => {
     expect(names({ tags: [tag], sort: 'name' })).toEqual(skills)
   })
 })
+
+describe('weapon slots', () => {
+  // The example from the design discussion: SMG/Tactical primary, Pistol/Versatile secondary.
+  const weapons: Filters['weapons'] = [
+    { type: 'SMG', trait: 'Tactical' },
+    { type: 'Pistol', trait: 'Versatile' },
+  ]
+  const find = (f: Partial<Filters>, name: string) => run(f).find((r) => r.skill.name === name)
+
+  it('a skill fits a gun through either its type or its trait', () => {
+    // Armor Shredder is SMG + Versatile: SMG fits the primary, Versatile the secondary
+    expect(find({ weapons }, 'Armor Shredder')?.matched).toEqual(['Primary', 'Secondary'])
+    // Annihilation is Shotgun + Tactical: only Tactical fits, on the primary
+    expect(find({ weapons }, 'Annihilation')?.matched).toEqual(['Primary'])
+  })
+
+  it('"all" keeps only skills that fit both guns', () => {
+    const both = names({ weapons, mode: 'all' })
+    expect(both).toContain('Armor Shredder')
+    expect(both).not.toContain('Annihilation')
+  })
+
+  it('"any" keeps skills for either gun, both-gun skills first', () => {
+    const r = run({ weapons })
+    expect(r.map((x) => x.skill.name)).toContain('Annihilation')
+    expect(r[0].matched).toHaveLength(2)
+  })
+
+  it('mixes with ordinary tags', () => {
+    const r = run({ weapons: [weapons[0], { type: '', trait: '' }], tags: ['Smoke Grenade'] })
+    expect(r.some((x) => x.matched.includes('Primary'))).toBe(true)
+    expect(r.some((x) => x.matched.includes('Smoke Grenade'))).toBe(true)
+  })
+
+  it('an empty slot matches nothing and adds no tag', () => {
+    expect(run({})).toHaveLength(SKILLS.length)
+    expect(run({ weapons: [{ type: '', trait: 'Lethal' }, { type: '', trait: '' }] }).every((r) => r.skill.tags.includes('Lethal'))).toBe(true)
+  })
+})

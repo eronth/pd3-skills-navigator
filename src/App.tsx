@@ -3,14 +3,15 @@ import { FilterPanel } from './components/FilterPanel/FilterPanel'
 import { SkillCard } from './components/SkillCard/SkillCard'
 import { TagBreakdown } from './components/TagBreakdown/TagBreakdown'
 import { SKILLS } from './data/skills'
-import { filterSkills, type Filters } from './lib/filter'
+import { filterSkills, highlightedTags, pickedTags, type Filters } from './lib/filter'
 import { useFilters } from './lib/useFilters'
 import './App.css'
 
-function headline({ tags, mode }: Filters) {
+function headline(f: Filters) {
+  const tags = pickedTags(f)
   const k = tags.length
   if (!k) { return 'All skills' }
-  if (mode === 'all') { return 'Skills with ' + tags.join(' and ') }
+  if (f.mode === 'all') { return 'Skills with ' + tags.join(' and ') }
 
   const orList = (
     k > 2
@@ -41,6 +42,8 @@ function CopyLinkButton() {
 export default function App() {
   const [filters, setFilters] = useFilters();
   const results = useMemo(() => filterSkills(SKILLS, filters), [filters]);
+  const picked = pickedTags(filters);
+  const highlight = highlightedTags(filters);
 
   // New filters mean a new list: start it from the top. (On phones the page
   // scrolls instead of this column, so this does nothing there.)
@@ -70,11 +73,11 @@ export default function App() {
             </div>
             <CopyLinkButton />
           </div>
-          <TagBreakdown results={results} tags={filters.tags} />
+          <TagBreakdown results={results} tags={picked} />
           {results.length ? (
             <div className="grid">
               {results.map((r) => (
-                <SkillCard key={r.skill.id} result={r} picked={filters.tags} />
+                <SkillCard key={r.skill.id} result={r} pickedCount={picked.length} highlight={highlight} />
               ))}
             </div>
           ) : (

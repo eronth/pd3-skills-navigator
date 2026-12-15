@@ -3,8 +3,28 @@ import type { Skill } from '../data/types'
 export type MatchMode = 'any' | 'all'
 export type SortKey = 'match' | 'name' | 'cost' | 'costDesc' | 'category'
 
+/** One of your guns. '' means not chosen. */
+export interface WeaponSlot {
+  type: string
+  trait: string
+}
+
+/**
+ * Each filled slot acts as one extra picked tag, named after the slot.
+ * A skill has it if it carries the gun's type or its trait, which is how
+ * weapon skills apply in game. So with "All", a skill must fit both guns.
+ */
+export const WEAPON_SLOT_NAMES = ['Primary', 'Secondary'] as const
+export type WeaponSlots = [WeaponSlot, WeaponSlot]
+
+const EMPTY_SLOT: WeaponSlot = { type: '', trait: '' }
+export const isSlotSet = (w: WeaponSlot) => !!(w.type || w.trait)
+const slotFits = (w: WeaponSlot, skill: Skill) =>
+  (!!w.type && skill.tags.includes(w.type)) || (!!w.trait && skill.tags.includes(w.trait))
+
 export interface Filters {
   tags: string[]
+  weapons: WeaponSlots
   mode: MatchMode
   includeUntagged: boolean
   categories: string[]
@@ -16,6 +36,7 @@ export interface Filters {
 
 export const DEFAULT_FILTERS: Filters = {
   tags: [],
+  weapons: [EMPTY_SLOT, EMPTY_SLOT],
   mode: 'any',
   includeUntagged: false,
   categories: [],
@@ -25,21 +46,31 @@ export const DEFAULT_FILTERS: Filters = {
   sort: 'match',
 }
 
-/** Clears what's shown (tags, search, category...) but keeps the match and sort settings. */
+/** Clears the Filters panel (tags, search, category...). Keeps your weapons and the match and sort settings. */
 export const clearFilters = (f: Filters): Filters => ({
   ...DEFAULT_FILTERS,
+  weapons: f.weapons,
   mode: f.mode,
   includeUntagged: f.includeUntagged,
   sort: f.sort,
 })
 
-/** How many filter choices are in effect; a search counts as one. */
+/** Everything a skill can match on: picked tags, then filled weapon slots. */
+export const pickedTags = (f: Filters): string[] => [
+  ...f.tags,
+  ...WEAPON_SLOT_NAMES.filter((_, i) => isSlotSet(f.weapons[i])),
+]
+
+/** Tags to highlight on cards: picked tags plus your guns' types and traits. */
+export const highlightedTags = (f: Filters): string[] => [...f.tags, ...f.weapons.flatMap((w) => [w.type, w.trait]).filter(Boolean)]
+
+/** How many choices in the Filters panel are in effect; a search counts as one. */
 export const activeFilterCount = (f: Filters) =>
   f.tags.length + f.categories.length + f.costs.length + f.unlockTypes.length + (f.query.trim() ? 1 : 0)
 
 export interface Result {
   skill: Skill
-  /** Picked tags this skill has. */
+  /** Picked tags this skill has, including weapon slot names it fits. */
   matched: string[]
 }
 
@@ -58,10 +89,17 @@ const allows = <T,>(picked: T[], v: T) => !picked.length || picked.includes(v)
 
 export function filterSkills(skills: Skill[], f: Filters): Result[] {
   const words = f.query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const k = f.tags.length
+  const picked = pickedTags(f)
+  const k = picked.length
 
   return skills
-    .map((skill) => ({ skill, matched: skill.allTags.filter((t) => f.tags.includes(t)) }))
+    .map((skill) => ({
+      skill,
+      matched: [
+        ...skill.allTags.filter((t) => f.tags.includes(t)),
+        ...WEAPON_SLOT_NAMES.filter((_, i) => slotFits(f.weapons[i], skill)),
+      ],
+    }))
     .filter(({ skill, matched }) => {
       if (k) {
         const ok = f.mode === 'all' ? matched.length === k : matched.length > 0

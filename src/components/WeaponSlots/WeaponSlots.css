@@ -1,0 +1,35 @@
+/* "Your Weapons": a primary and a secondary slot, each a type and a trait dropdown. */
+
+.weapon-slots {
+  display: grid;
+  gap: 10px;
+
+  fieldset {
+    /* Slot name, then the two dropdowns side by side */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    /* A floated legend joins the grid like any other child; span both columns */
+    float: left;
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  select {
+    width: 100%;
+    min-height: var(--tap-target);
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-page);
+    font-size: 15px;
+  }
+}

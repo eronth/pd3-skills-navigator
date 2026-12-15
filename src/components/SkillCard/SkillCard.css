@@ -85,6 +85,15 @@
     }
   }
 
+  /* Which of your guns the skill applies to: "Primary", "Secondary", "Both weapons" */
+  .weapon-fit {
+    padding: 2px 8px;
+    border: 1px solid var(--color-accent-text);
+    border-radius: var(--radius-small);
+    color: var(--color-accent-text);
+    font-weight: 700;
+  }
+
   /* "2 of 3": muted, unless the card matches 2+ tags (see .multi-match above) */
   .match-badge {
     margin-left: auto;
