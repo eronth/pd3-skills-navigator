@@ -87,19 +87,23 @@ const SORTS: Record<SortKey, (a: Result, b: Result) => number> = {
 /** An empty list means "no restriction". */
 const allows = <T,>(picked: T[], v: T) => !picked.length || picked.includes(v)
 
+/** Which picked tags and weapon slots a skill has, whether or not the filters keep it. */
+export function matchSkill(skill: Skill, f: Filters): Result {
+  return {
+    skill,
+    matched: [
+      ...skill.allTags.filter((t) => f.tags.includes(t)),
+      ...WEAPON_SLOT_NAMES.filter((_, i) => slotFits(f.weapons[i], skill)),
+    ],
+  }
+}
+
 export function filterSkills(skills: Skill[], f: Filters): Result[] {
   const words = f.query.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  const picked = pickedTags(f)
-  const k = picked.length
+  const k = pickedTags(f).length
 
   return skills
-    .map((skill) => ({
-      skill,
-      matched: [
-        ...skill.allTags.filter((t) => f.tags.includes(t)),
-        ...WEAPON_SLOT_NAMES.filter((_, i) => slotFits(f.weapons[i], skill)),
-      ],
-    }))
+    .map((skill) => matchSkill(skill, f))
     .filter(({ skill, matched }) => {
       if (k) {
         const ok = f.mode === 'all' ? matched.length === k : matched.length > 0

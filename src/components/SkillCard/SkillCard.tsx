@@ -1,5 +1,15 @@
+import type { CSSProperties, HTMLAttributes, Ref } from 'react'
 import { WEAPON_SLOT_NAMES, type Result } from '../../lib/filter'
 import './SkillCard.css'
+
+/** What a drag-and-drop wrapper hands the card (see SkillBoard). */
+export interface DragBindings {
+  nodeRef: Ref<HTMLElement>
+  handleRef: Ref<HTMLButtonElement>
+  handleProps: HTMLAttributes<HTMLButtonElement>
+  style?: CSSProperties
+  isDragging: boolean
+}
 
 interface Props {
   result: Result
@@ -7,6 +17,13 @@ interface Props {
   pickedCount: number
   /** Tags to highlight: picked ones plus your guns' types and traits. */
   highlight: string[]
+  saved: boolean
+  onToggleSave: () => void
+  /** A saved skill the current filters would hide. */
+  outsideFilters?: boolean
+  drag?: DragBindings
+  /** Rendered as the floating copy under the pointer while dragging. */
+  overlay?: boolean
 }
 
 /** "Primary", "Secondary", "Both weapons", or nothing. */
@@ -16,22 +33,52 @@ function weaponFit(matched: string[]) {
   return fits[0] ?? null
 }
 
-export function SkillCard({ result: { skill: s, matched }, pickedCount: k, highlight }: Props) {
+export function SkillCard(props: Props) {
+  const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, drag, overlay } = props
   const fit = weaponFit(matched)
   const tag = (t: string, derived: boolean) => (
     <span key={t} className={'tag' + (derived ? ' derived' : '') + (highlight.includes(t) ? ' picked' : '')}>
       {t}
     </span>
   )
+  const classes = [
+    'skill-card',
+    matched.length > 1 && 'multi-match',
+    outsideFilters && 'outside-filters',
+    drag?.isDragging && 'dragging',
+    overlay && 'overlay',
+  ]
 
   return (
-    <article className={'skill-card' + (matched.length > 1 ? ' multi-match' : '')}>
+    <article ref={drag?.nodeRef} style={drag?.style} className={classes.filter(Boolean).join(' ')}>
       <header>
+        {drag && (
+          <button
+            type="button"
+            ref={drag.handleRef}
+            className="drag-handle"
+            aria-label={`Drag ${s.name}`}
+            title={saved ? 'Drag to reorder, or out to unsave' : 'Drag to your saved skills'}
+            {...drag.handleProps}
+          >
+            <GripIcon />
+          </button>
+        )}
         <h3>{s.name}</h3>
         <span className="cost">
           {s.cost}
           <small>pts</small>
         </span>
+        <button
+          type="button"
+          className="save-button"
+          aria-pressed={saved}
+          aria-label={saved ? `Unsave ${s.name}` : `Save ${s.name}`}
+          title={saved ? 'Unsave' : 'Save'}
+          onClick={onToggleSave}
+        >
+          <StarIcon />
+        </button>
       </header>
       <div className="tags">
         <span className="category">{s.category}</span>
@@ -51,3 +98,22 @@ export function SkillCard({ result: { skill: s, matched }, pickedCount: k, highl
     </article>
   )
 }
+
+/** Six dots: the usual "you can drag this" mark. */
+const GripIcon = () => (
+  <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true">
+    {[3, 8, 13].flatMap((y) => [2, 8].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="currentColor" />))}
+  </svg>
+)
+
+/** Outline star; CSS fills it when saved. */
+const StarIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path
+      d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+  </svg>
+)

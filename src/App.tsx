@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FilterPanel } from './components/FilterPanel/FilterPanel'
-import { SkillCard } from './components/SkillCard/SkillCard'
+import { SkillBoard } from './components/SkillBoard/SkillBoard'
 import { TagBreakdown } from './components/TagBreakdown/TagBreakdown'
-import { SKILLS } from './data/skills'
-import { filterSkills, highlightedTags, pickedTags, type Filters } from './lib/filter'
+import { SKILL_BY_ID, SKILLS } from './data/skills'
+import { filterSkills, pickedTags, type Filters } from './lib/filter'
+import { useSavedSkills } from './lib/savedSkills'
 import { useFilters } from './lib/useFilters'
 import './App.css'
 
@@ -23,6 +24,7 @@ function headline(f: Filters) {
 
 function CopyLinkButton() {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
@@ -30,11 +32,15 @@ function CopyLinkButton() {
       setTimeout(() => setCopied(false), 1500);
     } catch {
       /* clipboard blocked: the address bar still has the link */
+      setCopyFailed(true);
+      setTimeout(() => setCopyFailed(false), 1500);
     }
   }
   return (
     <button type="button" className="text-button" onClick={copy}>
-      {copied ? 'Link copied' : 'Copy link to this view'}
+      { copyFailed
+        ? 'Failed to copy link...'
+        : copied ? 'Link copied' : 'Copy link to this view'}
     </button>
   );
 }
@@ -43,7 +49,8 @@ export default function App() {
   const [filters, setFilters] = useFilters();
   const results = useMemo(() => filterSkills(SKILLS, filters), [filters]);
   const picked = pickedTags(filters);
-  const highlight = highlightedTags(filters);
+  const [saved, setSaved] = useSavedSkills(new Set(SKILL_BY_ID.keys()));
+  const savedMatches = results.filter((r) => saved.includes(r.skill.id)).length;
 
   // New filters mean a new list: start it from the top. (On phones the page
   // scrolls instead of this column, so this does nothing there.)
@@ -69,20 +76,25 @@ export default function App() {
               <h2>{headline(filters)}</h2>
               <p className="count">
                 {results.length} of {SKILLS.length} skills
+                {savedMatches > 0 && ` · ${savedMatches} of them in Saved`}
               </p>
             </div>
             <CopyLinkButton />
           </div>
           <TagBreakdown results={results} tags={picked} />
-          {results.length ? (
-            <div className="grid">
-              {results.map((r) => (
-                <SkillCard key={r.skill.id} result={r} pickedCount={picked.length} highlight={highlight} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty">No skills match. Try "Any picked tag", fewer filters, or clear the search.</p>
-          )}
+          <SkillBoard
+            filters={filters}
+            results={results}
+            saved={saved}
+            onSavedChange={setSaved}
+            empty={
+              <p className="empty">
+                {results.length
+                  ? 'Every matching skill is in Saved.'
+                  : 'No skills match. Try "Any picked tag", fewer filters, or clear the search.'}
+              </p>
+            }
+          />
         </main>
       </div>
     </div>

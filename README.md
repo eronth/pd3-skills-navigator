@@ -22,6 +22,8 @@ Hidden tags (for example "Grants Runtime") aren't in the scrape: they're inferre
 
 ## Sharing and hosting
 
+Saved (starred) skills are kept in the browser only ([src/lib/savedSkills.ts](src/lib/savedSkills.ts)), not in links, so opening a shared link never replaces someone's saved list.
+
 All filter state lives in the query string ([src/lib/urlState.ts](src/lib/urlState.ts)), so any view can be shared as a link. It's also saved locally, so a plain visit picks up where you left off.
 
 Pushing to `main` deploys to GitHub Pages via [.github/workflows/deploy.yml](.github/workflows/deploy.yml). One-time setup: repo Settings > Pages > Source: "GitHub Actions".

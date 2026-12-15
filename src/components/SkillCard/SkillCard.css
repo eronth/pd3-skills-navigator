@@ -20,17 +20,78 @@
     }
   }
 
-  /* Name on the left, cost on the right */
+  /* A saved skill the current filters would hide: still shown, but marked */
+  &.outside-filters {
+    border-style: dashed;
+  }
+
+  /* The card's original spot while it's being dragged */
+  &.dragging {
+    opacity: 0.35;
+  }
+
+  /* The floating copy that follows the pointer */
+  &.overlay {
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    cursor: grabbing;
+  }
+
+  /* Grip, name, cost, star */
   header {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
   }
 
   h3 {
+    flex: 1;
     font-size: 23px;
     font-weight: 700;
+  }
+
+  /* Shared look for the two small icon buttons */
+  .drag-handle,
+  .save-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-text);
+      background: var(--color-chip);
+    }
+  }
+
+  .drag-handle {
+    /* Let dnd-kit take touch drags instead of the browser scrolling */
+    touch-action: none;
+    cursor: grab;
+    margin-left: -8px;
+    min-width: 24px;
+  }
+
+  .save-button {
+    margin-right: -6px;
+
+    svg {
+      fill: none;
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--color-accent-text);
+
+      svg {
+        fill: currentColor;
+      }
+    }
   }
 
   .cost {

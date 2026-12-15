@@ -29,6 +29,7 @@ export function enrich(s: RawSkill): Skill {
 };
 
 export const SKILLS: Skill[] = (raw as RawSkill[]).map(enrich)
+export const SKILL_BY_ID = new Map(SKILLS.map((s) => [s.id, s]))
 
 export const WEAPON_TYPES = ['Assault Rifle', 'SMG', 'Shotgun', 'LMG', 'Marksman', 'Pistol', 'Revolver'];
 export const WEAPON_TRAITS = ['Versatile', 'Brutal', 'Wild', 'Precision', 'Tactical', 'Close Quarters', 'Lethal'];

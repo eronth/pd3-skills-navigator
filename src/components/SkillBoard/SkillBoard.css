@@ -1,0 +1,50 @@
+/* Saved section and results list, as drop zones. */
+
+.saved-zone {
+  margin-bottom: .2em;
+
+  /* Same "drop here" treatment as the results list, around the panel box */
+  .collapsible.panel {
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  &.receiving .collapsible.panel {
+    border-style: dashed;
+    border-color: var(--color-accent-text);
+  }
+
+  &.over .collapsible.panel {
+    border-style: solid;
+    box-shadow: inset 0 0 0 1px var(--color-accent-text);
+  }
+
+  .saved-empty {
+    margin: 0;
+    padding: 12px 0 4px;
+    color: var(--color-text-muted);
+  }
+}
+
+.results-zone {
+  /* Room to drop onto even when only a few cards are shown */
+  min-height: 160px;
+  border-radius: var(--radius-large);
+  outline: 2px dashed transparent;
+  outline-offset: 6px;
+  transition: outline-color 0.15s;
+  padding-inline: .2em;
+
+  &.receiving {
+    outline-color: var(--color-border);
+  }
+
+  &.over {
+    outline-color: var(--color-accent-text);
+  }
+
+  .drop-hint {
+    margin: 0 0 10px;
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+}
