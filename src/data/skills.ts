@@ -54,11 +54,12 @@ export const WEAPON_TRAITS = ['Versatile', 'Brutal', 'Wild', 'Precision', 'Tacti
 const KNOWN_GROUPS: TagGroup[] = [
   { label: 'Weapon type', tags: WEAPON_TYPES },
   { label: 'Weapon trait', tags: WEAPON_TRAITS },
-  { label: 'Throwable', tags: ['Frag Grenade', 'Flashbang Grenade', 'Shock Grenade', 'Smoke Grenade', 'Throwing Knife'] },
-  { label: 'Deployable', tags: ['Ammo Bag', 'Medic Bag', 'Armor Bag', 'ECM Jammer', 'Sentry Turret'] },
+  { label: 'Throwable', tags: ['Frag Grenade', 'Flashbang Grenade', 'Shock Grenade', 'Smoke Grenade', 'Throwing Knife', 'Snitch'] },
+  { label: 'Deployable', tags: ['Ammo Bag', 'Medic Bag', 'Armor Bag', 'Sentry Turret', 'Snowy'] },
+  { label: 'Tool/Gadget', tags: ['ECM Jammer', 'Bola Wrangler'] },
 ];
 
-/** Tag groups for the filter UI. Tags we haven't grouped land in "Other gadget". */
+/** Tag groups for the filter UI. Tags no group lists (e.g. new ones from a game update) land in "Other". */
 export function buildTagGroups(skills: Skill[]): TagGroup[] {
   const known = new Set(KNOWN_GROUPS.flatMap((g) => g.tags));
   const present = new Set(skills.flatMap((s) => s.tags));
@@ -66,11 +67,10 @@ export function buildTagGroups(skills: Skill[]): TagGroup[] {
   const other = [...present].filter((t) => !known.has(t)).sort();
 
   if (other.length) {
-    groups.push({ label: 'Other gadget', tags: other });
+    groups.push({ label: 'Other', tags: other });
   }
   groups.push({ label: 'Hidden, from descriptions', tags: DERIVED_TAGS.map(([n]) => n), derived: true });
-  const shouldBe = [...new Set(skills.flatMap((s) => s.shouldBeCategories))].sort().map(shouldBeTag);
-  groups.push({ label: 'Should be', tags: shouldBe, derived: true });
+  // "Should be" tags get no group of their own: picking the category they belong in finds them.
   return groups.filter((g) => g.tags.length);
 };
 

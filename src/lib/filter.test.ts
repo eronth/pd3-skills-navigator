@@ -141,7 +141,8 @@ describe('"Should be" category corrections', () => {
     expect(names({ categories: ['Firepower'] })).not.toContain('High Marks')
   })
 
-  it('the tag itself is filterable', () => {
-    expect(names({ tags: ['Should be: Survival'] })).toEqual(['High Marks'])
+  it('has no chip of its own in the filter panel', async () => {
+    const { TAG_GROUPS } = await import('../data/skills')
+    expect(TAG_GROUPS.flatMap((g) => g.tags)).not.toContain('Should be: Survival')
   })
 })
