@@ -32,7 +32,8 @@
   outline: 2px dashed transparent;
   outline-offset: 6px;
   transition: outline-color 0.15s;
-  padding-inline: .2em;
+  padding-top: .5em;
+  padding-inline: .1em;
 
   &.receiving {
     outline-color: var(--color-border);
