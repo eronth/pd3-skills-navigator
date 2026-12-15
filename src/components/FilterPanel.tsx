@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react'
 import { CATEGORIES, COSTS, TAG_COUNTS, TAG_GROUPS, UNLOCK_TYPES } from '../data/skills'
-import { DEFAULT_FILTERS, toggle, type Filters, type SortKey } from '../lib/filter'
+import { activeFilterCount, clearFilters, toggle, type Filters, type SortKey } from '../lib/filter'
+import { isNarrowScreen } from '../lib/useSectionOpen'
 import { Chip, ChipSet } from './Chip'
+import { Collapsible } from './Collapsible'
 import './FilterPanel.css'
 
 interface Props {
@@ -16,40 +19,32 @@ const SORT_LABELS: Record<SortKey, string> = {
   category: 'Category',
 }
 
+/** A collapsible filter group whose title shows how many of its options are picked. */
+function Group({ title, picked, children }: { title: string; picked: number; children: ReactNode }) {
+  return (
+    <Collapsible id={`group:${title}`} title={title} variant="group" summary={picked > 0 && picked}>
+      {children}
+    </Collapsible>
+  )
+}
+
 export function FilterPanel({ filters: f, onChange }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...f, ...patch })
+  // Panels start collapsed on phones so results are visible right away.
+  const panelsOpen = !isNarrowScreen()
+  const active = activeFilterCount(f)
 
   return (
     <aside className="filter-panel">
-      <section className="panel">
-        <h2>
-          Tags
-          <button type="button" className="text-button" onClick={() => set({ tags: [] })} disabled={!f.tags.length}>
-            Clear tags
-          </button>
-        </h2>
-        {TAG_GROUPS.map((g) => (
-          <div key={g.label} className="tag-group">
-            <h3>{g.label}</h3>
-            <div className="chip-list">
-              {g.tags.map((t) => (
-                <Chip
-                  key={t}
-                  pressed={f.tags.includes(t)}
-                  count={TAG_COUNTS[t]}
-                  derived={g.derived}
-                  onClick={() => set({ tags: toggle(f.tags, t) })}
-                >
-                  {t}
-                </Chip>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <section className="panel">
-        <h2>Match</h2>
+      {/* How results are matched and ordered: short, so it sits on top and stays in view */}
+      <Collapsible
+        id="panel:match"
+        title="Match and Sort"
+        variant="panel"
+        defaultOpen={panelsOpen}
+        summary={`${f.mode === 'any' ? 'Any' : 'All'} · ${SORT_LABELS[f.sort]}`}
+        summaryOnlyWhenClosed
+      >
         <div className="segmented-control">
           {(['any', 'all'] as const).map((m) => (
             <button key={m} type="button" aria-pressed={f.mode === m} onClick={() => set({ mode: m })}>
@@ -65,19 +60,32 @@ export function FilterPanel({ filters: f, onChange }: Props) {
           />
           Also show skills with no tags
         </label>
-        <p className="hint">
-          Skills matching more of your tags sort first. Each weapon skill has one type and one trait, so "All" rarely
-          finds two traits together.
-        </p>
-      </section>
+        <label className="field-label" htmlFor="sort-by">
+          Sort by
+        </label>
+        <select id="sort-by" value={f.sort} onChange={(e) => set({ sort: e.target.value as SortKey })}>
+          {Object.entries(SORT_LABELS).map(([k, label]) => (
+            <option key={k} value={k}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <p className="hint">Each weapon skill has one type and one trait, so "All" rarely finds two traits together.</p>
+      </Collapsible>
 
-      <section className="panel">
-        <h2>
-          Filter
-          <button type="button" className="text-button" onClick={() => onChange({ ...DEFAULT_FILTERS, sort: f.sort })}>
-            Reset all
+      {/* Which skills are shown */}
+      <Collapsible
+        id="panel:filters"
+        title="Filters"
+        variant="panel"
+        defaultOpen={panelsOpen}
+        summary={active > 0 && `${active} active`}
+        action={
+          <button type="button" className="text-button" onClick={() => onChange(clearFilters(f))} disabled={!active}>
+            Reset
           </button>
-        </h2>
+        }
+      >
         <input
           type="search"
           value={f.query}
@@ -85,21 +93,40 @@ export function FilterPanel({ filters: f, onChange }: Props) {
           placeholder="Search names, descriptions, unlocks"
           aria-label="Search skills"
         />
-        <h3>Category</h3>
-        <ChipSet options={CATEGORIES} picked={f.categories} onToggle={(v) => set({ categories: toggle(f.categories, v) })} />
-        <h3>Cost</h3>
-        <ChipSet options={COSTS} picked={f.costs} onToggle={(v) => set({ costs: toggle(f.costs, v) })} label={(c) => `${c} pts`} />
-        <h3>Unlocked by</h3>
-        <ChipSet options={UNLOCK_TYPES} picked={f.unlockTypes} onToggle={(v) => set({ unlockTypes: toggle(f.unlockTypes, v) })} />
-        <h3>Sort by</h3>
-        <select value={f.sort} onChange={(e) => set({ sort: e.target.value as SortKey })} aria-label="Sort by">
-          {Object.entries(SORT_LABELS).map(([k, label]) => (
-            <option key={k} value={k}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </section>
+
+        <Group title="Category" picked={f.categories.length}>
+          <ChipSet options={CATEGORIES} picked={f.categories} onToggle={(v) => set({ categories: toggle(f.categories, v) })} />
+        </Group>
+        <Group title="Cost" picked={f.costs.length}>
+          <ChipSet
+            options={COSTS}
+            picked={f.costs}
+            onToggle={(v) => set({ costs: toggle(f.costs, v) })}
+            label={(c) => (c === 1 ? '1 pt' : `${c} pts`)}
+          />
+        </Group>
+        <Group title="Unlocked by" picked={f.unlockTypes.length}>
+          <ChipSet options={UNLOCK_TYPES} picked={f.unlockTypes} onToggle={(v) => set({ unlockTypes: toggle(f.unlockTypes, v) })} />
+        </Group>
+
+        {TAG_GROUPS.map((g) => (
+          <Group key={g.label} title={g.label} picked={g.tags.filter((t) => f.tags.includes(t)).length}>
+            <div className="chip-list">
+              {g.tags.map((t) => (
+                <Chip
+                  key={t}
+                  pressed={f.tags.includes(t)}
+                  count={TAG_COUNTS[t]}
+                  derived={g.derived}
+                  onClick={() => set({ tags: toggle(f.tags, t) })}
+                >
+                  {t}
+                </Chip>
+              ))}
+            </div>
+          </Group>
+        ))}
+      </Collapsible>
     </aside>
   )
 }

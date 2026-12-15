@@ -20,17 +20,55 @@
   }
 }
 
-/* Filters on the left, results on the right; stacked on narrow screens. */
+/*
+ * Wide screens: the page exactly fills the window, the header stays put,
+ * and the filters and results each scroll on their own.
+ * Narrow screens: one column and an ordinary page scroll (nested scroll areas feel trapped on a phone).
+ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  @media (min-width: 821px) {
+    height: 100dvh;
+  }
+}
+
 .layout {
+  --page-gutter: max(4vw, 16px);
+
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   gap: 24px;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 24px max(4vw, 16px) 48px;
+  padding: 24px var(--page-gutter) 48px;
 
   @media (max-width: 820px) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 821px) {
+    flex: 1;
+    min-height: 0;
+    /* Padding moves into the columns, so content scrolls right up to the header
+       and the results scrollbar sits at the window edge */
+    padding: 0 0 0 var(--page-gutter);
+
+    > .filter-panel,
+    > .results {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    > .filter-panel {
+      padding-right: 6px;
+    }
+
+    > .results {
+      padding-right: var(--page-gutter);
+    }
   }
 }
 

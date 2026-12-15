@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SKILLS, TAG_COUNTS } from '../data/skills'
-import { DEFAULT_FILTERS, filterSkills, type Filters } from './filter'
+import { clearFilters, DEFAULT_FILTERS, filterSkills, activeFilterCount, type Filters } from './filter'
 
 const run = (f: Partial<Filters>) => filterSkills(SKILLS, { ...DEFAULT_FILTERS, ...f })
 const names = (f: Partial<Filters>) => run(f).map((r) => r.skill.name)
@@ -52,6 +52,15 @@ describe('filterSkills', () => {
   it('search matches every word across name, description and unlock', () => {
     expect(names({ query: 'medic bags deploy' })).toContain('Adrenaline Rush')
     expect(run({ query: 'zzzz-no-such-skill' })).toHaveLength(0)
+  })
+})
+
+describe('clearFilters', () => {
+  it('clears what is shown but keeps match and sort settings', () => {
+    const f: Filters = { ...DEFAULT_FILTERS, tags: ['SMG'], query: 'x', costs: [3], mode: 'all', includeUntagged: true, sort: 'cost' }
+    const cleared = clearFilters(f)
+    expect(activeFilterCount(cleared)).toBe(0)
+    expect(cleared).toMatchObject({ mode: 'all', includeUntagged: true, sort: 'cost' })
   })
 })
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import { FilterPanel } from './components/FilterPanel'
 import { SkillCard } from './components/SkillCard'
@@ -36,8 +36,15 @@ export default function App() {
   const [filters, setFilters] = useFilters()
   const results = useMemo(() => filterSkills(SKILLS, filters), [filters])
 
+  // New filters mean a new list: start it from the top. (On phones the page
+  // scrolls instead of this column, so this does nothing there.)
+  const resultsRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    resultsRef.current?.scrollTo({ top: 0 })
+  }, [filters])
+
   return (
-    <>
+    <div className="app">
       <header className="site-header">
         <h1>PAYDAY 3 Skill Navigator</h1>
         <p>
@@ -47,7 +54,7 @@ export default function App() {
       </header>
       <div className="layout">
         <FilterPanel filters={filters} onChange={setFilters} />
-        <main className="results">
+        <main className="results" ref={resultsRef}>
           <div className="results-heading">
             <div>
               <h2>{headline(filters)}</h2>
@@ -69,6 +76,6 @@ export default function App() {
           )}
         </main>
       </div>
-    </>
+    </div>
   )
 }

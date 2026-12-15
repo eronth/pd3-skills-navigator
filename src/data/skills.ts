@@ -17,13 +17,16 @@ export const DERIVED_TAGS: [name: string, test: RegExp][] = [
   ['Enemy Armor', /\barmor penetration\b|\b(enemy|enemies|enemy's)\b[^.]*\barmor\b|\barmor layer/i],
   // Your own armor plates.
   ['Your Armor', /\barmor plates?\b|\barmor regeneration\b|\brestores armor\b|\bresistant armor\b/i],
-]
+];
 
 export function enrich(s: RawSkill): Skill {
-  const text = s.description.map((p) => (typeof p === 'string' ? p : p.v)).join('')
-  const derivedTags = DERIVED_TAGS.filter(([, re]) => re.test(text)).map(([n]) => n)
+  const text = s.description
+    .map((p) => (typeof p === 'string' ? p : p.v))
+    .join('');
+  const derivedTags = DERIVED_TAGS
+    .filter(([, re]) => re.test(text)).map(([n]) => n);
   return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags] }
-}
+};
 
 export const SKILLS: Skill[] = (raw as RawSkill[]).map(enrich)
 
@@ -32,27 +35,32 @@ const KNOWN_GROUPS: TagGroup[] = [
   { label: 'Weapon trait', tags: ['Versatile', 'Brutal', 'Wild', 'Precision', 'Tactical', 'Close Quarters', 'Lethal'] },
   { label: 'Throwable', tags: ['Frag Grenade', 'Flashbang Grenade', 'Shock Grenade', 'Smoke Grenade', 'Throwing Knife'] },
   { label: 'Deployable', tags: ['Ammo Bag', 'Medic Bag', 'Armor Bag', 'ECM Jammer', 'Sentry Turret'] },
-]
+];
 
 /** Tag groups for the filter UI. Tags we haven't grouped land in "Other gadget". */
 export function buildTagGroups(skills: Skill[]): TagGroup[] {
-  const known = new Set(KNOWN_GROUPS.flatMap((g) => g.tags))
-  const present = new Set(skills.flatMap((s) => s.tags))
-  const groups = KNOWN_GROUPS.map((g) => ({ ...g, tags: g.tags.filter((t) => present.has(t)) }))
-  const other = [...present].filter((t) => !known.has(t)).sort()
-  if (other.length) groups.push({ label: 'Other gadget', tags: other })
-  groups.push({ label: 'Hidden, from descriptions', tags: DERIVED_TAGS.map(([n]) => n), derived: true })
-  return groups.filter((g) => g.tags.length)
-}
+  const known = new Set(KNOWN_GROUPS.flatMap((g) => g.tags));
+  const present = new Set(skills.flatMap((s) => s.tags));
+  const groups = KNOWN_GROUPS.map((g) => ({ ...g, tags: g.tags.filter((t) => present.has(t)) }));
+  const other = [...present].filter((t) => !known.has(t)).sort();
 
-export const TAG_GROUPS = buildTagGroups(SKILLS)
-export const DERIVED_TAG_NAMES = new Set(DERIVED_TAGS.map(([n]) => n))
+  if (other.length) {
+    groups.push({ label: 'Other gadget', tags: other });
+  }
+  groups.push({ label: 'Hidden, from descriptions', tags: DERIVED_TAGS.map(([n]) => n), derived: true });
+  return groups.filter((g) => g.tags.length);
+};
 
-const uniqSorted = <T,>(xs: T[]) => [...new Set(xs)].sort()
-export const CATEGORIES = uniqSorted(SKILLS.map((s) => s.category))
-export const COSTS = uniqSorted(SKILLS.map((s) => s.cost)).sort((a, b) => a - b)
-export const UNLOCK_TYPES = uniqSorted(SKILLS.map((s) => s.unlock.type))
+export const TAG_GROUPS = buildTagGroups(SKILLS);
+export const DERIVED_TAG_NAMES = new Set(DERIVED_TAGS.map(([n]) => n));
+
+const uniqSorted = <T,>(xs: T[]) => [...new Set(xs)].sort();
+export const CATEGORIES = uniqSorted(SKILLS.map((s) => s.category));
+export const COSTS = uniqSorted(SKILLS.map((s) => s.cost)).sort((a, b) => a - b);
+export const UNLOCK_TYPES = uniqSorted(SKILLS.map((s) => s.unlock.type));
 
 export const TAG_COUNTS: Record<string, number> = Object.fromEntries(
-  TAG_GROUPS.flatMap((g) => g.tags).map((t) => [t, SKILLS.filter((s) => s.allTags.includes(t)).length]),
-)
+  TAG_GROUPS
+    .flatMap((g) => g.tags)
+    .map((t) => [t, SKILLS.filter((s) => s.allTags.includes(t)).length]),
+);

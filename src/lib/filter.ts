@@ -25,6 +25,18 @@ export const DEFAULT_FILTERS: Filters = {
   sort: 'match',
 }
 
+/** Clears what's shown (tags, search, category...) but keeps the match and sort settings. */
+export const clearFilters = (f: Filters): Filters => ({
+  ...DEFAULT_FILTERS,
+  mode: f.mode,
+  includeUntagged: f.includeUntagged,
+  sort: f.sort,
+})
+
+/** How many filter choices are in effect; a search counts as one. */
+export const activeFilterCount = (f: Filters) =>
+  f.tags.length + f.categories.length + f.costs.length + f.unlockTypes.length + (f.query.trim() ? 1 : 0)
+
 export interface Result {
   skill: Skill
   /** Picked tags this skill has. */

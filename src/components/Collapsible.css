@@ -1,0 +1,85 @@
+/* Accordion sections: top-level panels and the groups inside them. */
+
+.collapsible {
+  .collapsible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* The whole title is the toggle button */
+  .collapsible-header button[aria-expanded] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* A small triangle: points right when closed, down when open */
+  .chevron {
+    flex: none;
+    width: 0;
+    height: 0;
+    border-block: 5px solid transparent;
+    border-left: 7px solid currentColor;
+    transition: rotate 0.15s;
+  }
+
+  [aria-expanded='true'] .chevron {
+    rotate: 90deg;
+  }
+
+  /* e.g. "3 active" beside the title */
+  .summary {
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+/* Top-level box, e.g. "Filters" */
+.collapsible.panel {
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+
+  h2 {
+    flex: 1;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  > .collapsible-body {
+    padding: 8px 0 4px;
+  }
+}
+
+/* Subsection inside a panel, e.g. "Weapon type" */
+.collapsible.group {
+  margin-top: 6px;
+
+  h3 {
+    flex: 1;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  > .collapsible-body {
+    padding: 2px 0 6px;
+  }
+}

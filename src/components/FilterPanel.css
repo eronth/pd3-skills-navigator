@@ -1,48 +1,17 @@
-/* The left-hand column of filter panels. */
+/* The left-hand column: "Match and Sort" and "Filters" panels. Panel boxes and headings live in Collapsible.css. */
 
 .filter-panel {
   display: grid;
   align-content: start;
   gap: 18px;
 
-  /* On wide screens the filters stay in view and scroll on their own */
-  @media (min-width: 821px) {
-    position: sticky;
-    top: 16px;
-    max-height: calc(100vh - 32px);
-    overflow: auto;
-    padding-right: 4px;
-  }
-
-  .panel {
-    padding: 16px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-large);
-    background: var(--color-surface);
-  }
-
-  /* Panel title with an optional action button on the right */
-  h2 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    font-size: 22px;
-    font-weight: 700;
-  }
-
-  /* Label above each group of options */
-  h3 {
+  /* Label above the sort dropdown */
+  .field-label {
+    display: block;
     margin: 14px 0 6px;
     color: var(--color-text-muted);
-    font-family: var(--font-body);
     font-size: 16px;
     font-weight: 700;
-  }
-
-  .tag-group:first-of-type h3 {
-    margin-top: 0;
   }
 
   select,
@@ -79,7 +48,7 @@
     cursor: pointer;
 
     &[aria-pressed='true'] {
-      border-color: var(--color-accent);
+      border-color: var(--color-accent-text);
       background: var(--color-accent-soft);
     }
   }
