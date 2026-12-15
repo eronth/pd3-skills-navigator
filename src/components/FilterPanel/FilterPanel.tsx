@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { CATEGORIES, COSTS, TAG_COUNTS, TAG_GROUPS, UNLOCK_TYPES } from '../data/skills'
-import { activeFilterCount, clearFilters, toggle, type Filters, type SortKey } from '../lib/filter'
-import { isNarrowScreen } from '../lib/useSectionOpen'
-import { Chip, ChipSet } from './Chip'
-import { Collapsible } from './Collapsible'
+import { CATEGORIES, COSTS, TAG_COUNTS, TAG_GROUPS, UNLOCK_TYPES } from '../../data/skills'
+import { activeFilterCount, clearFilters, toggle, type Filters, type SortKey } from '../../lib/filter'
+import { isNarrowScreen } from '../../lib/useSectionOpen'
+import { Chip, ChipSet } from '../Chip/Chip'
+import { Collapsible } from '../Collapsible/Collapsible'
 import './FilterPanel.css'
 
 interface Props {

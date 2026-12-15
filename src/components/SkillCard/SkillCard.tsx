@@ -1,4 +1,4 @@
-import type { Result } from '../lib/filter'
+import type { Result } from '../../lib/filter'
 import './SkillCard.css'
 
 interface Props {

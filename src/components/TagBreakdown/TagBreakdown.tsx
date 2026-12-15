@@ -1,4 +1,4 @@
-import { tagBreakdown, type Result } from '../lib/filter'
+import { tagBreakdown, type Result } from '../../lib/filter'
 import './TagBreakdown.css'
 
 /** Bars comparing how many shown skills each picked tag brings. Only shown with 2+ tags. */

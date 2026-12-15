@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { useSectionOpen } from '../lib/useSectionOpen'
+import { useSectionOpen } from '../../lib/useSectionOpen'
 import './Collapsible.css'
 
 interface Props {
