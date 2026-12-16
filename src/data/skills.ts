@@ -14,6 +14,8 @@ export const DERIVED_TAGS: [name: string, test: RegExp | string[]][] = [
   ['Grants Dodge', /\bdodge chance\b|\bchance to dodge\b|% dodge\b/i],
   // Hand-kept: Security Expert grants Runtime without saying so.
   ['Grants Runtime', ['Drone Hijack', 'Playback', 'Radio Star', 'Security Expert']],
+  // Applies marks or pays off against marked enemies. Word-bounded so "Marksman" doesn't count.
+  ['Marked', /\bmark(s|ed)?\b/i],
   ['Works Unmasked', /\bunmasked\b/i],
   // Penetrating or stripping enemy armor. "Penetrate armor" alone is left out: Ricochet uses it to say it doesn't.
   ['Enemy Armor', /\barmor penetration\b|\b(enemy|enemies|enemy's)\b[^.]*\barmor\b|\barmor layer/i],

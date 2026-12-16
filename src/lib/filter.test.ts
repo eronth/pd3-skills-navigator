@@ -86,6 +86,7 @@ describe('derived tags', () => {
     'Grants Adrenaline': ['Adrenaline Junkie', 'Adrenaline Rush', 'Hanging On', 'Rapid Response', 'Under Pressure'],
     'Grants Dodge': ['Dodge This', 'Escape Artist', 'Flow State', 'Hold Your Ground', 'On The Run', 'Smokescreen'],
     'Grants Runtime': ['Drone Hijack', 'Playback', 'Radio Star', 'Security Expert'],
+    'Marked': ['Hanging On', 'High Marks', 'Marked for Death', 'Marked for Execution', 'Pump The Jam', 'Relay Node', 'Security Expert', 'Spatial Awareness', 'Spotlight'],
     'Works Unmasked': ['Above Suspicion', 'Adrenaline Junkie', 'Adrenaline Sprint', 'Blend In', 'Concealed Carry', 'Hall Pass', 'Plain Sight', 'Thrill Seeker'],
     'Enemy Armor': ['Armor Breaker', 'Armor Shredder', 'Armor-Piercing', 'Breaking Point', 'Cracked', 'Crumple Zone', 'Heavy Caliber', 'Highly Conductive', 'Punch Through', 'Spoils of War', 'Sunburn'],
     'Your Armor': ['Armor Station', 'Dodge This', 'Extra Protection', 'Hanging On', 'Head Guard', 'Trauma Response'],
