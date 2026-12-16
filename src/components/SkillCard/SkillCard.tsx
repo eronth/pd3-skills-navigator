@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, Ref } from 'react'
-import { SHOULD_BE, shouldBeTag } from '../../data/skills'
+import { CARD_TAG_LABELS, SHOULD_BE, shouldBeTag } from '../../data/skills'
 import { WEAPON_SLOT_NAMES, type Result } from '../../lib/filter'
 import './SkillCard.css'
 
@@ -43,7 +43,7 @@ export function SkillCard(props: Props) {
   const tip = (t: string) => (s.shouldBeCategories.some((c) => shouldBeTag(c) === t) ? SHOULD_BE[s.id]?.why : undefined)
   const tag = (t: string, derived: boolean) => (
     <span key={t} title={tip(t)} className={'tag' + (derived ? ' derived' : '') + (highlight.includes(t) ? ' picked' : '')}>
-      {t}
+      {CARD_TAG_LABELS[t] ?? t}
     </span>
   )
   const classes = [

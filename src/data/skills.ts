@@ -2,16 +2,18 @@ import raw from './skills.json'
 import type { RawSkill, Skill, TagGroup } from './types'
 
 /**
- * Tags the game doesn't show, inferred from descriptions.
+ * Tags the game doesn't show. Each rule is either a regex over the description, or a
+ * hand-kept list of skill ids or names for when the wording can't be trusted.
  * Add a rule here to make a new one filterable. filter.test.ts pins
  * which skills each rule catches, so a new scrape that changes wording shows up there.
  */
-export const DERIVED_TAGS: [name: string, test: RegExp][] = [
+export const DERIVED_TAGS: [name: string, test: RegExp | string[]][] = [
   // "gain 25 Adrenaline", "give you 20 Adrenaline", "receive Adrenaline", "All Adrenaline you gain increases"
   ['Grants Adrenaline', /\b(gain|give you|receive) (\d+ )?adrenaline\b|\badrenaline you gain\b/i],
   // Raises dodge chance. Excludes skills that only react to a dodge.
   ['Grants Dodge', /\bdodge chance\b|\bchance to dodge\b|% dodge\b/i],
-  ['Grants Runtime', /\bgain \d+ runtime\b/i],
+  // Hand-kept: Security Expert grants Runtime without saying so.
+  ['Grants Runtime', ['Drone Hijack', 'Playback', 'Radio Star', 'Security Expert']],
   ['Works Unmasked', /\bunmasked\b/i],
   // Penetrating or stripping enemy armor. "Penetrate armor" alone is left out: Ricochet uses it to say it doesn't.
   ['Enemy Armor', /\barmor penetration\b|\b(enemy|enemies|enemy's)\b[^.]*\barmor\b|\barmor layer/i],
@@ -31,7 +33,15 @@ export const SHOULD_BE: Record<string, { category: string; why: string }> = {
   },
 };
 
+/** Longer wording for a tag on skill cards; filter pills and URLs keep the plain name. */
+export const CARD_TAG_LABELS: Record<string, string> = {
+  'Grants Runtime': 'Grants Runtime (max 4)', // the game caps Runtime at 4 without saying so
+};
+
 export const shouldBeTag = (category: string) => `Should be: ${category}`;
+
+const matchesRule = (test: RegExp | string[], s: RawSkill, text: string) =>
+  Array.isArray(test) ? test.includes(s.id) || test.includes(s.name) : test.test(text);
 
 export function enrich(s: RawSkill): Skill {
   const text = s.description
@@ -39,7 +49,7 @@ export function enrich(s: RawSkill): Skill {
     .join('');
   const shouldBeCategories = SHOULD_BE[s.id] ? [SHOULD_BE[s.id].category] : [];
   const derivedTags = [
-    ...DERIVED_TAGS.filter(([, re]) => re.test(text)).map(([n]) => n),
+    ...DERIVED_TAGS.filter(([, test]) => matchesRule(test, s, text)).map(([n]) => n),
     ...shouldBeCategories.map(shouldBeTag),
   ];
   return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags], shouldBeCategories }

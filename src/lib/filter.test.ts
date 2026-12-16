@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SKILLS, TAG_COUNTS } from '../data/skills'
+import { DERIVED_TAGS, SKILLS, TAG_COUNTS } from '../data/skills'
 import { clearFilters, DEFAULT_FILTERS, filterSkills, activeFilterCount, type Filters } from './filter'
 
 const run = (f: Partial<Filters>) => filterSkills(SKILLS, { ...DEFAULT_FILTERS, ...f })
@@ -17,6 +17,15 @@ describe('data', () => {
   it('derives the hidden Runtime tag', () => {
     expect(TAG_COUNTS['Grants Runtime']).toBeGreaterThan(0)
     expect(names({ tags: ['Grants Runtime'] })).toContain('Playback')
+  })
+
+  it('every hand-kept tag list names a real skill', () => {
+    const known = new Set(SKILLS.flatMap((s) => [s.id, s.name]))
+    for (const [, test] of DERIVED_TAGS) {
+      if (Array.isArray(test)) {
+        for (const key of test) expect(known, key).toContain(key)
+      }
+    }
   })
 })
 
@@ -76,7 +85,7 @@ describe('derived tags', () => {
   const expected: Record<string, string[]> = {
     'Grants Adrenaline': ['Adrenaline Junkie', 'Adrenaline Rush', 'Hanging On', 'Rapid Response', 'Under Pressure'],
     'Grants Dodge': ['Dodge This', 'Escape Artist', 'Flow State', 'Hold Your Ground', 'On The Run', 'Smokescreen'],
-    'Grants Runtime': ['Drone Hijack', 'Playback', 'Radio Star'],
+    'Grants Runtime': ['Drone Hijack', 'Playback', 'Radio Star', 'Security Expert'],
     'Works Unmasked': ['Above Suspicion', 'Adrenaline Junkie', 'Adrenaline Sprint', 'Blend In', 'Concealed Carry', 'Hall Pass', 'Plain Sight', 'Thrill Seeker'],
     'Enemy Armor': ['Armor Breaker', 'Armor Shredder', 'Armor-Piercing', 'Breaking Point', 'Cracked', 'Crumple Zone', 'Heavy Caliber', 'Highly Conductive', 'Punch Through', 'Spoils of War', 'Sunburn'],
     'Your Armor': ['Armor Station', 'Dodge This', 'Extra Protection', 'Hanging On', 'Head Guard', 'Trauma Response'],
