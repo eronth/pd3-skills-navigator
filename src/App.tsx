@@ -87,6 +87,7 @@ export default function App() {
             results={results}
             saved={saved}
             onSavedChange={setSaved}
+            onQueryChange={(query) => setFilters({ ...filters, query })}
             empty={
               <p className="empty">
                 {results.length

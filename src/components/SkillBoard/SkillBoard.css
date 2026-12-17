@@ -25,6 +25,18 @@
   }
 }
 
+/* Between Saved and the results it narrows */
+.skill-search {
+  width: 100%;
+  min-height: var(--tap-target);
+  margin: 12px 0 18px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-page);
+  font-size: 16px;
+}
+
 .results-zone {
   /* Room to drop onto even when only a few cards are shown */
   min-height: 160px;

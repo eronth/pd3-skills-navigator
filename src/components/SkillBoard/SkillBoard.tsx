@@ -60,11 +60,12 @@ interface Props {
   results: Result[]
   saved: string[]
   onSavedChange: (saved: string[]) => void
+  onQueryChange: (query: string) => void
   /** Shown in place of the grid when nothing matches. */
   empty: ReactNode
 }
 
-export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Props) {
+export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChange, empty }: Props) {
   const [activeId, setActiveId] = useState<string | null>(null)
   const sensors = useSensors(
     // A few pixels of movement before a drag starts, so tapping the grip doesn't count
@@ -139,6 +140,15 @@ export function SkillBoard({ filters, results, saved, onSavedChange, empty }: Pr
           </p>
         )}
       </SavedZone>
+
+      <input
+        type="search"
+        className="skill-search"
+        value={filters.query}
+        onChange={(e) => onQueryChange(e.target.value)}
+        placeholder="Search names, descriptions, unlocks"
+        aria-label="Search skills"
+      />
 
       <ResultsZone receiving={dragging === 'saved'}>
         {listResults.length ? (

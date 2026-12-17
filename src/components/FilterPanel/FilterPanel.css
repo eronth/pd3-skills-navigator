@@ -14,8 +14,7 @@
     font-weight: 700;
   }
 
-  select,
-  input[type='search'] {
+  select {
     width: 100%;
     min-height: var(--tap-target);
     padding: 8px 10px;

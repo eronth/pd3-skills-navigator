@@ -92,14 +92,6 @@ export function FilterPanel({ filters: f, onChange }: Props) {
           </button>
         }
       >
-        <input
-          type="search"
-          value={f.query}
-          onChange={(e) => set({ query: e.target.value })}
-          placeholder="Search names, descriptions, unlocks"
-          aria-label="Search skills"
-        />
-
         <Group title="Category" picked={f.categories.length}>
           <ChipSet options={CATEGORIES} picked={f.categories} onToggle={(v) => set({ categories: toggle(f.categories, v) })} />
         </Group>
