@@ -15,18 +15,18 @@ The skills and roles come from the official simulator at https://www.paydaythega
 
 1. **Scrape roles.** Paste [scripts/1. scrape-pd3-roles.js](<scripts/1. scrape-pd3-roles.js>). It downloads `pd3-roles.json`.
 2. **Scrape skills.** Paste [scripts/2. scrape-pd3-skills.js](<scripts/2. scrape-pd3-skills.js>). It downloads `pd3-skills.json`.
-3. **Normalize.** Put both files in `artifacts/` and run `npm run data`. That runs `data:skills` then `data:roles`. Run either one alone to pass your own file, e.g. `npm run data:roles -- path/to/pd3-roles.json`.
+3. **Normalize.** Put both files in `scripts/scrape-results/` and run `npm run data`. That runs `data:skills` then `data:roles`. Run either one alone to pass your own file, e.g. `npm run data:roles -- path/to/pd3-roles.json`.
    - `data:skills` writes [src/data/skills.json](src/data/skills.json).
    - `data:roles` writes [src/data/roles.json](src/data/roles.json). It adds `novice`, the app's no-role default, which isn't on the site. It also warns about any role without a perk or 1 to 3 `freeSkills`, and any free skill id missing from `skills.json`. That's why skills go first.
 
 Each normalizer lists anything that looks wrong under "Check these". `npm test` checks every role's free skill ids too.
 
-Where the simulator's data doesn't match the game, add a fix to [scripts/corrections.json](scripts/corrections.json). It has a `skills` section and a `roles` section, each keyed by id. In each entry, every field except `why` is one of:
+Where the simulator's data doesn't match the game, add a fix to [scripts/corrections.json](scripts/corrections.json). Fixes are applied to the scrape before it's normalized, so write fields and values exactly as they appear in `scripts/scrape-results/`, and copy the wrong text straight from there. The file has a `skills` section and a `roles` section, each keyed by id. In each entry, every field except `why` is one of:
 
-- `"name": { "from": "Stockpile: Tool", "to": "Stockpile: Tools" }` changes the value only while the site still says `from`. Use this form by default. If the site changes to something else (say both rename it "Stockpile: Gadgets"), nothing is reverted and the normalizer tells you to update or remove the fix.
+- `"name": { "from": "Stockpile: Tool", "to": "Stockpile: Tools" }` changes the value only while the scrape still says `from`. Use this form by default. If the site changes to something else (say both rename it "Stockpile: Gadgets"), nothing is reverted and the normalizer tells you to update or remove the fix.
 - `"name": "Stockpile: Tools"` always uses this value.
 
-A skill `description` can be written as plain text, for example `"Increase the number of tools you can carry by 2."`. Numbers are highlighted the same way the simulator does it, so there's no need to write `<b class="pd3value">` markup or the segment array in `skills.json`. Other fields use the shape in the output file, e.g. `unlock` is `{ "type": "Infamy", "text": "…" }`.
+The app reads a skill's description from `descriptionHtml`, so correct that field, keeping the scrape's `<b class=\"pd3value\">` markup around numbers. To fix one value inside a nested object, use a dotted path such as `"perk.description"` on a role.
 
 The normalizer also flags fixes to remove: ones the site already matches, ones for ids that are gone, and misspelled fields.
 

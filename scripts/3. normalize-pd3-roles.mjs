@@ -14,6 +14,7 @@ const skillIds = new Set(JSON.parse(readFileSync(resolve('src/data/skills.json')
 const NOVICE = { id: 'novice', name: 'Novice', perk: null, freeSkills: [] }
 
 const problems = []
+const corrected = applyCorrections('roles', raw, problems)
 const roles = raw.map((r) => {
   const role = {
     id: r.id,
@@ -28,7 +29,6 @@ const roles = raw.map((r) => {
   return role
 })
 if (!roles.some((r) => r.id === NOVICE.id)) roles.unshift(NOVICE)
-const corrected = applyCorrections('roles', roles, problems)
 
 const ids = roles.map((r) => r.id)
 for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problems.push(`duplicate role id ${id}`)
