@@ -11,12 +11,17 @@ npm run build   # typecheck + production build
 
 ## Data
 
-The skills come from the official simulator at https://www.paydaythegame.com/payday3/skills/.
+The skills and roles come from the official simulator at https://www.paydaythegame.com/payday3/skills/. Both scrapers are pasted into the DevTools console on that page. Each first reads the simulator's own data file (`skillinfo.json`); if that fails, it falls back to hovering the cards and reading the page. Neither equips anything.
 
-1. **Scrape.** Paste [scripts/scrape-pd3-skills.js](scripts/scrape-pd3-skills.js) into the DevTools console on that page. It downloads `pd3-skills.json`.
-2. **Normalize.** Run `npm run data -- path/to/pd3-skills.json` (by default it reads `artifacts/pd3-skills.json`). This writes [src/data/skills.json](src/data/skills.json), which the app imports.
+1. **Scrape roles.** Paste [scripts/1. scrape-pd3-roles.js](<scripts/1. scrape-pd3-roles.js>). It downloads `pd3-roles.json`.
+2. **Scrape skills.** Paste [scripts/2. scrape-pd3-skills.js](<scripts/2. scrape-pd3-skills.js>). It downloads `pd3-skills.json`.
+3. **Normalize.** Put both files in `artifacts/` and run `npm run data`. That runs `data:skills` then `data:roles`. Run either one alone to pass your own file, e.g. `npm run data:roles -- path/to/pd3-roles.json`.
+   - `data:skills` writes [src/data/skills.json](src/data/skills.json).
+   - `data:roles` writes [src/data/roles.json](src/data/roles.json). It adds `novice`, the app's no-role default, which isn't on the site. It also warns about any role without a perk or 1 to 3 `freeSkills`, and any free skill id missing from `skills.json`. That's why skills go first.
 
-Roles are entered by hand in [src/data/roles.json](src/data/roles.json). `novice` is the no-role default; every other role has a `perk` and 1 to 3 `freeSkills`, listed by skill id (the `id` field in `skills.json`, e.g. `pd3_skill_perk_locksmith`). `npm test` checks every id.
+Each normalizer lists anything that looks wrong under "Check these". `npm test` checks every role's free skill ids too.
+
+Where the simulator's data doesn't match the game, add a fix to [scripts/corrections.json](scripts/corrections.json). It has a `skills` section and a `roles` section, each keyed by id. In each entry, every field except `why` replaces that field in the normalized output, for example the plural "Stockpile: Tools". When the site catches up, the normalizer says the fix is no longer needed. It also flags fixes for ids that are gone and misspelled fields, so you know what to remove.
 
 Hidden tags (for example "Grants Runtime") aren't in the scrape: they're inferred from descriptions by the rules in `DERIVED_TAGS` in [src/data/skills.ts](src/data/skills.ts). The same file maps tags to filter groups.
 

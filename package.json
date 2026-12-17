@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "data": "node scripts/normalize-skills.mjs",
+    "data": "npm run data:skills && npm run data:roles",
+    "data:skills": "node \"scripts/4. normalize-pd3-skills.mjs\"",
+    "data:roles": "node \"scripts/3. normalize-pd3-roles.mjs\"",
     "preview": "vite preview",
     "icons": "node scripts/build-icons.mjs",
     "icon:use": "node scripts/use-icon.mjs"
