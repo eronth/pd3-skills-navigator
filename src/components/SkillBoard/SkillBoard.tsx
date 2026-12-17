@@ -16,7 +16,7 @@ import {
 } from '@dnd-kit/core'
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactNode, type Ref } from 'react'
 import { effectiveCost, isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
 import { highlightedTags, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
@@ -77,11 +77,13 @@ interface Props {
   groups: SavedGroups
   onGroupsChange: (groups: SavedGroups) => void
   onQueryChange: (query: string) => void
+  /** The search box, so the page can scroll back to it when the results change. */
+  searchRef: Ref<HTMLInputElement>
   /** Shown in place of the grid when nothing matches. */
   empty: ReactNode
 }
 
-export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryChange, empty }: Props) {
+export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryChange, searchRef, empty }: Props) {
   const current = activeGroup(groups)
   const saved = current.skills
   const onSavedChange = (skills: string[]) => onGroupsChange(updateGroup(groups, current.id, { skills }))
@@ -172,6 +174,7 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
       </SavedZone>
 
       <input
+        ref={searchRef}
         type="search"
         className="skill-search"
         value={filters.query}

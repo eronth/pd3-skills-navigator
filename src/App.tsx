@@ -64,11 +64,23 @@ export default function App() {
   const picked = pickedTags(filters);
   const savedMatches = results.filter((r) => saved.includes(r.skill.id)).length;
 
-  // New filters mean a new list: start it from the top. (On phones the page
-  // scrolls instead of this column, so this does nothing there.)
+  // New filters mean a new list: if you're scrolled past the search box, bring it back
+  // to the top so the new results start right under it. Above it (e.g. looking at
+  // Saved) nothing moves. Wide screens scroll this column; phones scroll the page.
   const resultsRef = useRef<HTMLElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
-    resultsRef.current?.scrollTo({ top: 0 });
+    const col = resultsRef.current
+    const search = searchRef.current
+    if (!col || !search) { return; }
+    const margin = 12
+    if (getComputedStyle(col).overflowY !== 'visible') {
+      const top = search.getBoundingClientRect().top - col.getBoundingClientRect().top + col.scrollTop - margin
+      if (col.scrollTop > top) { col.scrollTo({ top }); }
+    } else {
+      const top = search.getBoundingClientRect().top + window.scrollY - margin
+      if (window.scrollY > top) { window.scrollTo({ top }); }
+    }
   }, [storedFilters]);
 
   return (
@@ -103,6 +115,7 @@ export default function App() {
             groups={groups}
             onGroupsChange={setGroups}
             onQueryChange={(query) => setFilters({ ...filters, query })}
+            searchRef={searchRef}
             empty={
               <p className="empty">
                 {results.length
