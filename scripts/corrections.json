@@ -3,11 +3,11 @@
   "skills": {
     "pd3_skill_perk_tool_count_1": {
       "why": "In game it's plural; the simulator says \"Stockpile: Tool\".",
-      "name": "Stockpile: Tools"
+      "name": { "from": "Stockpile: Tool", "to": "Stockpile: Tools" }
     },
     "pd3_skill_perk_tool_count_2": {
       "why": "In game it's plural; the simulator says \"Stockpile: Tool+\".",
-      "name": "Stockpile: Tools+"
+      "name": { "from": "Stockpile: Tool+", "to": "Stockpile: Tools+" }
     }
   }
 }

@@ -21,7 +21,14 @@ The skills and roles come from the official simulator at https://www.paydaythega
 
 Each normalizer lists anything that looks wrong under "Check these". `npm test` checks every role's free skill ids too.
 
-Where the simulator's data doesn't match the game, add a fix to [scripts/corrections.json](scripts/corrections.json). It has a `skills` section and a `roles` section, each keyed by id. In each entry, every field except `why` replaces that field in the normalized output, for example the plural "Stockpile: Tools". When the site catches up, the normalizer says the fix is no longer needed. It also flags fixes for ids that are gone and misspelled fields, so you know what to remove.
+Where the simulator's data doesn't match the game, add a fix to [scripts/corrections.json](scripts/corrections.json). It has a `skills` section and a `roles` section, each keyed by id. In each entry, every field except `why` is one of:
+
+- `"name": { "from": "Stockpile: Tool", "to": "Stockpile: Tools" }` changes the value only while the site still says `from`. Use this form by default. If the site changes to something else (say both rename it "Stockpile: Gadgets"), nothing is reverted and the normalizer tells you to update or remove the fix.
+- `"name": "Stockpile: Tools"` always uses this value.
+
+A skill `description` can be written as plain text, for example `"Increase the number of tools you can carry by 2."`. Numbers are highlighted the same way the simulator does it, so there's no need to write `<b class="pd3value">` markup or the segment array in `skills.json`. Other fields use the shape in the output file, e.g. `unlock` is `{ "type": "Infamy", "text": "…" }`.
+
+The normalizer also flags fixes to remove: ones the site already matches, ones for ids that are gone, and misspelled fields.
 
 Hidden tags (for example "Grants Runtime") aren't in the scrape: they're inferred from descriptions by the rules in `DERIVED_TAGS` in [src/data/skills.ts](src/data/skills.ts). The same file maps tags to filter groups.
 

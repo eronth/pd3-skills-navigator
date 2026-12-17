@@ -40,6 +40,14 @@ function unlock(list) {
   return i < 0 ? { type: 'Unknown', text: first } : { type: first.slice(0, i).trim(), text: first.slice(i + 1).trim() }
 }
 
+// Lets corrections.json write a description as plain text. Numbers are highlighted with the
+// same rule the simulator uses (pd3SkillsBuilder.descHTML), so they come out like scraped ones.
+const descriptionText = {
+  toText: (segs) => segs.map((p) => (typeof p === 'string' ? p : p.v)).join(''),
+  fromText: (text) =>
+    segments(text.replace(/(^|[^\w.{])(\d+(?:\.\d+)?%?)(?![\w.]\w)/g, '$1<b class="pd3value">$2</b>')),
+}
+
 const problems = []
 const skills = raw.map((s) => {
   if (!s.descriptionHtml) problems.push(`${s.name}: no description`)
@@ -54,7 +62,7 @@ const skills = raw.map((s) => {
     unlock: unlock(s.unlock),
   }
 })
-const corrected = applyCorrections('skills', skills, problems)
+const corrected = applyCorrections('skills', skills, problems, { description: descriptionText })
 skills.sort((a, b) => a.name.localeCompare(b.name))
 
 writeFileSync(out, JSON.stringify(skills, null, 1) + '\n')
