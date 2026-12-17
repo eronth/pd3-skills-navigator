@@ -124,9 +124,17 @@
     gap: 12px;
   }
 
+  /* "No skills match": tall enough that a typo doesn't shrink the page and yank the
+     search box away. Text stays near the top, above where a phone keyboard sits. */
   .empty {
+    min-height: 70svh;
     padding: 40px 0;
     color: var(--color-text-muted);
+
+    /* The results column scrolls on its own here, below the site header */
+    @media (min-width: 821px) {
+      min-height: 55vh;
+    }
   }
 }
 
