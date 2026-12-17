@@ -2678,7 +2678,7 @@
  },
  {
   "id": "pd3_skill_perk_tool_count_1",
-  "name": "Stockpile: Tool",
+  "name": "Stockpile: Tools",
   "category": "Logistics",
   "cost": 1,
   "tags": [],
@@ -2696,7 +2696,7 @@
  },
  {
   "id": "pd3_skill_perk_tool_count_2",
-  "name": "Stockpile: Tool+",
+  "name": "Stockpile: Tools+",
   "category": "Logistics",
   "cost": 3,
   "tags": [],
