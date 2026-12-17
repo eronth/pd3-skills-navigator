@@ -2,12 +2,15 @@ import raw from './skills.json'
 import type { RawSkill, Skill, TagGroup } from './types'
 
 /**
- * Tags the game doesn't show. Each rule is either a regex over the description, or a
- * hand-kept list of skill ids or names for when the wording can't be trusted.
+ * Tags the game doesn't show. Each rule is a regex over the description, a `{ name }`
+ * regex over the skill name (for families like "Stockpile: ..."), or a hand-kept list
+ * of skill ids or names for when the wording can't be trusted.
  * Add a rule here to make a new one filterable. filter.test.ts pins
  * which skills each rule catches, so a new scrape that changes wording shows up there.
  */
-export const DERIVED_TAGS: [name: string, test: RegExp | string[]][] = [
+type TagRule = RegExp | { name: RegExp } | string[]
+
+export const DERIVED_TAGS: [name: string, test: TagRule][] = [
   // "gain 25 Adrenaline", "give you 20 Adrenaline", "receive Adrenaline", "All Adrenaline you gain increases"
   ['Grants Adrenaline', /\b(gain|give you|receive) (\d+ )?adrenaline\b|\badrenaline you gain\b/i],
   // Raises dodge chance. Excludes skills that only react to a dodge.
@@ -21,6 +24,8 @@ export const DERIVED_TAGS: [name: string, test: RegExp | string[]][] = [
   ['Enemy Armor', /\barmor penetration\b|\b(enemy|enemies|enemy's)\b[^.]*\barmor\b|\barmor layer/i],
   // Your own armor plates.
   ['Your Armor', /\barmor plates?\b|\barmor regeneration\b|\brestores armor\b|\bresistant armor\b/i],
+  // The "Stockpile: Bags/Tool/Weapons..." family: carry more of something. Their descriptions differ, their names don't.
+  ['Stockpile', { name: /^Stockpile\b/i }],
 ];
 
 /**
@@ -42,8 +47,11 @@ export const CARD_TAG_LABELS: Record<string, string> = {
 
 export const shouldBeTag = (category: string) => `Should be: ${category}`;
 
-const matchesRule = (test: RegExp | string[], s: RawSkill, text: string) =>
-  Array.isArray(test) ? test.includes(s.id) || test.includes(s.name) : test.test(text);
+function matchesRule(test: TagRule, s: RawSkill, text: string) {
+  if (Array.isArray(test)) return test.includes(s.id) || test.includes(s.name)
+  if (test instanceof RegExp) return test.test(text)
+  return test.name.test(s.name)
+}
 
 export function enrich(s: RawSkill): Skill {
   const text = s.description

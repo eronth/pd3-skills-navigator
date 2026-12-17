@@ -90,6 +90,10 @@ describe('derived tags', () => {
     'Works Unmasked': ['Above Suspicion', 'Adrenaline Junkie', 'Adrenaline Sprint', 'Blend In', 'Concealed Carry', 'Hall Pass', 'Plain Sight', 'Thrill Seeker'],
     'Enemy Armor': ['Armor Breaker', 'Armor Shredder', 'Armor-Piercing', 'Breaking Point', 'Cracked', 'Crumple Zone', 'Heavy Caliber', 'Highly Conductive', 'Punch Through', 'Spoils of War', 'Sunburn'],
     'Your Armor': ['Armor Station', 'Dodge This', 'Extra Protection', 'Hanging On', 'Head Guard', 'Trauma Response'],
+    'Stockpile': [
+      'Stockpile: Bags', 'Stockpile: Bags+', 'Stockpile: Bags++', 'Stockpile: Deployables', 'Stockpile: Deployables+',
+      'Stockpile: Throwables', 'Stockpile: Throwables+', 'Stockpile: Tools', 'Stockpile: Tools+', 'Stockpile: Weapons', 'Stockpile: Weapons+',
+    ],
   }
   it.each(Object.entries(expected))('%s', (tag, skills) => {
     expect(names({ tags: [tag], sort: 'name' })).toEqual(skills)
