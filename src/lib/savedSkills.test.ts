@@ -1,5 +1,26 @@
 import { describe, expect, it } from 'vitest'
-import { activeGroup, addGroup, deleteGroup, loadGroups, moveGroup, placeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
+import {
+  activeGroup,
+  addGroup,
+  deleteGroup,
+  deleteSection,
+  groupPoints,
+  groupSkills,
+  loadGroups,
+  makeGroup,
+  makeSection,
+  moveGroup,
+  moveSkill,
+  moveWithinSection,
+  placeGroup,
+  placeSkill,
+  removeSkill,
+  saveSkill,
+  sectionOf,
+  unsaveSkill,
+  updateGroup,
+  type SavedGroup,
+} from './savedSkills'
 
 describe('saved skills', () => {
   it('saves at the end by default', () => {
@@ -101,5 +122,68 @@ describe('saved groups', () => {
     )
     expect(s.groups.map((g) => g.role)).toEqual(['hacker', 'enforcer'])
     expect(loadGroups(store({ 'pd3-skills-navigator:saved': ['a'] }), known).groups[0].role).toBe('novice')
+  })
+})
+
+describe('sections in a group', () => {
+  const known = new Set(['a', 'b', 'c', 'd'])
+  const store = (data: Record<string, unknown>) => (k: string) => (k in data ? JSON.stringify(data[k]) : null)
+  const withSection = (): SavedGroup => {
+    const sec = { ...makeSection([], 'Maybe'), id: 's1', skills: ['c', 'd'] }
+    return makeGroup([], ['a', 'b'], 'novice', [sec])
+  }
+
+  it('lists loose skills first, then each section, and knows where each one is', () => {
+    const g = withSection()
+    expect(groupSkills(g)).toEqual(['a', 'b', 'c', 'd'])
+    expect([sectionOf(g, 'a'), sectionOf(g, 'c'), sectionOf(g, 'zzz')]).toEqual([null, 's1', undefined])
+  })
+
+  it('places a skill into a section, moving it out of wherever it was', () => {
+    let g = placeSkill(withSection(), 'a', 's1', 'd')
+    expect(g.skills).toEqual(['b'])
+    expect(g.sections[0].skills).toEqual(['c', 'a', 'd'])
+    g = placeSkill(g, 'd', null)
+    expect(g.skills).toEqual(['b', 'd'])
+    expect(placeSkill(g, 'a', 'no-such-section')).toBe(g)
+  })
+
+  it('saves a new skill straight into a section, and removes from anywhere', () => {
+    const g = placeSkill(withSection(), 'new', 's1')
+    expect(g.sections[0].skills).toEqual(['c', 'd', 'new'])
+    expect(groupSkills(removeSkill(g, 'c'))).toEqual(['a', 'b', 'd', 'new'])
+  })
+
+  it('reorders only within one list', () => {
+    const g = withSection()
+    expect(moveWithinSection(g, 'd', 'c').sections[0].skills).toEqual(['d', 'c'])
+    expect(moveWithinSection(g, 'a', 'c')).toBe(g)
+  })
+
+  it('deleting a section keeps its skills, as loose ones', () => {
+    const g = deleteSection(withSection(), 's1')
+    expect(g.sections).toEqual([])
+    expect(g.skills).toEqual(['a', 'b', 'c', 'd'])
+  })
+
+  it('counts section skills in the points', () => {
+    expect(groupPoints(withSection())).toBe(0) // unknown ids cost nothing
+  })
+
+  it('loads sections, defaulting old groups to none and dropping a skill listed twice', () => {
+    const s = loadGroups(
+      store({
+        'pd3-skills-navigator:groups': {
+          activeId: 'x',
+          groups: [
+            { id: 'x', name: 'A', skills: ['a'], sections: [{ id: 's', name: 'Later', skills: ['a', 'b', 'zzz'], collapsed: true }] },
+            { id: 'y', name: 'B', skills: ['c'] },
+          ],
+        },
+      }),
+      known,
+    )
+    expect(s.groups[0].sections).toEqual([{ id: 's', name: 'Later', skills: ['b'], collapsed: true }])
+    expect(s.groups[1].sections).toEqual([])
   })
 })

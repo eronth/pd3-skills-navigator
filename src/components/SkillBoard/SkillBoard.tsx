@@ -21,13 +21,28 @@ import { useRef, useState, type ReactNode, type Ref } from 'react'
 import { isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
 import { highlightedTags, matchesQuery, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
-import { activeGroup, moveSkill, placeGroup, saveSkill, unsaveSkill, updateGroup, type SavedGroups } from '../../lib/savedSkills'
+import {
+  activeGroup,
+  deleteSection,
+  groupSkills,
+  makeSection,
+  moveWithinSection,
+  placeGroup,
+  placeSkill,
+  removeSkill,
+  sectionOf,
+  updateGroup,
+  updateSection,
+  type SavedGroup,
+  type SavedGroups,
+} from '../../lib/savedSkills'
 import { Collapsible } from '../Collapsible/Collapsible'
 import { RoleSummary } from '../RoleSummary/RoleSummary'
 import { SkillCard } from '../SkillCard/SkillCard'
 import { GroupShare } from './GroupShare'
 import { GroupPill, GroupTabs } from './GroupTabs'
-import { groupIdOf } from './zones'
+import { SavedSectionView } from './SavedSectionView'
+import { groupIdOf, sectionIdOf } from './zones'
 import './SkillBoard.css'
 
 /**
@@ -35,24 +50,29 @@ import './SkillBoard.css'
  * drag into Saved to save to the active group (dropping on a saved card inserts it
  * there, dropping on another group's tab saves it to that group), drag within Saved
  * to reorder, drag back to the results to unsave. The star button does the same
- * without dragging.
+ * without dragging. Saved skills can sit in sections: drop a card on a section to move
+ * it in, or on Saved outside any section to take it out.
  */
 
 const SAVED_ZONE = 'zone:saved'
 const RESULTS_ZONE = 'zone:results'
 const isZone = (id: UniqueIdentifier) => id === SAVED_ZONE || id === RESULTS_ZONE
 const isGroupTab = (id: UniqueIdentifier) => groupIdOf(String(id)) !== null
+const isSection = (id: UniqueIdentifier) => sectionIdOf(String(id)) !== null
 
 /**
  * Dragging a group tab: no drop targets, onDragMove places it (see there).
- * Dragging a card: prefer the card under the pointer, then a group tab, then the zone;
+ * Dragging a card: prefer the card under the pointer, then the section it's in (a card
+ * inside a section beats the section), then a group tab, then the zone;
  * keyboard drags have no pointer, so fall back to nearest.
  */
 const collisions: CollisionDetection = (args) => {
   if (isGroupTab(args.active.id)) return []
   const hits = pointerWithin(args)
-  const cards = hits.filter((h) => !isZone(h.id) && !isGroupTab(h.id))
+  const cards = hits.filter((h) => !isZone(h.id) && !isGroupTab(h.id) && !isSection(h.id))
   if (cards.length) return cards
+  const sections = hits.filter((h) => isSection(h.id))
+  if (sections.length) return sections
   const tabs = hits.filter((h) => isGroupTab(h.id))
   if (tabs.length) return tabs
   return hits.length ? hits : closestCenter(args)
@@ -61,7 +81,10 @@ const collisions: CollisionDetection = (args) => {
 function announcementsFor(groups: SavedGroups): Announcements {
   const groupName = (id: UniqueIdentifier) => {
     const gid = groupIdOf(String(id))
-    return gid ? `the group ${groups.groups.find((g) => g.id === gid)?.name ?? ''}` : null
+    if (gid) return `the group ${groups.groups.find((g) => g.id === gid)?.name ?? ''}`
+    const sid = sectionIdOf(String(id))
+    if (sid) return `the section ${activeGroup(groups).sections.find((s) => s.id === sid)?.name ?? ''}`
+    return null
   }
   const nameOf = (id: UniqueIdentifier) => groupName(id) ?? SKILL_BY_ID.get(String(id))?.name ?? 'skill'
   const overName = (id: UniqueIdentifier) => {
@@ -92,9 +115,11 @@ interface Props {
 
 export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryChange, searchRef, empty }: Props) {
   const current = activeGroup(groups)
-  const saved = current.skills
-  const onSavedChange = (skills: string[]) => onGroupsChange(updateGroup(groups, current.id, { skills }))
+  const saved = groupSkills(current)
+  const setCurrent = (g: SavedGroup) => onGroupsChange(updateGroup(groups, current.id, g))
   const [activeId, setActiveId] = useState<string | null>(null)
+  // The section whose name is being edited (a new one starts that way)
+  const [editingSection, setEditingSection] = useState<string | null>(null)
   const sensors = useSensors(
     // A few pixels of movement before a drag starts, so tapping the grip doesn't count
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -103,7 +128,6 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
 
   const savedSet = new Set(saved)
   const shown = new Set(results.map((r) => r.skill.id))
-  const savedResults = saved.map((id) => matchSkill(SKILL_BY_ID.get(id)!, filters))
   const listResults = results.filter((r) => !savedSet.has(r.skill.id))
 
   const cardProps = (r: Result) => ({
@@ -111,7 +135,7 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
     pickedCount: pickedTags(filters).length,
     highlight: highlightedTags(filters),
     saved: savedSet.has(r.skill.id),
-    onToggleSave: () => onSavedChange(savedSet.has(r.skill.id) ? unsaveSkill(saved, r.skill.id) : saveSkill(saved, r.skill.id)),
+    onToggleSave: () => setCurrent(savedSet.has(r.skill.id) ? removeSkill(current, r.skill.id) : placeSkill(current, r.skill.id, null)),
     outsideFilters: savedSet.has(r.skill.id) && !shown.has(r.skill.id),
     searchMatch: savedSet.has(r.skill.id) && matchesQuery(r.skill, filters.query),
     freeWith: isFree(r.skill, filters.role) ? roleOf(filters.role).name : undefined,
@@ -123,27 +147,49 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
     const id = String(active.id)
     const target = String(over.id)
 
-    // A group tab: already moved into place by onDragOver
+    // A group tab: already moved into place by onDragMove
     if (groupIdOf(id)) return
-    const fromSaved = savedSet.has(id)
+    // null: saved, not in a section; undefined: not saved
+    const from = sectionOf(current, id)
+    const fromSaved = from !== undefined
+    const toSection = sectionIdOf(target)
 
     if (target === RESULTS_ZONE) {
-      if (fromSaved) onSavedChange(unsaveSkill(saved, id))
+      if (fromSaved) setCurrent(removeSkill(current, id))
     } else if (target === SAVED_ZONE) {
-      if (!fromSaved) onSavedChange(saveSkill(saved, id))
+      // Outside every section: save it, or take it out of its section
+      if (from !== null) setCurrent(placeSkill(current, id, null))
+    } else if (toSection) {
+      if (from !== toSection) setCurrent(placeSkill(current, id, toSection))
     } else if (groupIdOf(target)) {
       const gid = groupIdOf(target)!
       if (gid === current.id) {
-        if (!fromSaved) onSavedChange(saveSkill(saved, id))
+        if (!fromSaved) setCurrent(placeSkill(current, id, null))
       } else {
         // Another group: add it there, leave the active group as it is
         const other = groups.groups.find((g) => g.id === gid)
-        if (other && !other.skills.includes(id)) onGroupsChange(updateGroup(groups, gid, { skills: [...other.skills, id] }))
+        if (other && !groupSkills(other).includes(id)) onGroupsChange(updateGroup(groups, gid, placeSkill(other, id, null)))
       }
     } else if (savedSet.has(target)) {
-      onSavedChange(fromSaved ? moveSkill(saved, id, target) : saveSkill(saved, id, target))
+      const to = sectionOf(current, target)!
+      // Same list: sortable reorder. Elsewhere: insert before the card it was dropped on.
+      setCurrent(from === to ? moveWithinSection(current, id, target) : placeSkill(current, id, to, target))
     }
   }
+
+  function addSection() {
+    const section = makeSection(current.sections)
+    setCurrent({ ...current, sections: [...current.sections, section] })
+    setEditingSection(section.id)
+  }
+
+  const sortableCards = (ids: string[]) => (
+    <SortableContext items={ids} strategy={rectSortingStrategy}>
+      {ids.map((id) => (
+        <SortableCard key={id} {...cardProps(matchSkill(SKILL_BY_ID.get(id)!, filters))} />
+      ))}
+    </SortableContext>
+  )
 
   // Group tabs reorder live while dragged; this is the order to go back to on Escape
   const groupsBeforeDrag = useRef<SavedGroups | null>(null)
@@ -195,14 +241,28 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
         tabs={<GroupTabs state={groups} onChange={onGroupsChange} receiving={dragging !== null} />}
         receiving={dragging === 'list'}
       >
-        {saved.length ? (
-          <SortableContext items={saved} strategy={rectSortingStrategy}>
-            <div className="grid">
-              {savedResults.map((r) => (
-                <SortableCard key={r.skill.id} {...cardProps(r)} />
-              ))}
-            </div>
-          </SortableContext>
+        {saved.length || current.sections.length ? (
+          <div className="grid saved-grid">
+            {sortableCards(current.skills)}
+            {current.sections.map((sec) => (
+              <SavedSectionView
+                key={sec.id}
+                section={sec}
+                role={current.role}
+                receiving={dragging !== null}
+                editing={editingSection === sec.id}
+                onEdit={() => setEditingSection(sec.id)}
+                onRename={(name) => {
+                  setEditingSection(null)
+                  if (name && name !== sec.name) setCurrent(updateSection(current, sec.id, { name }))
+                }}
+                onToggle={() => setCurrent(updateSection(current, sec.id, { collapsed: !sec.collapsed }))}
+                onDelete={() => setCurrent(deleteSection(current, sec.id))}
+              >
+                {sortableCards(sec.skills)}
+              </SavedSectionView>
+            ))}
+          </div>
         ) : (
           <p className="saved-empty">
             Star a skill, or drag it here by its grip,
@@ -210,7 +270,15 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
             saved here will not be hidden by filtering.
           </p>
         )}
-        <GroupShare state={groups} onChange={onGroupsChange} />
+        <GroupShare
+          state={groups}
+          onChange={onGroupsChange}
+          leading={
+            <button type="button" className="text-button" onClick={addSection}>
+              + New section
+            </button>
+          }
+        />
       </SavedZone>
 
       <div className="skill-search-box">

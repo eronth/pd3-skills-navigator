@@ -1,25 +1,34 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { roleOf } from '../../data/roles'
 import { SKILL_BY_ID, SKILLS } from '../../data/skills'
-import { activeGroup, importGroup, type SavedGroups } from '../../lib/savedSkills'
-import { formatGroup, parseGroup } from '../../lib/shareGroup'
+import { activeGroup, groupSkills, importGroup, type SavedGroups } from '../../lib/savedSkills'
+import { formatGroup, parseGroup, parsedCount } from '../../lib/shareGroup'
 
 interface Props {
   state: SavedGroups
   onChange: (s: SavedGroups) => void
+  /** Another action for the start of the row, e.g. "New section". */
+  leading?: ReactNode
 }
 
 /**
  * Copy the active group as readable text, or paste one in as a new group.
  * Kept out of the URL on purpose: the text works in any chat and survives edits.
  */
-export function GroupShare({ state, onChange }: Props) {
+export function GroupShare({ state, onChange, leading }: Props) {
   const group = activeGroup(state)
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
   const [pasting, setPasting] = useState(false)
   const [draft, setDraft] = useState('')
 
-  const text = formatGroup(group.name, group.skills.map((id) => SKILL_BY_ID.get(id)!), group.role)
+  const skillsOf = (ids: string[]) => ids.map((id) => SKILL_BY_ID.get(id)!)
+  const text = formatGroup(
+    group.name,
+    skillsOf(group.skills),
+    group.role,
+    group.sections.map((sec) => ({ name: sec.name, skills: skillsOf(sec.skills) })),
+  )
+  const savedCount = groupSkills(group).length
   const parsed = parseGroup(draft, SKILLS)
 
   const copy = async () => {
@@ -39,17 +48,18 @@ export function GroupShare({ state, onChange }: Props) {
   }
 
   const add = () => {
-    onChange(importGroup(state, parsed.name, parsed.skills, parsed.role))
+    onChange(importGroup(state, parsed.name, parsed.skills, parsed.role, parsed.sections))
     closePaste()
   }
 
-  const n = parsed.skills.length
+  const n = parsedCount(parsed)
   const unknown = parsed.unknown.length
 
   return (
     <div className="group-share">
       <div className="group-share-actions">
-        <button type="button" className="text-button" onClick={copy} disabled={!group.skills.length}>
+        {leading && <div className="group-share-leading">{leading}</div>}
+        <button type="button" className="text-button" onClick={copy} disabled={!savedCount}>
           {status === 'copied' ? 'Copied' : `Copy "${group.name}" to share`}
         </button>
         <button
@@ -65,7 +75,7 @@ export function GroupShare({ state, onChange }: Props) {
       {status === 'manual' && (
         <div className="group-share-box">
           <p className="hint">Copying was blocked. Select this text and copy it yourself:</p>
-          <textarea readOnly value={text} rows={Math.min(group.skills.length + 2, 10)} autoFocus onFocus={(e) => e.currentTarget.select()} />
+          <textarea readOnly value={text} rows={Math.min(savedCount + group.sections.length * 2 + 2, 10)} autoFocus onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className="text-button" onClick={() => setStatus('idle')}>
             Done
           </button>

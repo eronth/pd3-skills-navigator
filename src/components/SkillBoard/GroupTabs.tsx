@@ -1,6 +1,6 @@
 import { SortableContext, useSortable } from '@dnd-kit/sortable'
 import { useState, type KeyboardEvent, type PointerEventHandler } from 'react'
-import { addGroup, deleteGroup, groupPoints, updateGroup, type SavedGroup, type SavedGroups } from '../../lib/savedSkills'
+import { addGroup, deleteGroup, groupPoints, groupSkills, updateGroup, type SavedGroup, type SavedGroups } from '../../lib/savedSkills'
 import { groupZoneId } from './zones'
 
 interface Props {
@@ -23,7 +23,7 @@ export function GroupTabs({ state, onChange, receiving }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null)
 
   const remove = (g: SavedGroup) => {
-    const n = g.skills.length
+    const n = groupSkills(g).length
     if (n && !confirm(`Delete "${g.name}" and its ${n} saved ${n === 1 ? 'skill' : 'skills'}?`)) return
     onChange(deleteGroup(state, g.id))
   }
@@ -109,7 +109,7 @@ function GroupTab({ group, active, editing, receiving, canDelete, onSelect, onEd
           aria-pressed={active}
           onClick={onSelect}
           onDoubleClick={onEdit}
-          title={`${group.skills.length} ${group.skills.length === 1 ? 'skill' : 'skills'} · ` + (active ? 'click to rename, drag to reorder' : 'click to make active, drag to reorder')}
+          title={`${groupSkills(group).length} ${groupSkills(group).length === 1 ? 'skill' : 'skills'} · ` + (active ? 'click to rename, drag to reorder' : 'click to make active, drag to reorder')}
         >
           <span className="group-name">{group.name}</span>
           <span className="group-count">{groupPoints(group)} pts</span>
@@ -137,7 +137,8 @@ export function GroupPill({ group, active }: { group: SavedGroup; active: boolea
 }
 
 /** Sized to its text; Enter or leaving saves, Escape cancels. */
-function RenameInput({ initial, onDone }: { initial: string; onDone: (name: string) => void }) {
+export function RenameInput(props: { initial: string; onDone: (name: string) => void; className?: string; label?: string }) {
+  const { initial, onDone, className = 'group-rename', label = 'Group name' } = props
   const [draft, setDraft] = useState(initial)
   const [done, setDone] = useState(false)
   const finish = (name: string) => {
@@ -151,11 +152,11 @@ function RenameInput({ initial, onDone }: { initial: string; onDone: (name: stri
   }
   return (
     <input
-      className="group-rename"
+      className={className}
       value={draft}
       size={Math.max(draft.length, 3)}
       maxLength={40}
-      aria-label="Group name"
+      aria-label={label}
       autoFocus
       onFocus={(e) => e.currentTarget.select()}
       onChange={(e) => setDraft(e.target.value)}

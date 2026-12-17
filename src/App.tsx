@@ -5,7 +5,7 @@ import { TagBreakdown } from './components/TagBreakdown/TagBreakdown'
 import { SKILL_BY_ID, SKILLS } from './data/skills'
 import { filterSkills, pickedTags, type Filters } from './lib/filter'
 import { DEFAULT_ROLE } from './data/roles'
-import { activeGroup, updateGroup, useSavedGroups } from './lib/savedSkills'
+import { activeGroup, groupSkills, updateGroup, useSavedGroups } from './lib/savedSkills'
 import { useFilters } from './lib/useFilters'
 import './App.css'
 
@@ -50,7 +50,7 @@ export default function App() {
   const [storedFilters, setStoredFilters] = useFilters();
   const [groups, setGroups] = useSavedGroups(new Set(SKILL_BY_ID.keys()));
   const group = activeGroup(groups);
-  const saved = group.skills;
+  const saved = groupSkills(group);
 
   // The role belongs to the active group: switching groups switches it, and picking one edits the group.
   const filters = useMemo(() => ({ ...storedFilters, role: activeGroup(groups).role }), [storedFilters, groups]);

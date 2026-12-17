@@ -10,12 +10,12 @@ const skills = ids.map((id) => SKILL_BY_ID.get(id)!)
 describe('sharing groups as text', () => {
   it('round-trips name and order', () => {
     const text = formatGroup('Loud DPS', [...skills].reverse())
-    expect(parseGroup(text, SKILLS)).toEqual({ name: 'Loud DPS', skills: [...ids].reverse(), unknown: [] })
+    expect(parseGroup(text, SKILLS)).toEqual({ name: 'Loud DPS', skills: [...ids].reverse(), sections: [], unknown: [] })
   })
 
   it('accepts a loose hand-typed list and reports what it could not match', () => {
     const text = `1. ${skills[0].name.toUpperCase()}\n\n• ${skills[1].name}  (9 pts)\nNot a skill\n- ${skills[0].name}`
-    expect(parseGroup(text, SKILLS)).toEqual({ name: undefined, skills: ids.slice(0, 2), unknown: ['Not a skill'] })
+    expect(parseGroup(text, SKILLS)).toEqual({ name: undefined, skills: ids.slice(0, 2), sections: [], unknown: ['Not a skill'] })
   })
 
   it('matches aliases when pasting', () => {
@@ -42,12 +42,34 @@ describe('sharing groups as text', () => {
     expect(text).toContain('Role: Grifter')
     expect(text).toContain(`- ${free.name} (free with Grifter)`)
     expect(text).toContain(`Total: ${paid.cost} pt`)
-    expect(parseGroup(text, SKILLS)).toEqual({ name: 'Sneaky', role: 'grifter', skills: [free.id, paid.id], unknown: [] })
+    expect(parseGroup(text, SKILLS)).toEqual({ name: 'Sneaky', role: 'grifter', skills: [free.id, paid.id], sections: [], unknown: [] })
   })
 
   it('leaves the role line out for Novice, and flags a role it does not know', () => {
     expect(formatGroup('Plain', skills)).not.toContain('Role:')
-    expect(parseGroup('Role: Wizard', SKILLS)).toEqual({ skills: [], unknown: ['Role: Wizard'] })
+    expect(parseGroup('Role: Wizard', SKILLS)).toEqual({ skills: [], sections: [], unknown: ['Role: Wizard'] })
+  })
+
+  it('round-trips sections, and counts their skills in the total', () => {
+    const text = formatGroup('Split', [skills[0]], 'novice', [{ name: 'Maybe include', skills: [skills[1], skills[2]] }])
+    expect(text).toContain('\nMaybe include:\n')
+    expect(text).toContain(`Total: ${skills.reduce((n, s) => n + s.cost, 0)} pt`)
+    expect(parseGroup(text, SKILLS)).toEqual({
+      name: 'Split',
+      skills: [ids[0]],
+      sections: [{ name: 'Maybe include', skills: [ids[1], ids[2]] }],
+      unknown: [],
+    })
+  })
+
+  it('keeps a skill in the first place it is listed', () => {
+    const text = `- ${skills[0].name}\nLater:\n- ${skills[0].name}\n- ${skills[1].name}`
+    expect(parseGroup(text, SKILLS)).toMatchObject({ skills: [ids[0]], sections: [{ name: 'Later', skills: [ids[1]] }] })
+  })
+
+  it('imports sections into the new group', () => {
+    const s = importGroup(loadGroups(() => null, new Set()), 'X', [ids[0]], 'novice', [{ name: 'Later', skills: [ids[1]] }])
+    expect(s.groups[1].sections).toMatchObject([{ name: 'Later', skills: [ids[1]], collapsed: false }])
   })
 
   it('imports with the pasted role', () => {
