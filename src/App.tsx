@@ -63,10 +63,13 @@ export default function App() {
   return (
     <div className="app">
       <header className="site-header">
-        <h1>PAYDAY 3 Skill Navigator</h1>
+        <h1>
+          <img className="site-logo" src="/favicon.svg" alt="" />
+          PAYDAY 3 Skill Navigator
+        </h1>
         <p>
           Filter all {SKILLS.length} skills by weapon, gadget and hidden effects, see what your role makes free, and
-          save the ones you want.
+          save the ones you want to track into different save groups.
         </p>
       </header>
       <div className="layout">
