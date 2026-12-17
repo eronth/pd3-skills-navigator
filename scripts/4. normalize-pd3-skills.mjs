@@ -1,9 +1,10 @@
-// Turns a raw scrape (from scripts/scrape-pd3-skills.js) into src/data/skills.json.
-// Usage: npm run data [-- path/to/pd3-skills.json]
+// Turns a raw scrape (from scripts/2. scrape-pd3-skills.js) into src/data/skills.json.
+// Usage: npm run data:skills [-- path/to/pd3-skills.json]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { applyCorrections } from './apply-corrections.mjs'
 
-const src = resolve(process.argv[2] ?? 'artifacts/pd3-skills.json')
+const src = resolve(process.argv[2] ?? 'scripts/scrape-results/pd3-skills.json')
 const out = resolve('src/data/skills.json')
 const raw = JSON.parse(readFileSync(src, 'utf8'))
 
@@ -53,8 +54,9 @@ const skills = raw.map((s) => {
     unlock: unlock(s.unlock),
   }
 })
+const corrected = applyCorrections('skills', skills, problems)
 skills.sort((a, b) => a.name.localeCompare(b.name))
 
 writeFileSync(out, JSON.stringify(skills, null, 1) + '\n')
-console.log(`Wrote ${skills.length} skills to ${out}`)
+console.log(`Wrote ${skills.length} skills to ${out} (${corrected} fields from corrections.json)`)
 if (problems.length) console.warn('Check these:\n  ' + problems.join('\n  '))
