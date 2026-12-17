@@ -12,20 +12,21 @@ import {
   type Announcements,
   type CollisionDetection,
   type DragEndEvent,
+  type DragMoveEvent,
   type UniqueIdentifier,
 } from '@dnd-kit/core'
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { useState, type ReactNode, type Ref } from 'react'
-import { effectiveCost, isFree, roleOf } from '../../data/roles'
+import { useRef, useState, type ReactNode, type Ref } from 'react'
+import { isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
 import { highlightedTags, matchesQuery, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
-import { activeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup, type SavedGroups } from '../../lib/savedSkills'
+import { activeGroup, moveSkill, placeGroup, saveSkill, unsaveSkill, updateGroup, type SavedGroups } from '../../lib/savedSkills'
 import { Collapsible } from '../Collapsible/Collapsible'
 import { RoleSummary } from '../RoleSummary/RoleSummary'
 import { SkillCard } from '../SkillCard/SkillCard'
 import { GroupShare } from './GroupShare'
-import { GroupTabs } from './GroupTabs'
+import { GroupPill, GroupTabs } from './GroupTabs'
 import { groupIdOf } from './zones'
 import './SkillBoard.css'
 
@@ -42,8 +43,13 @@ const RESULTS_ZONE = 'zone:results'
 const isZone = (id: UniqueIdentifier) => id === SAVED_ZONE || id === RESULTS_ZONE
 const isGroupTab = (id: UniqueIdentifier) => groupIdOf(String(id)) !== null
 
-/** Prefer the card under the pointer, then a group tab, then the zone; keyboard drags have no pointer, so fall back to nearest. */
+/**
+ * Dragging a group tab: no drop targets, onDragMove places it (see there).
+ * Dragging a card: prefer the card under the pointer, then a group tab, then the zone;
+ * keyboard drags have no pointer, so fall back to nearest.
+ */
 const collisions: CollisionDetection = (args) => {
+  if (isGroupTab(args.active.id)) return []
   const hits = pointerWithin(args)
   const cards = hits.filter((h) => !isZone(h.id) && !isGroupTab(h.id))
   if (cards.length) return cards
@@ -52,14 +58,15 @@ const collisions: CollisionDetection = (args) => {
   return hits.length ? hits : closestCenter(args)
 }
 
-const nameOf = (id: UniqueIdentifier) => SKILL_BY_ID.get(String(id))?.name ?? 'skill'
-
 function announcementsFor(groups: SavedGroups): Announcements {
+  const groupName = (id: UniqueIdentifier) => {
+    const gid = groupIdOf(String(id))
+    return gid ? `the group ${groups.groups.find((g) => g.id === gid)?.name ?? ''}` : null
+  }
+  const nameOf = (id: UniqueIdentifier) => groupName(id) ?? SKILL_BY_ID.get(String(id))?.name ?? 'skill'
   const overName = (id: UniqueIdentifier) => {
     if (id === SAVED_ZONE) return 'saved skills'
     if (id === RESULTS_ZONE) return 'the skill list'
-    const gid = groupIdOf(String(id))
-    if (gid) return `the group ${groups.groups.find((g) => g.id === gid)?.name ?? ''}`
     return nameOf(id)
   }
   return {
@@ -115,6 +122,9 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
     if (!over) return
     const id = String(active.id)
     const target = String(over.id)
+
+    // A group tab: already moved into place by onDragOver
+    if (groupIdOf(id)) return
     const fromSaved = savedSet.has(id)
 
     if (target === RESULTS_ZONE) {
@@ -135,7 +145,32 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
     }
   }
 
+  // Group tabs reorder live while dragged; this is the order to go back to on Escape
+  const groupsBeforeDrag = useRef<SavedGroups | null>(null)
+  /**
+   * A dragged group tab goes before the tab under the pointer if the pointer is on its
+   * left half, after it if on its right half, checked on every move with live positions.
+   * Stable: once placed, the hovered tab shifts away from the pointer, keeping the same half.
+   * (Tabs differ in width and wrap, so dnd-kit's slot-based sorting misplaces them.)
+   */
+  function onDragMove({ active, activatorEvent, delta }: DragMoveEvent) {
+    const dragged = groupIdOf(String(active.id))
+    if (!dragged || !(activatorEvent instanceof PointerEvent)) return
+    const x = activatorEvent.clientX + delta.x
+    const y = activatorEvent.clientY + delta.y
+    for (const el of document.querySelectorAll<HTMLElement>('.group-tabs [data-group-id]')) {
+      const id = el.dataset.groupId!
+      const r = el.getBoundingClientRect()
+      if (id === dragged || x < r.left || x > r.right || y < r.top || y > r.bottom) continue
+      const next = placeGroup(groups, dragged, id, x > r.left + r.width / 2)
+      if (next !== groups) onGroupsChange(next)
+      return
+    }
+  }
+
   const active = activeId ? SKILL_BY_ID.get(activeId) : undefined
+  const activeGroupId = activeId ? groupIdOf(activeId) : null
+  const draggedGroup = activeGroupId ? groups.groups.find((g) => g.id === activeGroupId) : undefined
   const dragging = active ? (savedSet.has(active.id) ? 'saved' : 'list') : null
 
   return (
@@ -143,17 +178,21 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
       sensors={sensors}
       collisionDetection={collisions}
       accessibility={{ announcements: announcementsFor(groups) }}
-      onDragStart={({ active }) => setActiveId(String(active.id))}
+      onDragStart={({ active }) => {
+        setActiveId(String(active.id))
+        groupsBeforeDrag.current = groups
+      }}
+      onDragMove={onDragMove}
       onDragEnd={onDragEnd}
-      onDragCancel={() => setActiveId(null)}
+      onDragCancel={() => {
+        setActiveId(null)
+        if (groupIdOf(activeId ?? '') && groupsBeforeDrag.current) onGroupsChange(groupsBeforeDrag.current)
+      }}
     >
       <RoleSummary roleId={filters.role} />
 
       <SavedZone
         tabs={<GroupTabs state={groups} onChange={onGroupsChange} receiving={dragging !== null} />}
-        count={saved.length}
-        // What the saved skills cost you: free-with-role skills count as 0
-        points={savedResults.reduce((sum, r) => sum + effectiveCost(r.skill, filters.role), 0)}
         receiving={dragging === 'list'}
       >
         {saved.length ? (
@@ -196,7 +235,10 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
         )}
       </ResultsZone>
 
-      <DragOverlay>{active && <SkillCard {...cardProps(matchSkill(active, filters))} overlay />}</DragOverlay>
+      <DragOverlay>
+        {active && <SkillCard {...cardProps(matchSkill(active, filters))} overlay />}
+        {draggedGroup && <GroupPill group={draggedGroup} active={draggedGroup.id === groups.activeId} />}
+      </DragOverlay>
     </DndContext>
   )
 }
@@ -205,12 +247,12 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
  * Collapsible saved section; the whole thing (header included) accepts drops.
  * The group tabs sit in the header beside the title, or drop below it once they'd wrap.
  */
-function SavedZone(props: { tabs: ReactNode; count: number; points: number; receiving: boolean; children: ReactNode }) {
-  const { tabs, count, points, receiving, children } = props
+function SavedZone(props: { tabs: ReactNode; receiving: boolean; children: ReactNode }) {
+  const { tabs, receiving, children } = props
   const { setNodeRef, isOver } = useDroppable({ id: SAVED_ZONE })
   return (
     <div ref={setNodeRef} className={'saved-zone' + (receiving ? ' receiving' : '') + (receiving && isOver ? ' over' : '')}>
-      <Collapsible id="panel:saved" title="Saved skills" variant="panel" summary={count > 0 && `${points} pts`} action={tabs}>
+      <Collapsible id="panel:saved" title="Saved skills" variant="panel" action={tabs}>
         {children}
       </Collapsible>
     </div>

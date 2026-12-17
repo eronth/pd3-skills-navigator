@@ -1,7 +1,7 @@
-import { useDroppable } from '@dnd-kit/core'
-import { useState, type KeyboardEvent } from 'react'
+import { SortableContext, useSortable } from '@dnd-kit/sortable'
+import { useState, type KeyboardEvent, type PointerEventHandler } from 'react'
+import { addGroup, deleteGroup, groupPoints, updateGroup, type SavedGroup, type SavedGroups } from '../../lib/savedSkills'
 import { groupZoneId } from './zones'
-import { addGroup, deleteGroup, updateGroup, type SavedGroup, type SavedGroups } from '../../lib/savedSkills'
 
 interface Props {
   state: SavedGroups
@@ -13,7 +13,11 @@ interface Props {
 /**
  * One pill per saved group. Click a group to make it active (new saves go there);
  * click the active one, or double-click any, to rename it in place. Dropping a card on
- * a tab saves it to that group.
+ * a tab saves it to that group; dragging a tab reorders the groups.
+ *
+ * Reordering moves the groups for real while dragging (see SkillBoard's onDragMove),
+ * so the tabs reflow with their real widths; the dragged one shows as a faded slot
+ * and a GroupPill follows the pointer. No sortable transforms: they assume equal sizes.
  */
 export function GroupTabs({ state, onChange, receiving }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -32,6 +36,8 @@ export function GroupTabs({ state, onChange, receiving }: Props) {
 
   return (
     <div className="group-tabs" role="toolbar" aria-label="Saved groups">
+      {/* No-op strategy: nothing slides, the list itself reorders */}
+      <SortableContext items={state.groups.map((g) => groupZoneId(g.id))} strategy={() => null}>
       {state.groups.map((g) => (
         <GroupTab
           key={g.id}
@@ -52,6 +58,7 @@ export function GroupTabs({ state, onChange, receiving }: Props) {
           onDelete={() => remove(g)}
         />
       ))}
+      </SortableContext>
       <button type="button" className="group-add" onClick={add} aria-label="New group" title="New group">
         +
       </button>
@@ -73,12 +80,26 @@ interface TabProps {
 }
 
 function GroupTab({ group, active, editing, receiving, canDelete, onSelect, onEdit, onRename, onDelete }: TabProps) {
-  const { setNodeRef, isOver } = useDroppable({ id: groupZoneId(group.id) })
+  // Sortable among the tabs, and a drop target for skill cards (same id)
+  const { setNodeRef, listeners, isDragging, isOver } = useSortable({
+    id: groupZoneId(group.id),
+    disabled: editing,
+  })
   const className =
-    'group-tab' + (active ? ' active' : '') + (receiving ? ' receiving' : '') + (receiving && isOver ? ' over' : '')
+    'group-tab' +
+    (active ? ' active' : '') +
+    (receiving ? ' receiving' : '') +
+    (receiving && isOver ? ' over' : '') +
+    (isDragging ? ' dragging' : '')
 
   return (
-    <div ref={setNodeRef} className={className}>
+    <div
+      ref={setNodeRef}
+      className={className}
+      data-group-id={group.id}
+      // Pointer only: Enter and Space keep clicking the tab instead of starting a keyboard drag
+      onPointerDown={listeners?.onPointerDown as PointerEventHandler | undefined}
+    >
       {editing ? (
         <RenameInput initial={group.name} onDone={onRename} />
       ) : (
@@ -88,10 +109,10 @@ function GroupTab({ group, active, editing, receiving, canDelete, onSelect, onEd
           aria-pressed={active}
           onClick={onSelect}
           onDoubleClick={onEdit}
-          title={active ? 'Click to rename' : 'Make active: new saves go here'}
+          title={`${group.skills.length} ${group.skills.length === 1 ? 'skill' : 'skills'} · ` + (active ? 'click to rename, drag to reorder' : 'click to make active, drag to reorder')}
         >
           <span className="group-name">{group.name}</span>
-          <span className="group-count">{group.skills.length}</span>
+          <span className="group-count">{groupPoints(group)} pts</span>
         </button>
       )}
       {active && canDelete && !editing && (
@@ -99,6 +120,18 @@ function GroupTab({ group, active, editing, receiving, canDelete, onSelect, onEd
           ×
         </button>
       )}
+    </div>
+  )
+}
+
+/** A static copy of a tab: what follows the pointer while one is dragged. */
+export function GroupPill({ group, active }: { group: SavedGroup; active: boolean }) {
+  return (
+    <div className={'group-tab lifted' + (active ? ' active' : '')}>
+      <span className="group-select">
+        <span className="group-name">{group.name}</span>
+        <span className="group-count">{groupPoints(group)} pts</span>
+      </span>
     </div>
   )
 }

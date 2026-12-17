@@ -92,6 +92,17 @@
     cursor: text;
   }
 
+  /* Its slot while dragged: the list reorders around it, a copy follows the pointer */
+  &.dragging {
+    opacity: 0.35;
+  }
+
+  /* The copy under the pointer */
+  &.lifted {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+    cursor: grabbing;
+  }
+
   .group-count {
     font-size: 12px;
     font-weight: 500;

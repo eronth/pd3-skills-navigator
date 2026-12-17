@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeGroup, addGroup, deleteGroup, loadGroups, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
+import { activeGroup, addGroup, deleteGroup, loadGroups, moveGroup, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
 
 describe('saved skills', () => {
   it('saves at the end by default', () => {
@@ -64,6 +64,14 @@ describe('saved groups', () => {
     s = deleteGroup(deleteGroup(s, s.groups[1].id), first.id)
     expect(s.groups).toHaveLength(1)
     expect(s.activeId).toBe(s.groups[0].id)
+  })
+
+  it('reorders groups and keeps the active one', () => {
+    const s = addGroup(addGroup(loadGroups(() => null, known)))
+    const [a, b, c] = s.groups.map((g) => g.id)
+    const moved = moveGroup(s, c, a)
+    expect(moved.groups.map((g) => g.id)).toEqual([c, a, b])
+    expect(moved.activeId).toBe(s.activeId)
   })
 
   it('updates one group only', () => {

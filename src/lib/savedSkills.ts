@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { DEFAULT_ROLE, ROLE_BY_ID } from '../data/roles'
+import { DEFAULT_ROLE, effectiveCost, ROLE_BY_ID } from '../data/roles'
+import { SKILL_BY_ID } from '../data/skills'
 
 /**
  * Saved ("starred") skills: named groups of ordered skill ids, kept in this browser only.
@@ -60,6 +61,10 @@ export function makeGroup(groups: SavedGroup[], skills: string[] = [], role = DE
   return { id: newId(), name: nextName(groups), skills, role }
 }
 
+/** What a group costs you: skills its role makes free count as 0. */
+export const groupPoints = (g: SavedGroup) =>
+  g.skills.reduce((sum, id) => sum + (SKILL_BY_ID.has(id) ? effectiveCost(SKILL_BY_ID.get(id)!, g.role) : 0), 0)
+
 export const activeGroup = (s: SavedGroups) => s.groups.find((g) => g.id === s.activeId) ?? s.groups[0]
 
 export function updateGroup(s: SavedGroups, id: string, patch: Partial<Omit<SavedGroup, 'id'>>): SavedGroups {
@@ -82,6 +87,23 @@ export function importGroup(s: SavedGroups, name: string | undefined, skills: st
     while (taken.has(g.name)) g.name = `${name} (${n++})`
   }
   return { groups: [...s.groups, g], activeId: g.id }
+}
+
+/** Moves a group to where `overId` is, shifting the others (sortable-list behavior). */
+export function moveGroup(s: SavedGroups, id: string, overId: string): SavedGroups {
+  const ids = moveSkill(s.groups.map((g) => g.id), id, overId)
+  return { ...s, groups: ids.map((x) => s.groups.find((g) => g.id === x)!) }
+}
+
+/** Puts a group just before or after `targetId`. Unchanged (same object) if it's already there. */
+export function placeGroup(s: SavedGroups, id: string, targetId: string, after: boolean): SavedGroups {
+  const moving = s.groups.find((g) => g.id === id)
+  if (!moving || id === targetId) return s
+  const rest = s.groups.filter((g) => g.id !== id)
+  const i = rest.findIndex((g) => g.id === targetId)
+  if (i < 0) return s
+  const groups = [...rest.slice(0, i + (after ? 1 : 0)), moving, ...rest.slice(i + (after ? 1 : 0))]
+  return groups.every((g, j) => g === s.groups[j]) ? s : { ...s, groups }
 }
 
 /** Removes a group; if it was active, its neighbor becomes active. There is always at least one group. */
