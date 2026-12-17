@@ -80,6 +80,18 @@ describe('clearFilters', () => {
   })
 })
 
+describe('aliases', () => {
+  it('finds a skill by a name it is often mistaken for', () => {
+    expect(names({ query: 'pump up the jam' })).toEqual(['Pump The Jam'])
+  })
+
+  it('every alias points at a real skill', async () => {
+    const { ALIASES } = await import('../data/skills')
+    const ids = new Set(SKILLS.map((s) => s.id))
+    for (const id of Object.keys(ALIASES)) expect(ids, id).toContain(id)
+  })
+})
+
 describe('derived tags', () => {
   // Pinned so a rescrape that changes wording is noticed rather than silently dropping skills.
   const expected: Record<string, string[]> = {

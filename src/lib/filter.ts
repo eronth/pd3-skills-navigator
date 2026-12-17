@@ -129,7 +129,7 @@ export function filterSkills(skills: Skill[], f: Filters): Result[] {
       if (!allows(f.costs, skill.cost)) return false
       if (!allows(f.unlockTypes, skill.unlock.type)) return false
       if (words.length) {
-        const hay = [skill.name, skill.text, skill.unlock.text, ...skill.allTags].join(' ').toLowerCase()
+        const hay = [skill.name, ...skill.aliases, skill.text, skill.unlock.text, ...skill.allTags].join(' ').toLowerCase()
         if (!words.every((w) => hay.includes(w))) return false
       }
       return true

@@ -57,7 +57,7 @@ const entryText = (line: string) =>
     .replace(/\s*\(\s*(?:\d+\s*pts?|free with [^)]*)\s*\)\s*$/i, '')
 
 export function parseGroup(text: string, all: Skill[]): ParsedGroup {
-  const byName = new Map(all.map((s) => [normalize(s.name), s.id]))
+  const byName = new Map(all.flatMap((s) => [s.name, ...s.aliases].map((n) => [normalize(n), s.id] as const)))
   const out: ParsedGroup = { skills: [], unknown: [] }
 
   for (const raw of text.split(/\r?\n/)) {

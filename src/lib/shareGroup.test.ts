@@ -18,6 +18,10 @@ describe('sharing groups as text', () => {
     expect(parseGroup(text, SKILLS)).toEqual({ name: undefined, skills: ids.slice(0, 2), unknown: ['Not a skill'] })
   })
 
+  it('matches aliases when pasting', () => {
+    expect(parseGroup('- Pump Up The Jam', SKILLS).skills).toEqual(['pd3_skill_perk_pump_the_jam'])
+  })
+
   it('keeps names with punctuation intact', () => {
     const bags = SKILLS.find((s) => s.name === 'Stockpile: Bags+')!
     expect(parseGroup(`- Stockpile: Bags+ (1 pt)`, SKILLS).skills).toEqual([bags.id])

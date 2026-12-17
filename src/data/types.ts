@@ -20,6 +20,8 @@ export interface Skill extends RawSkill {
   allTags: string[]
   /** Categories it works as despite the game listing it elsewhere (see SHOULD_BE in skills.ts). */
   shouldBeCategories: string[]
+  /** Other names it's searched by (see ALIASES in skills.ts). Never shown. */
+  aliases: string[]
 }
 
 export interface TagGroup {

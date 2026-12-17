@@ -40,6 +40,14 @@ export const SHOULD_BE: Record<string, { category: string; why: string }> = {
   },
 };
 
+/**
+ * Names people search for that aren't the real name. Keyed by skill id; never shown,
+ * but searching or pasting a shared group with one finds the skill.
+ */
+export const ALIASES: Record<string, string[]> = {
+  pd3_skill_perk_pump_the_jam: ['Pump Up The Jam'], // the song title it riffs on
+};
+
 /** Longer wording for a tag on skill cards; filter pills and URLs keep the plain name. */
 export const CARD_TAG_LABELS: Record<string, string> = {
   'Grants Runtime': 'Grants Runtime (max 4)', // the game caps Runtime at 4 without saying so
@@ -62,7 +70,7 @@ export function enrich(s: RawSkill): Skill {
     ...DERIVED_TAGS.filter(([, test]) => matchesRule(test, s, text)).map(([n]) => n),
     ...shouldBeCategories.map(shouldBeTag),
   ];
-  return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags], shouldBeCategories }
+  return { ...s, text, derivedTags, allTags: [...s.tags, ...derivedTags], shouldBeCategories, aliases: ALIASES[s.id] ?? [] }
 };
 
 export const SKILLS: Skill[] = (raw as RawSkill[]).map(enrich)
