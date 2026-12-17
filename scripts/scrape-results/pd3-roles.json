@@ -1,0 +1,130 @@
+[
+  {
+    "id": "professional",
+    "name": "Professional",
+    "description": "All heisters need to move fast when that mask comes on. Good for new players who are finding their footing.",
+    "perk": {
+      "name": "Swift",
+      "description": "Increase masked sprint speed by 10%."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_locksmith",
+      "pd3_skill_perk_beast_of_burden"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "assault",
+    "name": "Assault",
+    "description": "For the brash heister who is the first one through the door. If you're a player who enjoys gunfights and throws subtlety to the wind, this is for you.",
+    "perk": {
+      "name": "Shock & Awe",
+      "description": "Killing an enemy within 8 meters has a 20% chance to stagger all non-Special enemies within 5 meters."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_overcooked",
+      "pd3_skill_perk_consumerism"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "enforcer",
+    "name": "Enforcer",
+    "description": "Often the last heister standing, and they feel at home in a hail of bullets. Perfect for any player who loves it loud and wants to be the team's bulwark.",
+    "perk": {
+      "name": "Tank",
+      "description": "Increase the regeneration speed of your armor plates by 15%."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_fortitude",
+      "pd3_skill_perk_extra_protection"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "grifter",
+    "name": "Grifter",
+    "description": "A heister who saunters in, grabs a hostage, and can use them as a tool, whether in full combat or for a quiet approach. For any player who wants to use hostages as strategic and tactical pieces on a chessboard.",
+    "perk": {
+      "name": "Stockholm Syndrome",
+      "description": "While carrying a human shield you suffer no movement speed penalty. While downed, shout at a tied or cowering hostage in range to have them attempt to revive you."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_hall_pass",
+      "pd3_skill_perk_blend_in",
+      "pd3_skill_perk_concealed_carry"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "hacker",
+    "name": "Hacker",
+    "description": "This heister is a true digital wizard and a quiet operator who cuts through electronic security with ease. A perfect fit for subtle players who enjoy hacking, slicing through digital security, and taking control of the cameras.",
+    "perk": {
+      "name": "Speed Hack",
+      "description": "Hacking, phone searches, and QR interactions are 50% faster. Radios from guards you kill are answered instantly. Gain 1 Runtime to spend on Black Hat operations."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_security_expert",
+      "pd3_skill_perk_playback"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "sharpshooter",
+    "name": "Sharpshooter",
+    "description": "In combat, this heister eliminates enemies with precision before the threat can even reach their crew. This is for any player who likes making SWAT helmets pop from afar with a rifle, keeping up that long-range pressure.",
+    "perk": {
+      "name": "Return Policy",
+      "description": "When you land a headshot with a Marksman Rifle, one bullet will return to your magazine. This skill has a 2 second cooldown."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_ricochet"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "technician",
+    "name": "Technician",
+    "description": "This heister breaches and secures the objectives, ensuring the team can take home the loot. Well-suited for players who want to handle turrets, drills, and thermal lances, and keep their eyes on the prize.",
+    "perk": {
+      "name": "Technical Precision",
+      "description": "Pocket Drill and Thermal Lance interactions are 50% faster; Turrets mark specials in their line of sight."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_sentry_operator",
+      "pd3_skill_perk_full_recall"
+    ],
+    "unlock": null
+  },
+  {
+    "id": "mad-dog",
+    "name": "Mad Dog",
+    "description": "This crazed heister runs in, dual-wielding and cutting down the enemies with the sheer volume of bullets. A dream come true for any balls-to-the-wall loud player who likes it up close and personal.",
+    "perk": {
+      "name": "Loose Cannon",
+      "description": "For every 30 bullets you fire from a single magazine, gain 20 adrenaline if you are at full health. While you have adrenaline, take 20% less damage."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_seeing_red",
+      "pd3_skill_perk_adrenaline_junkie",
+      "pd3_skill_perk_the_good_stuff"
+    ],
+    "unlock": "Crimebond: Unlocked via the High-Tech Crimebond."
+  },
+  {
+    "id": "operator",
+    "name": "Operator",
+    "description": "With the ability to hijack enemy drones and enforce their long-term loyalty, this heister controls the battlefield from afar. This is tailor-made for players who want to have their very own drone army.",
+    "perk": {
+      "name": "Drone Domination",
+      "description": "Drones you hack with Drone Hijack will fight by your side indefinitely. When they die their runtime will be refunded."
+    },
+    "freeSkills": [
+      "pd3_skill_perk_drone_hijack",
+      "pd3_skill_perk_extra_pockets",
+      "pd3_skill_perk_relay_node"
+    ],
+    "unlock": "Crimebond: Unlocked via the High-Tech Crimebond."
+  }
+]
