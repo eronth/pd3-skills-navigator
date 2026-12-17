@@ -221,15 +221,49 @@
 }
 
 /* Between Saved and the results it narrows */
+/* The search box, with our own clear button over its right end */
+.skill-search-box {
+  position: relative;
+  margin: 12px 0 18px;
+}
+
 .skill-search {
   width: 100%;
   min-height: var(--tap-target);
-  margin: 12px 0 18px;
-  padding: 8px 10px;
+  padding: 8px var(--tap-target) 8px 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-page);
   font-size: 16px;
+
+  /* Chrome and Safari draw their own ✕; ours replaces it so every browser looks the same */
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.skill-search-clear {
+  position: absolute;
+  top: 50%;
+  --margin: 2px;
+  margin: var(--margin);
+  right: calc(4px - var(--margin));
+  translate: 0 calc(-50% - var(--margin));
+  /* A little shorter than the box so the hover circle sits inside its border */
+  width: calc(var(--tap-target) - 8px);
+  height: calc(var(--tap-target) - 8px);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  &:hover {
+    color: inherit;
+  }
 }
 
 .results-zone {

@@ -51,9 +51,10 @@ export const DEFAULT_FILTERS: Filters = {
   sort: 'match',
 }
 
-/** Clears the Filters panel (tags, search, category...). Keeps your weapons and the match and sort settings. */
+/** Clears the Filters panel (tags, category...). Keeps the search, your weapons and the match and sort settings. */
 export const clearFilters = (f: Filters): Filters => ({
   ...DEFAULT_FILTERS,
+  query: f.query,
   role: f.role,
   weapons: f.weapons,
   mode: f.mode,
@@ -74,9 +75,9 @@ export const highlightedTags = (f: Filters): string[] => [
   ...f.categories.map(shouldBeTag),
 ]
 
-/** How many choices in the Filters panel are in effect; a search counts as one. */
+/** How many choices in the Filters panel are in effect. The search box lives elsewhere and isn't counted. */
 export const activeFilterCount = (f: Filters) =>
-  f.tags.length + f.categories.length + f.costs.length + f.unlockTypes.length + (f.query.trim() ? 1 : 0)
+  f.tags.length + f.categories.length + f.costs.length + f.unlockTypes.length
 
 export interface Result {
   skill: Skill

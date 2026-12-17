@@ -72,11 +72,11 @@ describe('filterSkills', () => {
 })
 
 describe('clearFilters', () => {
-  it('clears what is shown but keeps match and sort settings', () => {
+  it('clears the panel but keeps the search and match and sort settings', () => {
     const f: Filters = { ...DEFAULT_FILTERS, tags: ['SMG'], query: 'x', costs: [3], mode: 'all', includeUntagged: true, sort: 'cost' }
     const cleared = clearFilters(f)
     expect(activeFilterCount(cleared)).toBe(0)
-    expect(cleared).toMatchObject({ mode: 'all', includeUntagged: true, sort: 'cost' })
+    expect(cleared).toMatchObject({ query: 'x', mode: 'all', includeUntagged: true, sort: 'cost' })
   })
 })
 

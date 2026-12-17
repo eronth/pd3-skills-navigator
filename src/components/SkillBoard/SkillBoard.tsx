@@ -213,15 +213,32 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
         <GroupShare state={groups} onChange={onGroupsChange} />
       </SavedZone>
 
-      <input
-        ref={searchRef}
-        type="search"
-        className="skill-search"
-        value={filters.query}
-        onChange={(e) => onQueryChange(e.target.value)}
-        placeholder="Search names, descriptions, unlocks"
-        aria-label="Search skills"
-      />
+      <div className="skill-search-box">
+        <input
+          ref={searchRef}
+          type="search"
+          className="skill-search"
+          value={filters.query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder="Search names, descriptions, unlocks"
+          aria-label="Search skills"
+        />
+        {filters.query && (
+          <button
+            type="button"
+            className="skill-search-clear"
+            onClick={(e) => {
+              onQueryChange('')
+              // Back to the box, so you can type a new search straight away
+              e.currentTarget.parentElement?.querySelector('input')?.focus()
+            }}
+            aria-label="Clear search"
+            title="Clear search"
+          >
+            ×
+          </button>
+        )}
+      </div>
 
       <ResultsZone receiving={dragging === 'saved'}>
         {listResults.length ? (
