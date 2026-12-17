@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { roleOf } from '../../data/roles'
 import { SKILL_BY_ID, SKILLS } from '../../data/skills'
 import { activeGroup, importGroup, type SavedGroups } from '../../lib/savedSkills'
 import { formatGroup, parseGroup } from '../../lib/shareGroup'
@@ -18,7 +19,7 @@ export function GroupShare({ state, onChange }: Props) {
   const [pasting, setPasting] = useState(false)
   const [draft, setDraft] = useState('')
 
-  const text = formatGroup(group.name, group.skills.map((id) => SKILL_BY_ID.get(id)!))
+  const text = formatGroup(group.name, group.skills.map((id) => SKILL_BY_ID.get(id)!), group.role)
   const parsed = parseGroup(draft, SKILLS)
 
   const copy = async () => {
@@ -38,7 +39,7 @@ export function GroupShare({ state, onChange }: Props) {
   }
 
   const add = () => {
-    onChange(importGroup(state, parsed.name, parsed.skills))
+    onChange(importGroup(state, parsed.name, parsed.skills, parsed.role))
     closePaste()
   }
 
@@ -86,6 +87,7 @@ export function GroupShare({ state, onChange }: Props) {
               {draft.trim() &&
                 `${n} ${n === 1 ? 'skill' : 'skills'} found` +
                   (parsed.name ? ` for "${parsed.name}"` : '') +
+                  (parsed.role ? `, as ${roleOf(parsed.role).name}` : '') +
                   (unknown ? ` · not recognized: ${parsed.unknown.slice(0, 3).join(', ')}${unknown > 3 ? ` and ${unknown - 3} more` : ''}` : '')}
             </p>
             <button type="button" className="group-share-add" onClick={add} disabled={!n}>

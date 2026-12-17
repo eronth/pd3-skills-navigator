@@ -1,11 +1,12 @@
 import { CATEGORIES, COSTS, TAG_COUNTS, UNLOCK_TYPES, WEAPON_TRAITS, WEAPON_TYPES } from '../data/skills'
-import { DEFAULT_ROLE, ROLE_BY_ID } from '../data/roles'
+import { DEFAULT_ROLE } from '../data/roles'
 import { DEFAULT_FILTERS, isSlotSet, type Filters, type MatchMode, type SortKey, type WeaponSlot } from './filter'
 
 /**
  * Filters <-> query string, so a link reproduces a view.
  * Only non-default values are written; unknown values are dropped on read,
  * so old or hand-edited links degrade instead of breaking.
+ * The role is not in links: it belongs to a saved group (old ?role= links just ignore it).
  */
 
 const SORT_KEYS: SortKey[] = ['match', 'name', 'cost', 'costDesc', 'category']
@@ -25,7 +26,6 @@ export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams()
   const list = (key: string, xs: (string | number)[]) => xs.length && p.set(key, xs.join(LIST_SEP))
   list('tags', f.tags)
-  if (f.role !== DEFAULT_ROLE) p.set('role', f.role)
   f.weapons.forEach((w, i) => isSlotSet(w) && p.set(SLOT_KEYS[i], [w.type, w.trait].join(LIST_SEP)))
   if (f.mode !== DEFAULT_FILTERS.mode) p.set('mode', f.mode)
   if (f.includeUntagged) p.set('untagged', '1')
@@ -47,7 +47,7 @@ export function paramsToFilters(p: URLSearchParams): Filters | null {
   const sort = p.get('sort') as SortKey | null
   return {
     tags: list('tags').filter((t) => t in TAG_COUNTS),
-    role: ROLE_BY_ID.has(p.get('role') ?? '') ? p.get('role')! : DEFAULT_ROLE,
+    role: DEFAULT_ROLE,
     weapons: [readSlot(p.get(SLOT_KEYS[0])), readSlot(p.get(SLOT_KEYS[1]))],
     mode: mode === 'all' || mode === 'any' ? (mode as MatchMode) : DEFAULT_FILTERS.mode,
     includeUntagged: p.get('untagged') === '1',

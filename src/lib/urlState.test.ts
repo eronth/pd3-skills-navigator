@@ -11,7 +11,7 @@ describe('urlState', () => {
   it('round-trips every field', () => {
     const f: Filters = {
       tags: ['Assault Rifle', 'Grants Dodge'],
-      role: 'professional',
+      role: 'novice',
       weapons: [
         { type: 'SMG', trait: 'Close Quarters' },
         { type: '', trait: 'Versatile' },
@@ -25,6 +25,11 @@ describe('urlState', () => {
       sort: 'costDesc',
     }
     expect(paramsToFilters(filtersToParams(f))).toEqual(f)
+  })
+
+  it('leaves the role out: it belongs to a saved group', () => {
+    expect(filtersToParams({ ...DEFAULT_FILTERS, role: 'professional' }).toString()).toBe('')
+    expect(paramsToFilters(new URLSearchParams('role=professional&tags=SMG'))?.role).toBe('novice')
   })
 
   it('drops unknown values from hand-edited links', () => {

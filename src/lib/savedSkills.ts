@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { DEFAULT_ROLE, ROLE_BY_ID } from '../data/roles'
 
 /**
  * Saved ("starred") skills: named groups of ordered skill ids, kept in this browser only.
@@ -27,11 +28,13 @@ export function moveSkill(list: string[], id: string, overId: string): string[] 
   return next
 }
 
-/** A named list of saved skills; one group is active and receives new saves. */
+/** A named list of saved skills with its own role; one group is active and receives new saves. */
 export interface SavedGroup {
   id: string
   name: string
   skills: string[]
+  /** Role id: decides which of this group's skills are free. */
+  role: string
 }
 
 export interface SavedGroups {
@@ -40,6 +43,8 @@ export interface SavedGroups {
 }
 
 const GROUPS_KEY = 'pd3-skills-navigator:groups'
+/** Filters used to carry the role; read once so existing users keep theirs. */
+const FILTERS_KEY = 'pd3-skills-navigator:filters'
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
 
@@ -51,8 +56,8 @@ function nextName(groups: SavedGroup[]) {
   return `Group ${n}`
 }
 
-export function makeGroup(groups: SavedGroup[], skills: string[] = []): SavedGroup {
-  return { id: newId(), name: nextName(groups), skills }
+export function makeGroup(groups: SavedGroup[], skills: string[] = [], role = DEFAULT_ROLE): SavedGroup {
+  return { id: newId(), name: nextName(groups), skills, role }
 }
 
 export const activeGroup = (s: SavedGroups) => s.groups.find((g) => g.id === s.activeId) ?? s.groups[0]
@@ -68,8 +73,8 @@ export function addGroup(s: SavedGroups): SavedGroups {
 }
 
 /** Adds a group with the given skills (e.g. pasted in) and makes it active. A taken name gets " (2)", " (3)"... */
-export function importGroup(s: SavedGroups, name: string | undefined, skills: string[]): SavedGroups {
-  const g = makeGroup(s.groups, skills)
+export function importGroup(s: SavedGroups, name: string | undefined, skills: string[], role = DEFAULT_ROLE): SavedGroups {
+  const g = makeGroup(s.groups, skills, role)
   if (name) {
     const taken = new Set(s.groups.map((x) => x.name))
     let n = 2
@@ -92,6 +97,14 @@ export function deleteGroup(s: SavedGroups, id: string): SavedGroups {
 /** Reads stored groups, or turns a pre-groups saved list into the first group. Drops unknown skill ids. */
 export function loadGroups(read: (key: string) => string | null, knownIds: Set<string>): SavedGroups {
   const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((id): id is string => knownIds.has(id)) : [])
+  const validRole = (r: unknown) => (typeof r === 'string' && ROLE_BY_ID.has(r) ? r : undefined)
+  // Before roles moved onto groups they lived in the saved filters: groups without one get that
+  let oldRole = DEFAULT_ROLE
+  try {
+    oldRole = validRole(JSON.parse(read(FILTERS_KEY) ?? '{}')?.role) ?? DEFAULT_ROLE
+  } catch {
+    /* ignore */
+  }
   try {
     const raw = JSON.parse(read(GROUPS_KEY) ?? 'null')
     if (raw && Array.isArray(raw.groups) && raw.groups.length) {
@@ -99,6 +112,7 @@ export function loadGroups(read: (key: string) => string | null, knownIds: Set<s
         id: typeof g.id === 'string' ? g.id : newId(),
         name: typeof g.name === 'string' && g.name.trim() ? g.name : `Group ${i + 1}`,
         skills: clean(g.skills),
+        role: validRole(g.role) ?? oldRole,
       }))
       const activeId = groups.some((g) => g.id === raw.activeId) ? raw.activeId : groups[0].id
       return { groups, activeId }
@@ -112,7 +126,7 @@ export function loadGroups(read: (key: string) => string | null, knownIds: Set<s
   } catch {
     /* ignore */
   }
-  const g = makeGroup([], legacy)
+  const g = makeGroup([], legacy, oldRole)
   return { groups: [g], activeId: g.id }
 }
 

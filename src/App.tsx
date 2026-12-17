@@ -4,7 +4,8 @@ import { SkillBoard } from './components/SkillBoard/SkillBoard'
 import { TagBreakdown } from './components/TagBreakdown/TagBreakdown'
 import { SKILL_BY_ID, SKILLS } from './data/skills'
 import { filterSkills, pickedTags, type Filters } from './lib/filter'
-import { activeGroup, useSavedGroups } from './lib/savedSkills'
+import { DEFAULT_ROLE } from './data/roles'
+import { activeGroup, updateGroup, useSavedGroups } from './lib/savedSkills'
 import { useFilters } from './lib/useFilters'
 import './App.css'
 
@@ -46,11 +47,21 @@ function CopyLinkButton() {
 }
 
 export default function App() {
-  const [filters, setFilters] = useFilters();
+  const [storedFilters, setStoredFilters] = useFilters();
+  const [groups, setGroups] = useSavedGroups(new Set(SKILL_BY_ID.keys()));
+  const group = activeGroup(groups);
+  const saved = group.skills;
+
+  // The role belongs to the active group: switching groups switches it, and picking one edits the group.
+  const filters = useMemo(() => ({ ...storedFilters, role: activeGroup(groups).role }), [storedFilters, groups]);
+  const role = filters.role;
+  const setFilters = (f: Filters) => {
+    if (f.role !== role) setGroups(updateGroup(groups, group.id, { role: f.role }));
+    setStoredFilters({ ...f, role: DEFAULT_ROLE });
+  };
+
   const results = useMemo(() => filterSkills(SKILLS, filters), [filters]);
   const picked = pickedTags(filters);
-  const [groups, setGroups] = useSavedGroups(new Set(SKILL_BY_ID.keys()));
-  const saved = activeGroup(groups).skills;
   const savedMatches = results.filter((r) => saved.includes(r.skill.id)).length;
 
   // New filters mean a new list: start it from the top. (On phones the page
@@ -58,7 +69,7 @@ export default function App() {
   const resultsRef = useRef<HTMLElement>(null)
   useEffect(() => {
     resultsRef.current?.scrollTo({ top: 0 });
-  }, [filters]);
+  }, [storedFilters]);
 
   return (
     <div className="app">
@@ -73,7 +84,7 @@ export default function App() {
         </p>
       </header>
       <div className="layout">
-        <FilterPanel filters={filters} onChange={setFilters} />
+        <FilterPanel filters={filters} onChange={setFilters} groupName={group.name} />
         <main className="results" ref={resultsRef}>
           <div className="results-heading">
             <div>

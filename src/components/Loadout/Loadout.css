@@ -12,6 +12,11 @@
     font-weight: 700;
   }
 
+  /* Which saved group the role belongs to */
+  .loadout-group {
+    font-weight: 500;
+  }
+
   fieldset {
     /* Slot name, then the two dropdowns side by side */
     display: grid;

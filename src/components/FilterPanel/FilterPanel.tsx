@@ -10,6 +10,8 @@ import './FilterPanel.css'
 interface Props {
   filters: Filters
   onChange: (f: Filters) => void
+  /** The active saved group, which owns the role. */
+  groupName: string
 }
 
 const SORT_LABELS: Record<SortKey, string> = {
@@ -29,7 +31,7 @@ function Group({ title, picked, children }: { title: string; picked: number; chi
   )
 }
 
-export function FilterPanel({ filters: f, onChange }: Props) {
+export function FilterPanel({ filters: f, onChange, groupName }: Props) {
   const set = (patch: Partial<Filters>) => onChange({ ...f, ...patch })
   // Panels start collapsed on phones so results are visible right away.
   const panelsOpen = !isNarrowScreen()
@@ -77,7 +79,7 @@ export function FilterPanel({ filters: f, onChange }: Props) {
         </p>
       </Collapsible>
 
-      <Loadout role={f.role} weapons={f.weapons} onChange={set} defaultOpen={panelsOpen} />
+      <Loadout role={f.role} weapons={f.weapons} onChange={set} defaultOpen={panelsOpen} groupName={groupName} />
 
       {/* Which skills are shown */}
       <Collapsible

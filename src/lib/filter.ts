@@ -26,7 +26,7 @@ const slotFits = (w: WeaponSlot, skill: Skill) =>
 
 export interface Filters {
   tags: string[]
-  /** Role id; decides which skills are free. Doesn't hide any skills. */
+  /** Role id; decides which skills are free. Doesn't hide any skills. Comes from the active saved group. */
   role: string
   weapons: WeaponSlots
   mode: MatchMode

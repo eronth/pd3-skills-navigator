@@ -9,6 +9,8 @@ type LoadoutState = Pick<Filters, 'role' | 'weapons'>
 interface Props extends LoadoutState {
   onChange: (patch: Partial<LoadoutState>) => void
   defaultOpen: boolean
+  /** The saved group the role belongs to. */
+  groupName: string
 }
 
 const EMPTY: WeaponSlot = { type: '', trait: '' }
@@ -17,7 +19,7 @@ const EMPTY: WeaponSlot = { type: '', trait: '' }
  * "Your Role and Weapons". The role makes some skills free; each filled weapon
  * slot matches like one picked tag. Neither hides skills on its own.
  */
-export function Loadout({ role, weapons, onChange, defaultOpen }: Props) {
+export function Loadout({ role, weapons, onChange, defaultOpen, groupName }: Props) {
   const setSlot = (i: number, patch: Partial<WeaponSlot>) =>
     onChange({ weapons: weapons.map((w, j) => (j === i ? { ...w, ...patch } : w)) as WeaponSlots })
   const filled = weapons.filter(isSlotSet).length
@@ -52,7 +54,7 @@ export function Loadout({ role, weapons, onChange, defaultOpen }: Props) {
     >
       <div className="loadout">
         <label className="loadout-label" htmlFor="loadout-role">
-          Role
+          Role <span className="loadout-group">for {groupName}</span>
         </label>
         <select id="loadout-role" value={role} onChange={(e) => onChange({ role: e.target.value })}>
           {ROLES.map((r) => (
@@ -89,7 +91,7 @@ export function Loadout({ role, weapons, onChange, defaultOpen }: Props) {
         ))}
       </div>
       <p className="hint">
-        A role makes some skills free. A weapon skill applies to a gun with either of its tags; pick "All" in Match
+        A role makes some skills free; each saved group keeps its own. A weapon skill applies to a gun with either of its tags; pick "All" in Match
         and Sort to see skills that fit both guns.
       </p>
     </Collapsible>

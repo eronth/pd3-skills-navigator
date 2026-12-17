@@ -72,4 +72,15 @@ describe('saved groups', () => {
     expect(next.groups[0]).toMatchObject({ name: 'Renamed', skills: ['a'] })
     expect(next.groups[1]).toBe(s.groups[1])
   })
+  it('gives groups without a role the one from the old saved filters', () => {
+    const s = loadGroups(
+      store({
+        'pd3-skills-navigator:filters': { role: 'hacker' },
+        'pd3-skills-navigator:groups': { activeId: 'x', groups: [{ id: 'x', name: 'A', skills: [] }, { id: 'y', name: 'B', skills: [], role: 'enforcer' }] },
+      }),
+      known,
+    )
+    expect(s.groups.map((g) => g.role)).toEqual(['hacker', 'enforcer'])
+    expect(loadGroups(store({ 'pd3-skills-navigator:saved': ['a'] }), known).groups[0].role).toBe('novice')
+  })
 })
