@@ -20,52 +20,70 @@ import { useState, type ReactNode } from 'react'
 import { effectiveCost, isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
 import { highlightedTags, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
-import { moveSkill, saveSkill, unsaveSkill } from '../../lib/savedSkills'
+import { activeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup, type SavedGroups } from '../../lib/savedSkills'
 import { Collapsible } from '../Collapsible/Collapsible'
 import { RoleSummary } from '../RoleSummary/RoleSummary'
 import { SkillCard } from '../SkillCard/SkillCard'
+import { GroupTabs } from './GroupTabs'
+import { groupIdOf } from './zones'
 import './SkillBoard.css'
 
 /**
  * The saved-skills section and the results grid, with drag and drop between them:
- * drag into Saved to save (dropping on a saved card inserts it there), drag within
- * Saved to reorder, drag back to the results to unsave. The star button does the
- * same without dragging.
+ * drag into Saved to save to the active group (dropping on a saved card inserts it
+ * there, dropping on another group's tab saves it to that group), drag within Saved
+ * to reorder, drag back to the results to unsave. The star button does the same
+ * without dragging.
  */
 
 const SAVED_ZONE = 'zone:saved'
 const RESULTS_ZONE = 'zone:results'
 const isZone = (id: UniqueIdentifier) => id === SAVED_ZONE || id === RESULTS_ZONE
+const isGroupTab = (id: UniqueIdentifier) => groupIdOf(String(id)) !== null
 
-/** Prefer the card under the pointer, then the zone under it; keyboard drags have no pointer, so fall back to nearest. */
+/** Prefer the card under the pointer, then a group tab, then the zone; keyboard drags have no pointer, so fall back to nearest. */
 const collisions: CollisionDetection = (args) => {
   const hits = pointerWithin(args)
-  const cards = hits.filter((h) => !isZone(h.id))
+  const cards = hits.filter((h) => !isZone(h.id) && !isGroupTab(h.id))
   if (cards.length) return cards
+  const tabs = hits.filter((h) => isGroupTab(h.id))
+  if (tabs.length) return tabs
   return hits.length ? hits : closestCenter(args)
 }
 
 const nameOf = (id: UniqueIdentifier) => SKILL_BY_ID.get(String(id))?.name ?? 'skill'
-const announcements: Announcements = {
-  onDragStart: ({ active }) => `Picked up ${nameOf(active.id)}.`,
-  onDragOver: ({ active, over }) =>
-    over ? `${nameOf(active.id)} is over ${isZone(over.id) ? (over.id === SAVED_ZONE ? 'saved skills' : 'the skill list') : nameOf(over.id)}.` : undefined,
-  onDragEnd: ({ active, over }) => (over ? `Dropped ${nameOf(active.id)}.` : `${nameOf(active.id)} returned.`),
-  onDragCancel: ({ active }) => `Cancelled dragging ${nameOf(active.id)}.`,
+
+function announcementsFor(groups: SavedGroups): Announcements {
+  const overName = (id: UniqueIdentifier) => {
+    if (id === SAVED_ZONE) return 'saved skills'
+    if (id === RESULTS_ZONE) return 'the skill list'
+    const gid = groupIdOf(String(id))
+    if (gid) return `the group ${groups.groups.find((g) => g.id === gid)?.name ?? ''}`
+    return nameOf(id)
+  }
+  return {
+    onDragStart: ({ active }) => `Picked up ${nameOf(active.id)}.`,
+    onDragOver: ({ active, over }) => (over ? `${nameOf(active.id)} is over ${overName(over.id)}.` : undefined),
+    onDragEnd: ({ active, over }) => (over ? `Dropped ${nameOf(active.id)}.` : `${nameOf(active.id)} returned.`),
+    onDragCancel: ({ active }) => `Cancelled dragging ${nameOf(active.id)}.`,
+  }
 }
 
 interface Props {
   filters: Filters
   /** Skills the filters keep, saved ones included. */
   results: Result[]
-  saved: string[]
-  onSavedChange: (saved: string[]) => void
+  groups: SavedGroups
+  onGroupsChange: (groups: SavedGroups) => void
   onQueryChange: (query: string) => void
   /** Shown in place of the grid when nothing matches. */
   empty: ReactNode
 }
 
-export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChange, empty }: Props) {
+export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryChange, empty }: Props) {
+  const current = activeGroup(groups)
+  const saved = current.skills
+  const onSavedChange = (skills: string[]) => onGroupsChange(updateGroup(groups, current.id, { skills }))
   const [activeId, setActiveId] = useState<string | null>(null)
   const sensors = useSensors(
     // A few pixels of movement before a drag starts, so tapping the grip doesn't count
@@ -99,6 +117,15 @@ export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChan
       if (fromSaved) onSavedChange(unsaveSkill(saved, id))
     } else if (target === SAVED_ZONE) {
       if (!fromSaved) onSavedChange(saveSkill(saved, id))
+    } else if (groupIdOf(target)) {
+      const gid = groupIdOf(target)!
+      if (gid === current.id) {
+        if (!fromSaved) onSavedChange(saveSkill(saved, id))
+      } else {
+        // Another group: add it there, leave the active group as it is
+        const other = groups.groups.find((g) => g.id === gid)
+        if (other && !other.skills.includes(id)) onGroupsChange(updateGroup(groups, gid, { skills: [...other.skills, id] }))
+      }
     } else if (savedSet.has(target)) {
       onSavedChange(fromSaved ? moveSkill(saved, id, target) : saveSkill(saved, id, target))
     }
@@ -111,7 +138,7 @@ export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChan
     <DndContext
       sensors={sensors}
       collisionDetection={collisions}
-      accessibility={{ announcements }}
+      accessibility={{ announcements: announcementsFor(groups) }}
       onDragStart={({ active }) => setActiveId(String(active.id))}
       onDragEnd={onDragEnd}
       onDragCancel={() => setActiveId(null)}
@@ -119,6 +146,7 @@ export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChan
       <RoleSummary roleId={filters.role} />
 
       <SavedZone
+        tabs={<GroupTabs state={groups} onChange={onGroupsChange} receiving={dragging !== null} />}
         count={saved.length}
         // What the saved skills cost you: free-with-role skills count as 0
         points={savedResults.reduce((sum, r) => sum + effectiveCost(r.skill, filters.role), 0)}
@@ -167,13 +195,16 @@ export function SkillBoard({ filters, results, saved, onSavedChange, onQueryChan
   )
 }
 
-/** Collapsible saved section; the whole thing (header included) accepts drops. */
-function SavedZone(props: { count: number; points: number; receiving: boolean; children: ReactNode }) {
-  const { count, points, receiving, children } = props
+/**
+ * Collapsible saved section; the whole thing (header included) accepts drops.
+ * The group tabs sit in the header beside the title, or drop below it once they'd wrap.
+ */
+function SavedZone(props: { tabs: ReactNode; count: number; points: number; receiving: boolean; children: ReactNode }) {
+  const { tabs, count, points, receiving, children } = props
   const { setNodeRef, isOver } = useDroppable({ id: SAVED_ZONE })
   return (
     <div ref={setNodeRef} className={'saved-zone' + (receiving ? ' receiving' : '') + (receiving && isOver ? ' over' : '')}>
-      <Collapsible id="panel:saved" title="Saved skills" variant="panel" summary={count > 0 && `${count} ${count === 1 ? 'skill' : 'skills'} · ${points} pts`}>
+      <Collapsible id="panel:saved" title="Saved skills" variant="panel" summary={count > 0 && `${points} pts`} action={tabs}>
         {children}
       </Collapsible>
     </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { moveSkill, saveSkill, unsaveSkill } from './savedSkills'
+import { activeGroup, addGroup, deleteGroup, loadGroups, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
 
 describe('saved skills', () => {
   it('saves at the end by default', () => {
@@ -26,5 +26,50 @@ describe('saved skills', () => {
     expect(moveSkill(['a', 'b', 'c'], 'a', 'c')).toEqual(['b', 'c', 'a'])
     expect(moveSkill(['a', 'b', 'c'], 'c', 'a')).toEqual(['c', 'a', 'b'])
     expect(moveSkill(['a', 'b'], 'a', 'missing')).toEqual(['a', 'b'])
+  })
+})
+
+describe('saved groups', () => {
+  const known = new Set(['a', 'b', 'c'])
+  const store = (data: Record<string, unknown>) => (k: string) => (k in data ? JSON.stringify(data[k]) : null)
+
+  it('migrates the old single list into the first group, dropping unknown ids', () => {
+    const s = loadGroups(store({ 'pd3-skills-navigator:saved': ['a', 'gone', 'b'] }), known)
+    expect(s.groups).toHaveLength(1)
+    expect(activeGroup(s)).toMatchObject({ name: 'Group 1', skills: ['a', 'b'] })
+  })
+
+  it('loads stored groups and falls back to the first when the active id is missing', () => {
+    const s = loadGroups(
+      store({ 'pd3-skills-navigator:groups': { activeId: 'nope', groups: [{ id: 'x', name: 'Stealth', skills: ['c', 'zzz'] }, { id: 'y', name: 'Loud', skills: [] }] } }),
+      known,
+    )
+    expect(s.activeId).toBe('x')
+    expect(s.groups[0].skills).toEqual(['c'])
+  })
+
+  it('adds a new active group with the next free name', () => {
+    const s = addGroup(loadGroups(() => null, known))
+    expect(s.groups.map((g) => g.name)).toEqual(['Group 1', 'Group 2'])
+    expect(activeGroup(s).name).toBe('Group 2')
+  })
+
+  it('deleting the active group activates its neighbor, and never leaves zero groups', () => {
+    let s = addGroup(addGroup(loadGroups(() => null, known)))
+    const [first, second] = s.groups
+    s = { ...s, activeId: second.id }
+    s = deleteGroup(s, second.id)
+    expect(s.groups).toHaveLength(2)
+    expect(s.activeId).toBe(s.groups[1].id)
+    s = deleteGroup(deleteGroup(s, s.groups[1].id), first.id)
+    expect(s.groups).toHaveLength(1)
+    expect(s.activeId).toBe(s.groups[0].id)
+  })
+
+  it('updates one group only', () => {
+    const s = addGroup(loadGroups(() => null, known))
+    const next = updateGroup(s, s.groups[0].id, { name: 'Renamed', skills: ['a'] })
+    expect(next.groups[0]).toMatchObject({ name: 'Renamed', skills: ['a'] })
+    expect(next.groups[1]).toBe(s.groups[1])
   })
 })

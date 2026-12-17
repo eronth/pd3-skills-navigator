@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Saved ("starred") skills: an ordered list of skill ids, kept in this browser only.
- * Not in the URL, so opening someone's link never overwrites your list.
+ * Saved ("starred") skills: named groups of ordered skill ids, kept in this browser only.
+ * Not in the URL, so opening someone's link never overwrites your lists.
  */
 
+/** Where the single pre-groups list lived; read once to migrate it. */
 const STORAGE_KEY = 'pd3-skills-navigator:saved'
 
 /** Adds a skill before `beforeId`, or at the end. Already saved: moves it there instead. */
@@ -26,24 +27,100 @@ export function moveSkill(list: string[], id: string, overId: string): string[] 
   return next
 }
 
-/** Saved ids, minus any that no longer exist (e.g. a skill renamed in a game update). */
-export function useSavedSkills(knownIds: Set<string>) {
-  const [saved, setSaved] = useState<string[]>(() => {
+/** A named list of saved skills; one group is active and receives new saves. */
+export interface SavedGroup {
+  id: string
+  name: string
+  skills: string[]
+}
+
+export interface SavedGroups {
+  groups: SavedGroup[]
+  activeId: string
+}
+
+const GROUPS_KEY = 'pd3-skills-navigator:groups'
+
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+
+/** "Group N" with the lowest N not already taken. */
+function nextName(groups: SavedGroup[]) {
+  const names = new Set(groups.map((g) => g.name))
+  let n = groups.length + 1
+  while (names.has(`Group ${n}`)) n++
+  return `Group ${n}`
+}
+
+export function makeGroup(groups: SavedGroup[], skills: string[] = []): SavedGroup {
+  return { id: newId(), name: nextName(groups), skills }
+}
+
+export const activeGroup = (s: SavedGroups) => s.groups.find((g) => g.id === s.activeId) ?? s.groups[0]
+
+export function updateGroup(s: SavedGroups, id: string, patch: Partial<Omit<SavedGroup, 'id'>>): SavedGroups {
+  return { ...s, groups: s.groups.map((g) => (g.id === id ? { ...g, ...patch } : g)) }
+}
+
+/** Adds an empty group and makes it active. */
+export function addGroup(s: SavedGroups): SavedGroups {
+  const g = makeGroup(s.groups)
+  return { groups: [...s.groups, g], activeId: g.id }
+}
+
+/** Removes a group; if it was active, its neighbor becomes active. There is always at least one group. */
+export function deleteGroup(s: SavedGroups, id: string): SavedGroups {
+  const i = s.groups.findIndex((g) => g.id === id)
+  if (i < 0) return s
+  const groups = s.groups.filter((g) => g.id !== id)
+  if (!groups.length) groups.push(makeGroup([]))
+  const activeId = s.activeId === id ? groups[Math.min(i, groups.length - 1)].id : s.activeId
+  return { groups, activeId }
+}
+
+/** Reads stored groups, or turns a pre-groups saved list into the first group. Drops unknown skill ids. */
+export function loadGroups(read: (key: string) => string | null, knownIds: Set<string>): SavedGroups {
+  const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((id): id is string => knownIds.has(id)) : [])
+  try {
+    const raw = JSON.parse(read(GROUPS_KEY) ?? 'null')
+    if (raw && Array.isArray(raw.groups) && raw.groups.length) {
+      const groups: SavedGroup[] = raw.groups.map((g: Partial<SavedGroup>, i: number) => ({
+        id: typeof g.id === 'string' ? g.id : newId(),
+        name: typeof g.name === 'string' && g.name.trim() ? g.name : `Group ${i + 1}`,
+        skills: clean(g.skills),
+      }))
+      const activeId = groups.some((g) => g.id === raw.activeId) ? raw.activeId : groups[0].id
+      return { groups, activeId }
+    }
+  } catch {
+    /* fall through */
+  }
+  let legacy: string[] = []
+  try {
+    legacy = clean(JSON.parse(read(STORAGE_KEY) ?? '[]'))
+  } catch {
+    /* ignore */
+  }
+  const g = makeGroup([], legacy)
+  return { groups: [g], activeId: g.id }
+}
+
+/** Saved groups, kept in this browser. */
+export function useSavedGroups(knownIds: Set<string>) {
+  const [state, setState] = useState<SavedGroups>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-      return Array.isArray(raw) ? raw.filter((id) => knownIds.has(id)) : []
+      return loadGroups((k) => localStorage.getItem(k), knownIds)
     } catch {
-      return []
+      return loadGroups(() => null, knownIds)
     }
   })
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
+      localStorage.setItem(GROUPS_KEY, JSON.stringify(state))
     } catch {
-      /* storage blocked: the list just won't persist */
+      /* storage blocked: the groups just won't persist */
     }
-  }, [saved])
+  }, [state])
 
-  return [saved, setSaved] as const
+  return [state, setState] as const
 }

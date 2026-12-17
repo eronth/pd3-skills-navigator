@@ -4,7 +4,7 @@ import { SkillBoard } from './components/SkillBoard/SkillBoard'
 import { TagBreakdown } from './components/TagBreakdown/TagBreakdown'
 import { SKILL_BY_ID, SKILLS } from './data/skills'
 import { filterSkills, pickedTags, type Filters } from './lib/filter'
-import { useSavedSkills } from './lib/savedSkills'
+import { activeGroup, useSavedGroups } from './lib/savedSkills'
 import { useFilters } from './lib/useFilters'
 import './App.css'
 
@@ -49,7 +49,8 @@ export default function App() {
   const [filters, setFilters] = useFilters();
   const results = useMemo(() => filterSkills(SKILLS, filters), [filters]);
   const picked = pickedTags(filters);
-  const [saved, setSaved] = useSavedSkills(new Set(SKILL_BY_ID.keys()));
+  const [groups, setGroups] = useSavedGroups(new Set(SKILL_BY_ID.keys()));
+  const saved = activeGroup(groups).skills;
   const savedMatches = results.filter((r) => saved.includes(r.skill.id)).length;
 
   // New filters mean a new list: start it from the top. (On phones the page
@@ -85,8 +86,8 @@ export default function App() {
           <SkillBoard
             filters={filters}
             results={results}
-            saved={saved}
-            onSavedChange={setSaved}
+            groups={groups}
+            onGroupsChange={setGroups}
             onQueryChange={(query) => setFilters({ ...filters, query })}
             empty={
               <p className="empty">
