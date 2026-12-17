@@ -24,6 +24,7 @@ import { activeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup, type Saved
 import { Collapsible } from '../Collapsible/Collapsible'
 import { RoleSummary } from '../RoleSummary/RoleSummary'
 import { SkillCard } from '../SkillCard/SkillCard'
+import { GroupShare } from './GroupShare'
 import { GroupTabs } from './GroupTabs'
 import { groupIdOf } from './zones'
 import './SkillBoard.css'
@@ -167,6 +168,7 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
             saved here will not be hidden by filtering.
           </p>
         )}
+        <GroupShare state={groups} onChange={onGroupsChange} />
       </SavedZone>
 
       <input

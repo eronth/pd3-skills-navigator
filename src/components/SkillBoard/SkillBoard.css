@@ -149,6 +149,66 @@
   }
 }
 
+/* Copy the active group as text, or paste one in */
+.group-share {
+  margin-top: 10px;
+
+  .group-share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 16px;
+  }
+
+  .group-share-box {
+    display: grid;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-page);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+
+  .group-share-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+
+  .hint {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+
+  .group-share-add {
+    min-height: 36px;
+    padding: 4px 14px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
+
 /* Between Saved and the results it narrows */
 .skill-search {
   width: 100%;

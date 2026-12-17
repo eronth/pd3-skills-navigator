@@ -67,6 +67,18 @@ export function addGroup(s: SavedGroups): SavedGroups {
   return { groups: [...s.groups, g], activeId: g.id }
 }
 
+/** Adds a group with the given skills (e.g. pasted in) and makes it active. A taken name gets " (2)", " (3)"... */
+export function importGroup(s: SavedGroups, name: string | undefined, skills: string[]): SavedGroups {
+  const g = makeGroup(s.groups, skills)
+  if (name) {
+    const taken = new Set(s.groups.map((x) => x.name))
+    let n = 2
+    g.name = name
+    while (taken.has(g.name)) g.name = `${name} (${n++})`
+  }
+  return { groups: [...s.groups, g], activeId: g.id }
+}
+
 /** Removes a group; if it was active, its neighbor becomes active. There is always at least one group. */
 export function deleteGroup(s: SavedGroups, id: string): SavedGroups {
   const i = s.groups.findIndex((g) => g.id === id)
