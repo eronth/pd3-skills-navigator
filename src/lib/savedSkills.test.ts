@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeGroup, addGroup, deleteGroup, loadGroups, moveGroup, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
+import { activeGroup, addGroup, deleteGroup, loadGroups, moveGroup, placeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup } from './savedSkills'
 
 describe('saved skills', () => {
   it('saves at the end by default', () => {
@@ -72,6 +72,17 @@ describe('saved groups', () => {
     const moved = moveGroup(s, c, a)
     expect(moved.groups.map((g) => g.id)).toEqual([c, a, b])
     expect(moved.activeId).toBe(s.activeId)
+  })
+
+  it('places a group before or after another, and returns the same object when nothing moves', () => {
+    const s = addGroup(addGroup(loadGroups(() => null, known)))
+    const [a, b, c] = s.groups.map((g) => g.id)
+    const order = (x: typeof s) => x.groups.map((g) => g.id)
+    expect(order(placeGroup(s, c, a, false))).toEqual([c, a, b])
+    expect(order(placeGroup(s, c, a, true))).toEqual([a, c, b])
+    expect(order(placeGroup(s, a, c, true))).toEqual([b, c, a])
+    expect(placeGroup(s, c, b, true)).toBe(s)
+    expect(placeGroup(s, a, a, true)).toBe(s)
   })
 
   it('updates one group only', () => {
