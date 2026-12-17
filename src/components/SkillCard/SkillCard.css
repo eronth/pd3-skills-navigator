@@ -9,6 +9,11 @@
   border-radius: var(--radius-large);
   background: var(--color-surface);
 
+  /* A saved skill matching the search: a soft accent border. Comes first so a multi-match outranks it. */
+  &.search-match {
+    border-color: var(--color-accent);
+  }
+
   /* Matches two or more of the picked tags */
   &.multi-match {
     border-color: var(--color-pop);

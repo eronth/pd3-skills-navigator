@@ -112,8 +112,22 @@ export function matchSkill(skill: Skill, f: Filters): Result {
   }
 }
 
+const queryWords = (query: string) => query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+
+/** Every search word appears in the name (or an alias), description, unlock text or tags. */
+function hasWords(skill: Skill, words: string[]) {
+  const hay = [skill.name, ...skill.aliases, skill.text, skill.unlock.text, ...skill.allTags].join(' ').toLowerCase()
+  return words.every((w) => hay.includes(w))
+}
+
+/** Whether a skill matches the search box. False when the search is empty. */
+export function matchesQuery(skill: Skill, query: string) {
+  const words = queryWords(query)
+  return words.length > 0 && hasWords(skill, words)
+}
+
 export function filterSkills(skills: Skill[], f: Filters): Result[] {
-  const words = f.query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const words = queryWords(f.query)
   const k = pickedTags(f).length
 
   return skills
@@ -128,10 +142,7 @@ export function filterSkills(skills: Skill[], f: Filters): Result[] {
       if (f.categories.length && ![skill.category, ...skill.shouldBeCategories].some((c) => f.categories.includes(c))) return false
       if (!allows(f.costs, skill.cost)) return false
       if (!allows(f.unlockTypes, skill.unlock.type)) return false
-      if (words.length) {
-        const hay = [skill.name, ...skill.aliases, skill.text, skill.unlock.text, ...skill.allTags].join(' ').toLowerCase()
-        if (!words.every((w) => hay.includes(w))) return false
-      }
+      if (words.length && !hasWords(skill, words)) return false
       return true
     })
     .sort(sorter(f))

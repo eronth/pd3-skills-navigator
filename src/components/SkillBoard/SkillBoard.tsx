@@ -19,7 +19,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { useState, type ReactNode, type Ref } from 'react'
 import { effectiveCost, isFree, roleOf } from '../../data/roles'
 import { SKILL_BY_ID } from '../../data/skills'
-import { highlightedTags, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
+import { highlightedTags, matchesQuery, matchSkill, pickedTags, type Filters, type Result } from '../../lib/filter'
 import { activeGroup, moveSkill, saveSkill, unsaveSkill, updateGroup, type SavedGroups } from '../../lib/savedSkills'
 import { Collapsible } from '../Collapsible/Collapsible'
 import { RoleSummary } from '../RoleSummary/RoleSummary'
@@ -106,6 +106,7 @@ export function SkillBoard({ filters, results, groups, onGroupsChange, onQueryCh
     saved: savedSet.has(r.skill.id),
     onToggleSave: () => onSavedChange(savedSet.has(r.skill.id) ? unsaveSkill(saved, r.skill.id) : saveSkill(saved, r.skill.id)),
     outsideFilters: savedSet.has(r.skill.id) && !shown.has(r.skill.id),
+    searchMatch: savedSet.has(r.skill.id) && matchesQuery(r.skill, filters.query),
     freeWith: isFree(r.skill, filters.role) ? roleOf(filters.role).name : undefined,
   })
 

@@ -22,6 +22,8 @@ interface Props {
   onToggleSave: () => void
   /** A saved skill the current filters would hide. */
   outsideFilters?: boolean
+  /** A saved skill that matches the search box. */
+  searchMatch?: boolean
   drag?: DragBindings
   /** Rendered as the floating copy under the pointer while dragging. */
   overlay?: boolean
@@ -37,7 +39,7 @@ function weaponFit(matched: string[]) {
 }
 
 export function SkillCard(props: Props) {
-  const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, drag, overlay, freeWith } = props
+  const { result: { skill: s, matched }, pickedCount: k, highlight, saved, onToggleSave, outsideFilters, searchMatch, drag, overlay, freeWith } = props
   const fit = weaponFit(matched)
   // "Should be" tags explain themselves on hover
   const tip = (t: string) => (s.shouldBeCategories.some((c) => shouldBeTag(c) === t) ? SHOULD_BE[s.id]?.why : undefined)
@@ -48,6 +50,7 @@ export function SkillCard(props: Props) {
   )
   const classes = [
     'skill-card',
+    searchMatch && 'search-match',
     matched.length > 1 && 'multi-match',
     outsideFilters && 'outside-filters',
     drag?.isDragging && 'dragging',

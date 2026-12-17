@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DERIVED_TAGS, SKILLS, TAG_COUNTS } from '../data/skills'
-import { clearFilters, DEFAULT_FILTERS, filterSkills, activeFilterCount, type Filters } from './filter'
+import { clearFilters, matchesQuery, DEFAULT_FILTERS, filterSkills, activeFilterCount, type Filters } from './filter'
 
 const run = (f: Partial<Filters>) => filterSkills(SKILLS, { ...DEFAULT_FILTERS, ...f })
 const names = (f: Partial<Filters>) => run(f).map((r) => r.skill.name)
@@ -77,6 +77,15 @@ describe('clearFilters', () => {
     const cleared = clearFilters(f)
     expect(activeFilterCount(cleared)).toBe(0)
     expect(cleared).toMatchObject({ mode: 'all', includeUntagged: true, sort: 'cost' })
+  })
+})
+
+describe('matchesQuery', () => {
+  const skill = SKILLS.find((s) => s.name === 'Pump The Jam')!
+  it('needs every word, and is false for an empty search', () => {
+    expect(matchesQuery(skill, 'pump jam')).toBe(true)
+    expect(matchesQuery(skill, 'pump zzz')).toBe(false)
+    expect(matchesQuery(skill, '   ')).toBe(false)
   })
 })
 
