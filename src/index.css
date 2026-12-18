@@ -96,3 +96,21 @@ input {
     transition: none !important;
   }
 }
+
+/* Static skill list put in #root at build time (scripts/vite-seo.ts) for crawlers and no-JS visitors.
+   React replaces it on load, so it only shows for a moment. */
+.prerender {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  color: var(--color-text-muted);
+  
+  h1, h2 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+  }
+  
+  strong {
+    color: var(--color-text);
+  }
+}
