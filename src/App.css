@@ -1,15 +1,16 @@
 /* Page header, two-column layout, and the results column. */
 
 .site-header {
-  padding: clamp(20px, 3vw, 36px) max(4vw, 16px) 18px;
-  border-bottom: 6px solid var(--color-accent);
+  padding: 10px max(4vw, 16px) 10px;
+  border-bottom: 4px solid var(--color-accent);
   /* Always dark, in both color schemes */
   background: #0d0e11;
   color: #f1f1ee;
   text-align: center;
 
   h1 {
-    font-size: clamp(34px, 5vw, 52px);
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.15;
     font-weight: 800;
     /* Logo before the title; wraps with it on narrow screens */
     display: flex;
@@ -26,7 +27,9 @@
 
   p {
     max-width: 70ch;
-    margin: 6px auto 0;
+    margin: 2px auto 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
     color: #b9bbc1;
   }
 }
