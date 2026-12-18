@@ -181,7 +181,7 @@
     grid-column: 1 / -1;
     margin-inline: calc(-1 * var(--inset));
     /* Fallback for browsers without subgrid: the same columns, re-made */
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    grid-template-columns: var(--card-columns);
     grid-template-columns: subgrid;
     /* Only the row gap: the column gap must come from the parent grid to line up */
     gap: 12px normal;

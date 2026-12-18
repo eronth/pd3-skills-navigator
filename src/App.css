@@ -87,6 +87,28 @@
 }
 
 .results {
+  /* Card columns, shared by every card grid (Saved's sections re-make them as a fallback).
+     Fit to width by default. Three wide matches the game's skill screen: each column is a
+     hair under a third (so rounding can't drop one), and fewer once cards would be cramped. */
+  --card-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+
+  &.three-wide {
+    --card-columns: repeat(auto-fill, minmax(min(100%, max(220px, (100% - 24px) / 3 - 0.5px)), 1fr));
+  }
+
+  .results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  /* Too narrow for three cards anyway */
+  .three-wide-toggle {
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
+
   .results-heading {
     display: flex;
     flex-wrap: wrap;
@@ -123,7 +145,7 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    grid-template-columns: var(--card-columns);
     gap: 12px;
   }
 

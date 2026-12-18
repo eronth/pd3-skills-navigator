@@ -7,6 +7,7 @@ import { filterSkills, pickedTags, type Filters } from './lib/filter'
 import { DEFAULT_ROLE } from './data/roles'
 import { activeGroup, groupSkills, updateGroup, useSavedGroups } from './lib/savedSkills'
 import { useFilters } from './lib/useFilters'
+import { useSectionOpen } from './lib/useSectionOpen'
 import './App.css'
 
 function headline(f: Filters) {
@@ -46,7 +47,24 @@ function CopyLinkButton() {
   );
 }
 
+/** Cards three to a row, as in the game's skill screen, to compare against it. Fits to width otherwise. */
+function ThreeWideButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className="text-button three-wide-toggle"
+      aria-pressed={on}
+      onClick={onToggle}
+      title="Show skills three to a row, like the in-game skill grid"
+    >
+      {on ? 'Fit cards to width' : 'Force Game layout (3 wide)'}
+    </button>
+  );
+}
+
 export default function App() {
+  // Not a section, but the same remembered on/off store
+  const [threeWide, toggleThreeWide] = useSectionOpen('layout:three-wide', false);
   const [storedFilters, setStoredFilters] = useFilters();
   const [groups, setGroups] = useSavedGroups(new Set(SKILL_BY_ID.keys()));
   const group = activeGroup(groups);
@@ -97,7 +115,7 @@ export default function App() {
       </header>
       <div className="layout">
         <FilterPanel filters={filters} onChange={setFilters} groupName={group.name} />
-        <main className="results" ref={resultsRef}>
+        <main className={'results' + (threeWide ? ' three-wide' : '')} ref={resultsRef}>
           <div className="results-heading">
             <div>
               <h2>{headline(filters)}</h2>
@@ -106,7 +124,10 @@ export default function App() {
                 {savedMatches > 0 && ` · ${savedMatches} of them in Saved`}
               </p>
             </div>
-            <CopyLinkButton />
+            <div className="results-actions">
+              <ThreeWideButton on={threeWide} onToggle={toggleThreeWide} />
+              <CopyLinkButton />
+            </div>
           </div>
           <TagBreakdown results={results} tags={picked} />
           <SkillBoard
